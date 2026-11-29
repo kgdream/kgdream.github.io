@@ -16,7 +16,7 @@ var softData = [
   {
     name: "KGDream chrome扩展",
     img: "IndexData/KGDream chrome扩展.png",
-    platform: "windows",
+    platform: "Chrome",
     desc: "Chrome 浏览器扩展版起始页，替换浏览器默认新标签页。没有广告、没有推送，打开新标签就是自己收藏的站点与常用工具。",
     note: "解压加载文件夹",
     links: {
@@ -117,6 +117,18 @@ var softData = [
     desc: "Windows 10/11 主题美化工具。一键套用 macOS 风格界面，圆角、Dock、图标等视觉元素一次到位，无需手动折腾。",
     links: {
       "123": "https://1823501963.share.123pan.cn/123pan/jE4Fjv-6dFVh?pwd=qkzm#"
+    }
+  },
+  {
+    name: "KTV",
+    img: "IndexData/KTV.png",
+    platform: "Windows Android",
+    desc: "KGTV免费投屏工具为找不到4K 60Hz的我们而生",
+    links: {
+      "123": "https://1823501963.share.123pan.cn/123pan/jE4Fjv-ozsVh?pwd=qkzm#",
+      lanzou: "https://qkzm.lanzoum.com/b0188tte5g",
+      guangya: "https://www.guangyapan.com/s/1974000319623819317_atyV2QTxV9CHeCmm?code=qkzm",
+      xunlei: "https://pan.xunlei.com/s/VP7_dJJV7u38PESSf8aVUGJLA1?pwd=2h7m#"
     }
   }
 ];
