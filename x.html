@@ -5,8 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="description" content="千克之梦(HelloKG) - 一款精美的个性化浏览器起始页，集成必应搜索、每日诗词、热点新闻、收藏管理等功能。支持拟物化、玻璃态等多种主题风格，可自定义壁纸、圆角、配色，打造专属搜索主页。">
 <meta name="keywords" content="千克之梦, HelloKG, 搜索主页, 浏览器起始页, 必应搜索, 个性化主页, 拟物化, 新标签页 ">
-<title>HelloKG•Start-KGdream-千克之梦</title>
+<title>起始页 - 千克之梦</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
 <link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:site_name" content="千克之梦">
+<meta name="application-name" content="千克之梦">
 <link rel="dns-prefetch" href="//www.baidu.com">
 <link rel="dns-prefetch" href="//cn.bing.com">
 <link rel="dns-prefetch" href="//kgdream.github.io">
@@ -2687,5 +2691,6 @@ if(wasOpen&&!open){var dk=document.getElementById("dockContainer");if(dk){dk.sty
      依次尝试壁纸层与 body，避免壁纸来源不同时取到空图导致"调模糊没反应"。 */function kgSyncFrostBg(){var img="";var fo=document.getElementById("wallpaperFilterOverlay");if(fo&&getComputedStyle(fo).display!=="none"){var bi=getComputedStyle(fo).backgroundImage;if(bi&&bi!=="none")img=bi}if(!img){var bb=getComputedStyle(body).backgroundImage;if(bb&&bb!=="none")img=bb}if(layer.style.backgroundImage!==img)layer.style.backgroundImage=img}var kgFrostLateTimer=0;function kgSyncShellBlur(){var open=modal.style.display!=="none"&&getComputedStyle(modal).display!=="none";var want=open?"block":"none";var opacity=open&&modal.style.opacity!=="0"?"1":"0";if(layer.style.opacity!==opacity)layer.style.opacity=opacity;if(layer.style.display!==want)layer.style.display=want;if(open){kgSyncFrostBg();if(body.getAttribute("data-kg-frost")!=="on")body.setAttribute("data-kg-frost","on");
 /* 壁纸是异步加载的，打开后再补同步一次，避免拿到空背景 */if(kgFrostLateTimer)clearTimeout(kgFrostLateTimer);kgFrostLateTimer=setTimeout(function(){kgFrostLateTimer=0;if(layer.style.display!=="none")kgSyncFrostBg()},400)}else if(body.hasAttribute("data-kg-frost")){body.removeAttribute("data-kg-frost")}}if(window.MutationObserver){var mo=new MutationObserver(kgSyncShellBlur);mo.observe(modal,{attributes:true,attributeFilter:["style","class"]});mo.observe(body,{attributes:true,attributeFilter:["data-panel-bg","data-bg-mode","data-wallpaper-live"]});var fo0=document.getElementById("wallpaperFilterOverlay");if(fo0)mo.observe(fo0,{attributes:true,attributeFilter:["style"]})}window.kgSyncShellBlur=kgSyncShellBlur;kgSyncShellBlur()})();
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"a835634032954826ac1ab07c156424af","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
