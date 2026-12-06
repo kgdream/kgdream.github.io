@@ -33,6 +33,199 @@
    透明玻璃主题自身的模糊一起干掉。主页元素保持主题与滑块的模糊设置。 */ /* ===== 补丁：收藏项 / 文件夹项跟随非拟物主题 =====
    旧的各主题规则只写了过时的类名 .favorite-item，而实际元素是 .fav-item /
    .folder-item，于是深色模式 + 非拟物主题时它们仍是浅色拟态块（露馅）。 */ body[data-theme="dark"][data-button-style="glass"] .fav-item, body[data-theme="dark"][data-button-style="glass"] .folder-item{ background:linear-gradient(135deg,rgba(255,255,255,0.25) 0%,rgba(255,255,255,0.15) 50%,rgba(255,255,255,0.2) 100%)!important; box-shadow:0 0 0 1px rgba(255,255,255,0.2) inset,0 8px 32px rgba(0,0,0,0.4),0 2px 8px rgba(0,0,0,0.3)!important; border:none!important;color:#e0e0e0!important; } body[data-theme="dark"][data-button-style="blur"] .fav-item, body[data-theme="dark"][data-button-style="blur"] .folder-item{ background:rgba(30,30,30,.38)!important; border:1px solid rgba(255,255,255,.18)!important; box-shadow:0 4px 20px rgba(0,0,0,.08)!important;color:#e0e0e0!important; } body[data-theme="dark"][data-button-style="transparent"] .fav-item, body[data-theme="dark"][data-button-style="transparent"] .folder-item{ background:rgba(255,255,255,0.5)!important;box-shadow:none!important;border:none!important;color:#e0e0e0!important; } body[data-theme="dark"][data-button-style="rounded"] .fav-item, body[data-theme="dark"][data-button-style="rounded"] .folder-item{ background:rgba(80,80,80,0.5)!important;box-shadow:none!important;border:none!important;color:#e0e0e0!important; } body[data-theme="dark"][data-button-style="underline"] .fav-item, body[data-theme="dark"][data-button-style="underline"] .folder-item{ background:transparent!important;box-shadow:none!important;border:none!important;color:#e0e0e0!important; }</style>
+<style id="kg-patch-20261206">
+/* ===== 0. 壁纸加载完成不再播放大动画：整张解码完成后直接显示 ===== */
+#wallpaperFilterOverlay.kg-wp-in,#wallpaperVideoEl.kg-wp-in,#wallpaperIframeWrap.kg-wp-in{animation:none!important;opacity:1!important;transform:none!important;}
+
+/* ===== 1. 线框模式 Dock 边框 ===== */
+body[data-button-style="outline"] #dockScrollArea,
+body[data-button-style="outline"] #dockContainer #dockScrollArea{border:2px solid currentColor!important;background:transparent!important;box-shadow:none!important;}
+body[data-theme="dark"][data-button-style="outline"] #dockScrollArea{border-color:rgba(224,224,224,.65)!important;}
+
+/* ===== 2 / 5. 液态玻璃、透明模糊：主题模糊优先于“模糊调节” ===== */
+html body[data-button-style="glass"][data-button-style="glass"] #searchInput#searchInput,
+html body[data-button-style="glass"][data-button-style="glass"] #dockScrollArea#dockScrollArea,
+html body[data-button-style="glass"][data-button-style="glass"] #suggestions#suggestions,
+html body[data-button-style="glass"][data-button-style="glass"] #searchHistory#searchHistory{backdrop-filter:blur(14px) saturate(150%) brightness(1.03)!important;-webkit-backdrop-filter:blur(14px) saturate(150%) brightness(1.03)!important;}
+html body[data-button-style="glass"][data-button-style="glass"]:not([data-dropdown-mode="expanded"]) #dropdownMenu#dropdownMenu{backdrop-filter:blur(14px) saturate(150%) brightness(1.03)!important;-webkit-backdrop-filter:blur(14px) saturate(150%) brightness(1.03)!important;}
+html body[data-button-style="blur"][data-button-style="blur"] #searchInput#searchInput,
+html body[data-button-style="blur"][data-button-style="blur"] #dockScrollArea#dockScrollArea,
+html body[data-button-style="blur"][data-button-style="blur"] #suggestions#suggestions,
+html body[data-button-style="blur"][data-button-style="blur"] #searchHistory#searchHistory{backdrop-filter:blur(18px) saturate(140%)!important;-webkit-backdrop-filter:blur(18px) saturate(140%)!important;}
+html body[data-button-style="blur"][data-button-style="blur"]:not([data-dropdown-mode="expanded"]) #dropdownMenu#dropdownMenu{backdrop-filter:blur(18px) saturate(140%)!important;-webkit-backdrop-filter:blur(18px) saturate(140%)!important;}
+/* 玻璃主题：让搜索框 / Dock 真正透出模糊后的壁纸 */
+html body[data-button-style="glass"] #searchInput{background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.30))!important;color:#222!important;}
+html body[data-theme="dark"][data-button-style="glass"] #searchInput{background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.12))!important;color:#f2f2f2!important;}
+html body[data-button-style="glass"] #dockScrollArea{background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.28))!important;}
+html body[data-theme="dark"][data-button-style="glass"] #dockScrollArea{background:linear-gradient(135deg,rgba(60,60,60,.55),rgba(45,45,45,.35))!important;}
+html body[data-button-style="glass"] #searchInput::placeholder{color:rgba(0,0,0,.45)!important;}
+html body[data-theme="dark"][data-button-style="glass"] #searchInput::placeholder{color:rgba(255,255,255,.5)!important;}
+/* 透明模糊主题：补上搜索框 / Dock 的模糊与半透明底 */
+html body[data-button-style="blur"] #searchInput{background:rgba(255,255,255,.28)!important;border:1px solid rgba(255,255,255,.45)!important;color:#222!important;}
+html body[data-theme="dark"][data-button-style="blur"] #searchInput{background:rgba(30,30,30,.38)!important;border-color:rgba(255,255,255,.18)!important;color:#e0e0e0!important;}
+html body[data-button-style="blur"] #dockScrollArea{background:rgba(255,255,255,.28)!important;border:1px solid rgba(255,255,255,.45)!important;}
+html body[data-theme="dark"][data-button-style="blur"] #dockScrollArea{background:rgba(30,30,30,.38)!important;border-color:rgba(255,255,255,.18)!important;}
+html body[data-button-style="blur"] #searchInput::placeholder{color:rgba(0,0,0,.5)!important;}
+html body[data-theme="dark"][data-button-style="blur"] #searchInput::placeholder{color:rgba(255,255,255,.5)!important;}
+
+/* ===== 3. “普通圆角”改为“黑色透明” ===== */
+body[data-button-style="rounded"] button,
+body[data-button-style="rounded"] input,
+body[data-button-style="rounded"] select,
+body[data-button-style="rounded"] .tab-btn,
+body[data-button-style="rounded"] .bottom-btn,
+body[data-button-style="rounded"] .engine-item,
+body[data-button-style="rounded"] .fav-item,
+body[data-button-style="rounded"] .folder-item,
+body[data-button-style="rounded"] .suggestions,
+body[data-button-style="rounded"] .search-history,
+body[data-button-style="rounded"] #dropdownMenu{background:rgba(0,0,0,.42)!important;color:#ffffff!important;box-shadow:none!important;border:none!important;}
+body[data-button-style="rounded"] .tab-btn svg,body[data-button-style="rounded"] #dropdownMenu svg{stroke:#ffffff!important;}
+body[data-button-style="rounded"] .suggestions li,body[data-button-style="rounded"] .search-history li{color:#ffffff!important;}
+body[data-button-style="rounded"] input::placeholder{color:rgba(255,255,255,.65)!important;}
+body[data-theme="dark"][data-button-style="rounded"] button,
+body[data-theme="dark"][data-button-style="rounded"] input,
+body[data-theme="dark"][data-button-style="rounded"] select,
+body[data-theme="dark"][data-button-style="rounded"] .tab-btn,
+body[data-theme="dark"][data-button-style="rounded"] .bottom-btn,
+body[data-theme="dark"][data-button-style="rounded"] .engine-item,
+body[data-theme="dark"][data-button-style="rounded"] .fav-item,
+body[data-theme="dark"][data-button-style="rounded"] .folder-item,
+body[data-theme="dark"][data-button-style="rounded"] .suggestions,
+body[data-theme="dark"][data-button-style="rounded"] .search-history,
+body[data-theme="dark"][data-button-style="rounded"] #dropdownMenu,
+body[data-theme="dark"][data-button-style="rounded"] .modal-content{background:rgba(0,0,0,.58)!important;}
+body[data-button-style="rounded"] #dropdownMenuBtn,body[data-button-style="rounded"] #searchBtn{background:transparent!important;}
+
+/* ===== 6. 描边优先级低于字体颜色设置 ===== */
+html body[data-global-font-stroke="on"][data-font-color="black"] *:not(.kg-font-preview-black):not(.kg-font-preview-white){text-shadow:-1px -1px 0 rgba(255,255,255,.92),1px -1px 0 rgba(255,255,255,.92),-1px 1px 0 rgba(255,255,255,.92),1px 1px 0 rgba(255,255,255,.92)!important;}
+html body[data-global-font-stroke="on"][data-font-color="white"] *:not(.kg-font-preview-black):not(.kg-font-preview-white){text-shadow:-1px -1px 0 rgba(0,0,0,.92),1px -1px 0 rgba(0,0,0,.92),-1px 1px 0 rgba(0,0,0,.92),1px 1px 0 rgba(0,0,0,.92)!important;}
+
+/* ===== 7. 拟物模式收藏界面 tab SVG 白色 ===== */
+body[data-theme="dark"][data-button-style="neumorphism"] #favoritesModal .tab-btn{color:#ffffff!important;}
+body[data-theme="dark"][data-button-style="neumorphism"] #favoritesModal .tab-btn svg,
+body[data-theme="dark"][data-button-style="neumorphism"] #favoritesModal .tab-btn svg *{stroke:#ffffff!important;}
+body[data-theme="dark"][data-button-style="neumorphism"] #favoritesModal #engineTabText{color:#ffffff!important;}
+
+/* ===== 8. 壁纸来源等界面：半透明 + 静态磨砂层（见 JS） ===== */
+html body #wallpaperSourceModal#wallpaperSourceModal{background-color:rgba(240,240,240,.26)!important;}
+html body[data-theme="dark"] #wallpaperSourceModal#wallpaperSourceModal{background-color:rgba(28,28,28,.30)!important;}
+body[data-kg-frost-src="wallpaper"] #kgShellBlur{filter:blur(20px) saturate(150%) brightness(1.02)!important;-webkit-filter:blur(20px) saturate(150%) brightness(1.02)!important;}
+
+/* ===== 9. 模糊再处理：限制面积 + 低配降级 ===== */
+/* 调节滑块只保留在关键浮层上，按钮类不再叠加实时模糊 */
+html[data-kg-blur="on"] body[data-button-style]:not([data-elder-mode="true"]) .settings-btn,
+html[data-kg-blur="on"] body[data-button-style]:not([data-elder-mode="true"]) .tab-btn,
+html[data-kg-blur="on"] body[data-button-style]:not([data-elder-mode="true"]) .bottom-btn,
+html[data-kg-blur="on"] body[data-button-style]:not([data-elder-mode="true"]) .engine-item,
+html[data-kg-blur="on"] body[data-button-style]:not([data-elder-mode="true"]) .fav-add-btn,
+html[data-kg-blur="on"] body[data-button-style]:not([data-elder-mode="true"]) .fav-item,
+html[data-kg-blur="on"] body[data-button-style]:not([data-elder-mode="true"]) .folder-item,
+html[data-kg-blur="on"] body[data-button-style]:not([data-elder-mode="true"]) .dock-item,
+html[data-kg-blur="on"] body[data-button-style]:not([data-elder-mode="true"]) .fav-actions button,
+html[data-kg-blur="on"] body[data-button-style]:not([data-elder-mode="true"]) .fav-dock-btn,
+html[data-kg-blur="on"] body[data-button-style]:not([data-elder-mode="true"]) #customConfirm button,
+html[data-kg-blur="on"] body[data-button-style]:not([data-elder-mode="true"]) #customPrompt button{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+html[data-kg-low-perf="on"][data-kg-low-perf="on"] body #searchInput#searchInput,
+html[data-kg-low-perf="on"][data-kg-low-perf="on"] body #dockScrollArea#dockScrollArea,
+html[data-kg-low-perf="on"][data-kg-low-perf="on"] body #dropdownMenu#dropdownMenu,
+html[data-kg-low-perf="on"][data-kg-low-perf="on"] body #suggestions#suggestions,
+html[data-kg-low-perf="on"][data-kg-low-perf="on"] body #searchHistory#searchHistory,
+html[data-kg-low-perf="on"][data-kg-low-perf="on"] body #searchContainer#searchContainer{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+html[data-kg-low-perf="on"][data-kg-low-perf="on"] body #searchInput#searchInput{background:rgba(240,240,240,.96)!important;}
+html[data-kg-low-perf="on"][data-kg-low-perf="on"] body #dockScrollArea#dockScrollArea{background:rgba(240,240,240,.96)!important;}
+html[data-kg-low-perf="on"][data-kg-low-perf="on"] body[data-theme="dark"] #searchInput#searchInput,
+html[data-kg-low-perf="on"][data-kg-low-perf="on"] body[data-theme="dark"] #dockScrollArea#dockScrollArea{background:rgba(42,42,42,.96)!important;}
+
+/* ===== 10 / 11. 模糊动画：容器只做 0.15s 快速淡入，随后让模糊半径从 0 慢慢长到目标值 ===== */
+body:not(.kg-overlay-open):not(.kg-bg-pending) #mainContent,
+body:not(.kg-overlay-open):not(.kg-bg-pending) .bottom-buttons-container,
+body:not(.kg-overlay-open):not(.kg-bg-pending) #dockContainer{opacity:1!important;transition:opacity .08s linear!important;}
+body.kg-overlay-open #mainContent,body.kg-overlay-open .bottom-buttons-container,body.kg-overlay-open #dockContainer{visibility:hidden!important;pointer-events:none!important;}
+body.kg-overlay-open #engineSelector,body.kg-overlay-open #searchHistory,body.kg-overlay-open #suggestions{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .25s ease-out!important;}
+body.kg-entry-ready .search-container{opacity:1!important;transition:opacity .08s linear!important;}
+/* 关键：搜索框外层原本有 0.9s opacity 过渡，会把子元素的 backdrop-filter 压到过渡结束才渲染；这里用更高权重改短 */
+html body #searchContainer#searchContainer#searchContainer{transition:opacity .08s linear!important;}
+/* 模糊动画：不依赖 CSS 过渡（!important 会压住过渡），直接逐帧写入 blur 值 */
+
+/* ===== 14. 搜索框下拉框：隐藏图标 ===== */
+body[data-dropdown-mode="noIcon"] #dropdownMenu svg,
+body[data-dropdown-mode="noIcon"] #dropdownMenu img{display:none!important;}
+body[data-dropdown-mode="noIcon"] #dropdownMenu > div{padding:0 10px!important;}
+
+/* ===== 15. 劳 Windows 模式 ===== */
+body[data-bottom-display="windows"]{overflow-x:hidden!important;}
+/* 任务栏本体：整条固定底部、单行 flex、内容不被裁剪（下拉面板要向上溢出） */
+body[data-bottom-display="windows"][data-bottom-display="windows"][data-bottom-display="windows"] .bottom-buttons-container{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;padding:0 10px!important;margin:0!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:100%!important;height:56px!important;min-height:56px!important;box-sizing:border-box!important;background:rgba(245,245,245,.86)!important;backdrop-filter:blur(20px) saturate(150%)!important;-webkit-backdrop-filter:blur(20px) saturate(150%)!important;box-shadow:0 -1px 14px rgba(0,0,0,.12)!important;border-radius:0!important;overflow:visible!important;z-index:900!important;opacity:1!important;transform:none!important;visibility:visible!important;transition:opacity .18s ease!important;}
+body[data-theme="dark"][data-bottom-display="windows"][data-bottom-display="windows"][data-bottom-display="windows"] .bottom-buttons-container{background:rgba(32,32,32,.86)!important;}
+/* 打开收藏界面（开始菜单）时任务栏淡出，关闭后淡入，避免突然消失/出现 */
+body[data-bottom-display="windows"][data-bottom-display="windows"][data-bottom-display="windows"].kg-overlay-open .bottom-buttons-container{opacity:0!important;visibility:hidden!important;pointer-events:none!important;}
+body[data-bottom-display="windows"][data-bottom-display="windows"][data-bottom-display="windows"].kg-bg-pending .bottom-buttons-container{opacity:0!important;visibility:hidden!important;pointer-events:none!important;}
+/* 开始菜单 = Dock 第一个固定的「收藏」项（JS 会把它移到任务栏最左），主页古诗按钮隐藏 */
+body[data-bottom-display="windows"] #favBtn{display:none!important;}
+body[data-bottom-display="windows"] .kg-win-start{order:0!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;flex:0 0 38px!important;width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;padding:0!important;margin:0!important;border:none!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;animation:none!important;opacity:1!important;transform:none!important;}
+body[data-bottom-display="windows"] .kg-win-start:hover{background:rgba(128,128,128,.18)!important;}
+body[data-bottom-display="windows"] .kg-win-start .dock-icon{width:30px!important;height:30px!important;border-radius:7px!important;background:transparent!important;box-shadow:none!important;border:none!important;}
+body[data-bottom-display="windows"] .kg-win-start .dock-icon img{border-radius:7px!important;width:100%!important;height:100%!important;object-fit:contain!important;}
+/* 搜索框：保留主题原本的搜索框外观，只限制尺寸放进任务栏 */
+body[data-bottom-display="windows"] #searchContainer{order:1;position:relative!important;display:block!important;flex:0 0 clamp(220px,26vw,360px)!important;width:clamp(220px,26vw,360px)!important;min-width:0!important;height:38px!important;margin:0!important;padding:0!important;z-index:10!important;translate:none!important;opacity:1!important;transition:none!important;}
+body[data-bottom-display="windows"] #searchContainer .search-box,
+body[data-bottom-display="windows"] #searchInput{width:100%!important;max-width:100%!important;height:38px!important;box-sizing:border-box!important;font-size:14px!important;}
+/* 只修正文字与图标可读性，外形保持主题原样 */
+body[data-bottom-display="windows"] #searchInput#searchInput{color:#111!important;caret-color:#111!important;}
+body[data-theme="dark"][data-bottom-display="windows"] #searchInput#searchInput{color:#f2f2f2!important;caret-color:#f2f2f2!important;}
+body[data-bottom-display="windows"] #engineHintText#engineHintText{color:rgba(0,0,0,.85)!important;}
+body[data-theme="dark"][data-bottom-display="windows"] #engineHintText#engineHintText{color:rgba(255,255,255,.85)!important;}
+body[data-bottom-display="windows"] #searchContainer svg{color:inherit!important;stroke:currentColor!important;}
+body[data-bottom-display="windows"] #searchContainer .search-button,
+body[data-bottom-display="windows"] #searchContainer #clearInputBtn{color:#333!important;}
+body[data-theme="dark"][data-bottom-display="windows"] #searchContainer .search-button,
+body[data-theme="dark"][data-bottom-display="windows"] #searchContainer #clearInputBtn{color:#e0e0e0!important;}
+/* 添加到 Dock 的收藏：横向滚动区，不再是白色大圆块 */
+body[data-bottom-display="windows"] #dockContainer{order:2;position:static!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;flex:1 1 auto!important;min-width:0!important;width:auto!important;height:100%!important;margin:0!important;padding:0!important;opacity:1!important;transform:none!important;translate:none!important;transition:none!important;visibility:visible!important;z-index:1!important;}
+body[data-bottom-display="windows"] #dockScrollArea{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important;width:100%!important;max-width:none!important;height:100%!important;margin:0!important;padding:0 2px!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important;border:none!important;border-radius:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;}
+body[data-bottom-display="windows"] #dockScrollArea::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;}
+body[data-bottom-display="windows"] #dockScrollArea .dock-item{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;margin:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;border:none!important;}
+body[data-bottom-display="windows"] #dockScrollArea .dock-item:hover{background:rgba(128,128,128,.16)!important;transform:none!important;}
+body[data-bottom-display="windows"] #dockScrollArea .dock-icon{width:30px!important;height:30px!important;border-radius:7px!important;background:transparent!important;box-shadow:none!important;border:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+body[data-bottom-display="windows"] #dockScrollArea .dock-icon img{border-radius:7px!important;}
+body[data-bottom-display="windows"] #dockScrollArea .dock-initial{font-size:13px!important;border-radius:7px!important;}
+body[data-bottom-display="windows"] #dockScrollArea .dock-name{display:none!important;}
+/* 下拉框 5 个按钮：直接成为任务栏按钮，排在时间左侧 */
+body[data-bottom-display="windows"] #dropdownMenu{order:3;position:static!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;gap:0!important;width:auto!important;height:100%!important;margin:0 0 0 auto!important;padding:0 2px!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important;border:none!important;border-radius:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important;opacity:1!important;transform:none!important;top:auto!important;left:auto!important;flex:0 0 auto!important;}
+body[data-bottom-display="windows"] #dropdownMenu > div{align-items:center!important;justify-content:center!important;flex:0 0 34px!important;width:34px!important;height:34px!important;padding:0!important;margin:0!important;border-radius:7px!important;color:#111!important;background:transparent!important;box-shadow:none!important;white-space:nowrap!important;}
+body[data-bottom-display="windows"] #dropdownMenu > div:hover{background:rgba(128,128,128,.16)!important;}
+body[data-theme="dark"][data-bottom-display="windows"] #dropdownMenu > div{color:#f2f2f2!important;}
+body[data-bottom-display="windows"] #dropdownMenu > div svg{width:17px!important;height:17px!important;flex:0 0 17px!important;color:inherit!important;stroke:currentColor!important;}
+body[data-bottom-display="windows"] #dropdownMenu .dropdown-text{display:none!important;}
+/* 压过站内 “html body #dropdownMenu#dropdownMenu{width:100%!important}” 的双 ID 规则 */
+html body[data-bottom-display="windows"] #dropdownMenu#dropdownMenu#dropdownMenu{width:auto!important;min-width:0!important;max-width:none!important;left:auto!important;right:auto!important;margin:0 0 0 auto!important;padding:0 2px!important;justify-content:flex-end!important;align-items:center!important;flex-wrap:nowrap!important;gap:0!important;flex:0 0 auto!important;position:static!important;display:flex!important;opacity:1!important;transform:none!important;}
+/* 时间：右下角独立时钟（不再搬动主页时钟），点击打开全屏时钟 */
+#kgWinClock{display:none;}
+body[data-bottom-display="windows"] #kgWinClock{order:5;display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;height:100%!important;margin:0!important;padding:0 10px!important;cursor:pointer!important;border-radius:7px!important;font-family:'Microsoft YaHei','微软雅黑',sans-serif!important;font-size:13px!important;font-weight:400!important;letter-spacing:0!important;white-space:nowrap!important;color:#111!important;-webkit-text-fill-color:#111!important;}
+body[data-bottom-display="windows"] #kgWinClock:hover{background:rgba(128,128,128,.16)!important;}
+body[data-theme="dark"][data-bottom-display="windows"] #kgWinClock{color:#f2f2f2!important;-webkit-text-fill-color:#f2f2f2!important;}
+body[data-bottom-display="windows"] #timeDisplay{display:none!important;}
+body[data-bottom-display="windows"] #weatherDisplay{display:none!important;}
+/* 主内容已全部搬进任务栏，隐藏空壳避免残留占位 */
+body[data-bottom-display="windows"] #mainContent{visibility:hidden!important;pointer-events:none!important;}
+/* 搜索联想 / 历史：在任务栏上方展开 */
+body[data-bottom-display="windows"] #searchHistory,
+body[data-bottom-display="windows"] #suggestions{top:auto!important;bottom:calc(100% + 10px)!important;margin-top:0!important;margin-bottom:0!important;left:0!important;width:100%!important;z-index:120!important;}
+body[data-dropdown-mode="noIcon"] #dropdownMenuBtn{display:none!important;}
+</style>
+<script>/* 首屏渲染前就写入模糊/圆角变量，避免进入网页后模糊“突然出现” */
+(function(){try{
+var p=JSON.parse(localStorage.getItem("uiProfile")||"{}")||{};
+var parts=["small","large","button","search","poem","dock","fav","eachFav","dropdown","dialog"];
+var r=p.radius||{global:34,parts:{}},b=p.blur||{global:0,parts:{}};
+var rT=(Number(r.global)!==34)||(r.parts&&Object.keys(r.parts).length);
+var bT=(Number(b.global)!==0)||(b.parts&&Object.keys(b.parts).length);
+var root=document.documentElement;
+function val(o,part){if(part==="dropdown"){var d=o.parts&&o.parts.dropdown;if(d!==undefined&&d!==null&&!isNaN(d))return Number(d);var s=o.parts&&o.parts.search;if(s!==undefined&&s!==null&&!isNaN(s))return Number(s);return Number(o.global)||0}var v=o.parts&&o.parts[part];if(v!==undefined&&v!==null&&!isNaN(v))return Number(v);return Number(o.global)||0}
+if(rT){parts.forEach(function(k){root.style.setProperty("--radius-"+k,val(r,k)+"px")})}
+if(bT){root.setAttribute("data-kg-blur","on");parts.forEach(function(k){var x=val(b,k);root.style.setProperty("--blur-"+k,x>0?"blur("+x+"px) saturate(160%) brightness(1.04)":"none")})}
+}catch(e){}})();</script>
 </head>
 <body>
 <script>try{if((localStorage.getItem("bgMode")||"none")==="wallpaper")document.body.classList.add("kg-bg-pending")}catch(e){}
@@ -539,7 +732,7 @@
 </label>
 <label class="settings-label" style="display: flex; align-items: center; font-family: 'YouYuan'; font-size: 14px; cursor: pointer;">
 <span class="radio-switch"><input type="radio" name="buttonStyle" value="rounded" onchange="setButtonStyle('rounded')"><span class="radio-slider"></span></span>
-普通圆角
+黑色透明
 </label>
 <label class="settings-label" style="display: flex; align-items: center; font-family: 'YouYuan'; font-size: 14px; cursor: pointer;">
 <span class="radio-switch"><input type="radio" name="buttonStyle" value="transparent" onchange="setButtonStyle('transparent')"><span class="radio-slider"></span></span>
@@ -547,7 +740,7 @@
 </label>
 <label class="settings-label" style="display: flex; align-items: center; font-family: 'YouYuan'; font-size: 14px; cursor: pointer;">
 <span class="radio-switch"><input type="radio" name="buttonStyle" value="elder" onchange="setButtonStyle('elder')"><span class="radio-slider"></span></span>
-老年模式（简化界面，去除所有特效）
+无CSS
 </label>
 <label class="settings-label" style="display: flex; align-items: center; font-family: 'YouYuan'; font-size: 14px; cursor: pointer;">
 <span class="radio-switch"><input type="radio" name="buttonStyle" value="blur" onchange="setButtonStyle('blur')"><span class="radio-slider"></span></span>
@@ -929,6 +1122,9 @@ localStorage.setItem("wallpaperLoopSec",total)}
 <label class="settings-label" style="display: flex; align-items: center; gap: 5px; font-family: 'YouYuan'; font-size: 13px; cursor: pointer;">
 <span class="radio-switch"><input type="radio" name="dropdownMode" value="expanded" checked onchange="setDropdownMode('expanded')"><span class="radio-slider"></span></span>展开
 </label>
+<label class="settings-label" style="display: flex; align-items: center; gap: 5px; font-family: 'YouYuan'; font-size: 13px; cursor: pointer;">
+<span class="radio-switch"><input type="radio" name="dropdownMode" value="noIcon" onchange="setDropdownMode('noIcon')"><span class="radio-slider"></span></span>隐藏图标
+</label>
 </div>
 </div>
 </div>
@@ -970,6 +1166,10 @@ localStorage.setItem("wallpaperLoopSec",total)}
 <label style="display: flex; align-items: center; font-family: 'YouYuan'; font-size: 13px; cursor: pointer; gap: 4px;">
 <span class="radio-switch"><input type="radio" name="bottomDisplayMode" value="dock" onchange="setBottomDisplayMode('dock')"><span class="radio-slider"></span></span>
 Dock栏
+</label>
+<label style="display: flex; align-items: center; font-family: 'YouYuan'; font-size: 13px; cursor: pointer; gap: 4px;">
+<span class="radio-switch"><input type="radio" name="bottomDisplayMode" value="windows" onchange="setBottomDisplayMode('windows')"><span class="radio-slider"></span></span>
+劳Windows模式
 </label>
 <div style="display: flex; align-items: center; gap: 8px; margin-left: auto; font-size: 12px;">
 <span>对齐：</span>
@@ -1061,6 +1261,20 @@ Dock栏
 <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
 <label class="toggle-switch"><input type="checkbox" id="saveSearchHistory" checked><span class="toggle-slider"></span></label>
 <span style="font-family: 'YouYuan'; font-size: 14px;">保存搜索历史</span>
+</div>
+</div>
+<div style="margin-bottom: 15px;">
+<div style="font-family: 'YouYuan'; font-size: 14px; margin-bottom: 8px;">搜索后：</div>
+<div class="settings-radio-grid">
+<label class="settings-label" style="display: flex; align-items: center; gap: 5px; font-family: 'YouYuan'; font-size: 13px; cursor: pointer;">
+<span class="radio-switch"><input type="radio" name="searchAfterAction" value="keep" checked onchange="setSearchAfterAction('keep')"><span class="radio-slider"></span></span>保留搜索内容
+</label>
+<label class="settings-label" style="display: flex; align-items: center; gap: 5px; font-family: 'YouYuan'; font-size: 13px; cursor: pointer;">
+<span class="radio-switch"><input type="radio" name="searchAfterAction" value="clear" onchange="setSearchAfterAction('clear')"><span class="radio-slider"></span></span>不保留搜索内容
+</label>
+<label class="settings-label" style="display: flex; align-items: center; gap: 5px; font-family: 'YouYuan'; font-size: 13px; cursor: pointer;">
+<span class="radio-switch"><input type="radio" name="searchAfterAction" value="close" onchange="setSearchAfterAction('close')"><span class="radio-slider"></span></span>关闭起始页
+</label>
 </div>
 </div>
 <div style="margin-bottom: 15px;">
@@ -1404,10 +1618,13 @@ let settingsModified=false;
 let dockItems=[];
 // Set bottom display mode
 function setBottomDisplayMode(mode){settingsModified=true;const favBtn=document.getElementById("favBtn");const poemContainer=document.querySelector(".poem-container");const dockContainer=document.getElementById("dockContainer");
+document.body.setAttribute("data-bottom-display",mode);
+// 离开 Windows 模式时先把移动过的节点放回原位
+if(typeof kgExitWindowsMode==="function")kgExitWindowsMode();
 // Hide all bottom elements first
 if(favBtn)favBtn.style.display="none";if(poemContainer)poemContainer.style.display="none";if(dockContainer)dockContainer.style.display="none";
 // Show based on mode
-if(mode==="poem"){if(favBtn)favBtn.style.display="flex";if(poemContainer)poemContainer.style.display="block"}else if(mode==="dock"){if(dockContainer){dockContainer.style.display="flex";dockContainer.style.transition="none";dockContainer.style.opacity="0";dockContainer.style.transform="translateY(30px)";renderDock();setTimeout(function(){dockContainer.style.transition="opacity 0.5s cubic-bezier(0.32, 0.72, 0, 1), transform 0.5s cubic-bezier(0.32, 0.72, 0, 1)";dockContainer.style.opacity="1";dockContainer.style.transform="translateY(0)"},50)}}
+if(mode==="poem"){if(favBtn)favBtn.style.display="flex";if(poemContainer)poemContainer.style.display="block"}else if(mode==="dock"){if(dockContainer){dockContainer.style.display="flex";dockContainer.style.transition="none";dockContainer.style.opacity="0";dockContainer.style.transform="translateY(30px)";renderDock();setTimeout(function(){dockContainer.style.transition="opacity 0.5s cubic-bezier(0.32, 0.72, 0, 1), transform 0.5s cubic-bezier(0.32, 0.72, 0, 1)";dockContainer.style.opacity="1";dockContainer.style.transform="translateY(0)"},50)}}else if(mode==="windows"){if(favBtn)favBtn.style.display="flex";if(typeof kgEnterWindowsMode==="function"){kgEnterWindowsMode()}else{setTimeout(function(){if(typeof kgEnterWindowsMode==="function")kgEnterWindowsMode()},0)}}
 // Save to localStorage
 localStorage.setItem("bottomDisplayMode",mode)}
 // Toggle scanner display
@@ -1420,7 +1637,7 @@ function applyDropdownEntries(){document.querySelectorAll("#dropdownMenu .dropdo
 // Dropdown menu logic
 function toggleDropdownMenu(){const menu=document.getElementById("dropdownMenu");if(menu.style.display==="none"||!menu.style.display){menu.style.display="flex";
 // Hide search history when dropdown opens
-const searchHistoryList=document.getElementById("searchHistory");if(searchHistoryList)searchHistoryList.style.display="none";requestAnimationFrame(()=>{requestAnimationFrame(()=>{menu.style.opacity="1";menu.style.transform="translateY(0)";checkDropdownTextOverflow()})})}else{closeDropdownMenu(true)}}function closeDropdownMenu(force){if(!force&&document.body&&document.body.getAttribute("data-dropdown-mode")==="expanded")return;const menu=document.getElementById("dropdownMenu");if(menu&&menu.style.display!=="none"){menu.style.opacity="0";menu.style.transform="translateY(-10px)";setTimeout(()=>{if(menu.style.opacity==="0"){menu.style.display="none"}},250)}}
+const searchHistoryList=document.getElementById("searchHistory");if(searchHistoryList)searchHistoryList.style.display="none";requestAnimationFrame(()=>{requestAnimationFrame(()=>{menu.style.opacity="1";menu.style.transform="translateY(0)";checkDropdownTextOverflow()})})}else{closeDropdownMenu(true)}}function closeDropdownMenu(force){if(!force&&document.body&&document.body.getAttribute("data-dropdown-mode")!=="hidden")return;const menu=document.getElementById("dropdownMenu");if(menu&&menu.style.display!=="none"){menu.style.opacity="0";menu.style.transform="translateY(-10px)";setTimeout(()=>{if(menu.style.opacity==="0"){menu.style.display="none"}},250)}}
 // Check if dropdown text overflows search box width, hide text if so.
 // IMPORTANT: always reset text visibility BEFORE measuring, otherwise the
 // previous measurement (with text hidden) would bias the new one and cause
@@ -1543,7 +1760,11 @@ if(!shouldTreatAsUrl){const cleanMode=document.getElementById("cleanSearchMode")
 // Normalize and open URL
 const url=normalizeUrl(query);playSearchLaunchAnimation(function(){window.open(url,"_blank")})}else{
 // Use current search engine for normal queries
-playSearchLaunchAnimation(function(){window.open(`${currentEngineUrl}${encodeURIComponent(query)}`,"_blank")})}}
+playSearchLaunchAnimation(function(){window.open(`${currentEngineUrl}${encodeURIComponent(query)}`,"_blank")})}
+// 搜索后的行为：保留 / 清空 / 关闭起始页
+const searchAfterAction=localStorage.getItem("searchAfterAction")||"keep";
+if(searchAfterAction==="clear"){input.value="";if(typeof updateSearchButtonVisibility==="function")updateSearchButtonVisibility();if(typeof hideSuggestions==="function")hideSuggestions();searchHistoryList.style.display="none"}
+else if(searchAfterAction==="close"){setTimeout(function(){try{window.close()}catch(e){}setTimeout(function(){try{if(!window.closed)window.location.replace("about:blank")}catch(e){}},150)},200)}}
 // Check if input is a URL using browser-standard rules
 const KG_TLD=new Set(["com","cn","net","org","io","dev","app","xyz","top","site","online","tech","me","tv","cc","co","uk","jp","de","fr","ru","edu","gov","mil","info","biz","ai","gg","hk","tw","sg","us","ca","au","eu","mobi","club","vip","shop","blog","news","wiki","live","video","link","cloud","store","space","work","world","zone","ltd","inc","pro","name","email","games","life","money","today","tools","travel","website"]);function checkIfUrl(input){if(localStorage.getItem("urlDetectEnabled")==="false")return false;const s=(input||"").trim();if(!s)return false;if(/^(https?|ftp|file|mailto):\/\//i.test(s))return true;if(s.charAt(0)==="/"&&s.charAt(1)!=="/")return true;if(/\s/.test(s))return false;if(s.indexOf("..")!==-1)return false;if(/[^\w\-.~:\/?#\[\]@!$&'()*+,;=%]/.test(s))return false;const host=s.split(/[/?#]/)[0].split(":")[0];if(/^(\d{1,3}\.){3}\d{1,3}$/.test(host))return true;if(/^\[[0-9a-f:]+\]$/i.test(host))return true;if(/:\d{2,5}(\/|$)/.test(s))return true;const parts=host.split(".");if(parts.length>=2){const tld=parts[parts.length-1].toLowerCase();if(/^[a-z]{2,24}$/.test(tld)&&KG_TLD.has(tld))return true}return false}
 // Normalize URL: add https:// if no protocol
@@ -1782,7 +2003,7 @@ document.getElementById("favImportFile").addEventListener("change",function(e){c
    直接导出会在导入时把收藏 / 文件夹 / Dock 覆盖成空 */function kgStoredArray(key,fallback){try{const raw=localStorage.getItem(key);if(raw){const v=JSON.parse(raw);if(Array.isArray(v))return v}}catch(e){}return Array.isArray(fallback)?fallback:[]}function exportSelectedData(){const selectedData={};const checkboxes=document.querySelectorAll(".clearOption:checked");if(checkboxes.length===0){customAlert("请至少选择一个导出项");return}checkboxes.forEach(cb=>{if(cb.value==="history"){selectedData.searchHistory=JSON.parse(localStorage.getItem("searchHistory")||"[]")}else if(cb.value==="favorites"){selectedData.favorites=kgStoredArray("favorites",favorites);selectedData.folders=kgStoredArray("folders",folders);selectedData.dockItems=kgStoredArray("dockItems",dockItems)}else if(cb.value==="cache"){selectedData.cachedSuggestions=localStorage.getItem("cachedSuggestions");selectedData.cachedHotNews=localStorage.getItem("cachedHotNews")}else if(cb.value==="settings"){selectedData.settings={saveSearchHistory:localStorage.getItem("saveSearchHistory")!=="false",showSearchSuggestions:localStorage.getItem("showSearchSuggestions")!=="false",cacheSuggestions:localStorage.getItem("cacheSuggestions")!=="false",cacheDuration:localStorage.getItem("cacheDuration")||"3600",privacyMode:localStorage.getItem("privacyMode")==="true",cleanSearchMode:localStorage.getItem("cleanSearchMode")==="true",cleanSearchKeyword:localStorage.getItem("cleanSearchKeyword")||"李彦宏",showFavCreateTime:localStorage.getItem("showFavCreateTime")==="true",autoSortFavorites:localStorage.getItem("autoSortFavorites")!=="false",noFavIcons:localStorage.getItem("noFavIcons")==="true",iconTimeoutMs:localStorage.getItem("iconTimeoutMs")||"4000",themeMode:localStorage.getItem("themeMode")||"light",showTimeDisplay:localStorage.getItem("showTimeDisplay")!=="false",bottomDisplayMode:localStorage.getItem("bottomDisplayMode")||"poem",showScanner:localStorage.getItem("showScanner")!=="false",showDropdownFavorites:localStorage.getItem("showDropdownFavorites")!=="false",showDropdownHot:localStorage.getItem("showDropdownHot")!=="false",showDropdownSettings:localStorage.getItem("showDropdownSettings")!=="false",showDropdownEngine:localStorage.getItem("showDropdownEngine")!=="false",showDropdownNotes:localStorage.getItem("showDropdownNotes")!=="false",kgShadow:localStorage.getItem("kgShadow")||"on",highContrast:localStorage.getItem("highContrastMode")==="true",themeColor:localStorage.getItem("themeColor")||"#F0F0F0",buttonStyle:localStorage.getItem("buttonStyle")||"neumorphism",bgMode:localStorage.getItem("bgMode")||"none",bgColor:localStorage.getItem("bgColor")||"#F0F0F0",debugMode:localStorage.getItem("debugMode")==="true",demoMode:localStorage.getItem("demoMode")==="true",borderRadius:localStorage.getItem("borderRadius")||"34",loadForeignIcons:localStorage.getItem("loadForeignIcons")==="true",showFavIcons:localStorage.getItem("showFavIcons")!=="false",dockAlign:localStorage.getItem("dockAlign")||"center",dropdownMode:localStorage.getItem("dropdownMode")||"expanded",urlDetectEnabled:localStorage.getItem("urlDetectEnabled")!=="false",globalFontStroke:localStorage.getItem("globalFontStroke")==="on",enableLaunchAnim:localStorage.getItem("enableLaunchAnim")!=="false",disableAllAnim:localStorage.getItem("disableAllAnim")==="true",wallpaperBlur:localStorage.getItem("wallpaperBlur")||"0",wallpaperBrightness:localStorage.getItem("wallpaperBrightness")||"100",wallpaperLoopSec:localStorage.getItem("wallpaperLoopSec")||"300",themeBlur:localStorage.getItem("themeBlur")||"0",themeOpacity:localStorage.getItem("themeOpacity")||"100",showAllSettings:localStorage.getItem("showAllSettings")||"false",showTabButtons:localStorage.getItem("showTabButtons")!=="false",focusZoomEnabled:localStorage.getItem("focusZoomEnabled")==="true",weatherEnabled:localStorage.getItem("weatherEnabled")==="true",weatherCity:localStorage.getItem("weatherCity")||"",uiOffsets:localStorage.getItem("uiOffsets")||"",uiSearchBox:localStorage.getItem("uiSearchBox")||"",currentWallpaperSourceId:localStorage.getItem("currentWallpaperSourceId")||"",fixedWindow:localStorage.getItem("fixedWindow")==="on",fixedWindowWidth:localStorage.getItem("fixedWindowWidth")||"94",fixedWindowHeight:localStorage.getItem("fixedWindowHeight")||"86",clockHour12:localStorage.getItem("clockHour12")==="true",autoFocusSearch:localStorage.getItem("autoFocusSearch")==="true"};selectedData.settingsStorage=function(){const o={},skip={favorites:1,folders:1,dockItems:1,searchHistory:1,cachedSuggestions:1,cachedHotNews:1,weatherCache:1};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||skip[k]||k==="iconCacheV1")continue;try{o[k]=localStorage.getItem(k)}catch(e){}}return o}();selectedData.store=selectedData.settingsStorage;selectedData.__format="kg-partial-backup";selectedData.__version=2;selectedData.__time=Date.now();selectedData.wallpaperSources=wallpaperSources;selectedData.currentWallpaperSourceId=currentWallpaperSourceId}else if(cb.value==="apiUrls"){selectedData.apiUrls=apiUrls}else if(cb.value==="engine"){selectedData.searchEngine=getCookie("searchEngine")||localStorage.getItem("searchEngine")||"https://cn.bing.com/search?q=";selectedData.customEngines=JSON.parse(localStorage.getItem("customEngines")||"[]")}else if(cb.value==="cookies"){selectedData.searchEngineCookie=getCookie("searchEngine");selectedData.cookiesNote="已导出本页使用的搜索引擎 Cookie；其它站点 Cookie 请用浏览器开发者工具导出"}});const dataStr=JSON.stringify(selectedData,null,2);const blob=new Blob([dataStr],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="selected_data_backup_"+(new Date).toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url)}function exportAllData(){const allData={favorites:kgStoredArray("favorites",favorites),folders:kgStoredArray("folders",folders),dockItems:kgStoredArray("dockItems",dockItems),searchHistory:JSON.parse(localStorage.getItem("searchHistory")||"[]"),settings:{saveSearchHistory:localStorage.getItem("saveSearchHistory")!=="false",showSearchSuggestions:localStorage.getItem("showSearchSuggestions")!=="false",cacheSuggestions:localStorage.getItem("cacheSuggestions")!=="false",cacheDuration:localStorage.getItem("cacheDuration")||"3600",privacyMode:localStorage.getItem("privacyMode")==="true",cleanSearchMode:localStorage.getItem("cleanSearchMode")==="true",cleanSearchKeyword:localStorage.getItem("cleanSearchKeyword")||"李彦宏",showFavCreateTime:localStorage.getItem("showFavCreateTime")==="true",autoSortFavorites:localStorage.getItem("autoSortFavorites")!=="false",noFavIcons:localStorage.getItem("noFavIcons")==="true",iconTimeoutMs:localStorage.getItem("iconTimeoutMs")||"4000",themeMode:localStorage.getItem("themeMode")||"light",showTimeDisplay:localStorage.getItem("showTimeDisplay")!=="false",bottomDisplayMode:localStorage.getItem("bottomDisplayMode")||"poem",showScanner:localStorage.getItem("showScanner")!=="false",showDropdownFavorites:localStorage.getItem("showDropdownFavorites")!=="false",showDropdownHot:localStorage.getItem("showDropdownHot")!=="false",showDropdownSettings:localStorage.getItem("showDropdownSettings")!=="false",showDropdownEngine:localStorage.getItem("showDropdownEngine")!=="false",showDropdownNotes:localStorage.getItem("showDropdownNotes")!=="false",kgShadow:localStorage.getItem("kgShadow")||"on",highContrast:localStorage.getItem("highContrastMode")==="true",themeColor:localStorage.getItem("themeColor")||"#F0F0F0",buttonStyle:localStorage.getItem("buttonStyle")||"neumorphism",bgMode:localStorage.getItem("bgMode")||"none",bgColor:localStorage.getItem("bgColor")||"#F0F0F0",debugMode:localStorage.getItem("debugMode")==="true",demoMode:localStorage.getItem("demoMode")==="true",borderRadius:localStorage.getItem("borderRadius")||"34",loadForeignIcons:localStorage.getItem("loadForeignIcons")==="true",showFavIcons:localStorage.getItem("showFavIcons")!=="false",dockAlign:localStorage.getItem("dockAlign")||"center",dropdownMode:localStorage.getItem("dropdownMode")||"expanded",urlDetectEnabled:localStorage.getItem("urlDetectEnabled")!=="false",globalFontStroke:localStorage.getItem("globalFontStroke")==="on",enableLaunchAnim:localStorage.getItem("enableLaunchAnim")!=="false",disableAllAnim:localStorage.getItem("disableAllAnim")==="true",wallpaperBlur:localStorage.getItem("wallpaperBlur")||"0",wallpaperBrightness:localStorage.getItem("wallpaperBrightness")||"100",themeBlur:localStorage.getItem("themeBlur")||"0",themeOpacity:localStorage.getItem("themeOpacity")||"100",showAllSettings:localStorage.getItem("showAllSettings")||"false",showTabButtons:localStorage.getItem("showTabButtons")!=="false",focusZoomEnabled:localStorage.getItem("focusZoomEnabled")==="true",weatherEnabled:localStorage.getItem("weatherEnabled")==="true",weatherCity:localStorage.getItem("weatherCity")||"",showDockName:localStorage.getItem("showDockName")==="true",neverShowChangelog:localStorage.getItem("neverShowChangelog")==="true",lastChangelogDate:localStorage.getItem("lastChangelogDate")||"",showDate:localStorage.getItem("showDate")==="true",uiProfile:localStorage.getItem("uiProfile")||"",bgModePanel:localStorage.getItem("bgModePanel")||"none",textStroke:localStorage.getItem("textStroke")||"",showSeconds:localStorage.getItem("showSeconds")!=="false",wallpaperLoopSec:localStorage.getItem("wallpaperLoopSec")||"300",panelBgColor:localStorage.getItem("panelBgColor")||"#FFFFFF",fontColorMode:localStorage.getItem("fontColorMode")||"",timeFontColorMode:localStorage.getItem("timeFontColorMode")||"auto",dockSortMode:localStorage.getItem("dockSortMode")||"",uiOffsets:localStorage.getItem("uiOffsets")||"",uiSearchBox:localStorage.getItem("uiSearchBox")||"",currentWallpaperSourceId:localStorage.getItem("currentWallpaperSourceId")||"",fixedWindow:localStorage.getItem("fixedWindow")==="on",fixedWindowWidth:localStorage.getItem("fixedWindowWidth")||"94",fixedWindowHeight:localStorage.getItem("fixedWindowHeight")||"86",clockHour12:localStorage.getItem("clockHour12")==="true",autoFocusSearch:localStorage.getItem("autoFocusSearch")==="true"},wallpaperSources:wallpaperSources,currentWallpaperSourceId:currentWallpaperSourceId,apiUrls:apiUrls,searchEngine:getCookie("searchEngine")||localStorage.getItem("searchEngine")||"https://cn.bing.com/search?q=",customEngines:JSON.parse(localStorage.getItem("customEngines")||"[]"),__format:"kg-full-backup",__version:2,__time:Date.now(),store:function(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||k==="iconCacheV1")continue;try{o[k]=localStorage.getItem(k)}catch(e){}}return o}(),localStorage:function(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||k==="iconCacheV1")continue;try{o[k]=localStorage.getItem(k)}catch(e){}}return o}()};const dataStr=JSON.stringify(allData,null,2);const blob=new Blob([dataStr],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="all_data_backup_"+(new Date).toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url)}
 // ===================== Changelog (更新日志) =====================
 // 每次发布更新时，请修改此处的发布日期（格式 YYYY-MM-DD）
-const RELEASE_DATE="2026-11-21";const CHANGELOG_FALLBACK=["千克之梦 (HelloKG) v2.6 更新日志（2026-11-21）","","完整更新日志请查看同目录下的 changelog.html。","","[2026-11-21]","- 修复「其他界面背景」：选择无 / 纯色时不再被收藏模糊强制变成半透明，背景设置恢复生效。"].join("\n");const CHANGELOG_STORAGE_KEY="lastChangelogDate";const NEVER_SHOW_CHANGELOG_KEY="neverShowChangelog";
+const RELEASE_DATE="2026-12-06";const CHANGELOG_FALLBACK=["千克之梦 (HelloKG) v2.7 更新日志（2026-12-06）","","完整更新日志请查看同目录下的 changelog.html。","","[2026-12-06]","- 新增「劳 Windows 模式」：Dock 变为底部任务栏，Dock 第一个固定收藏项作为开始菜单，搜索框、Dock 收藏、下拉框按钮与时间按任务栏顺序排列。","- Windows 模式：Dock 收藏区支持横向滚动，下拉框按钮固定在时间左侧。","- 修复 Windows 模式下时间被挤出屏幕、收藏区消失、按钮位置偏移的问题。","- 修复开始菜单按钮因入场动画停留在透明状态而不可见的问题。","- 修复搜索框在任务栏中文字不可见的问题，外观保持主题原样。","- 修复搜索框与 Dock 的模糊在进入页面、关闭收藏界面时突然出现的问题，改为平滑渐变。","- 修复关闭收藏界面后主页元素直接闪现的问题。","- 新增设置项「搜索后」：保留搜索内容 / 不保留搜索内容 / 关闭起始页。","- 新增搜索历史联想：输入关键字时优先显示最相关的 2 条历史。","- 搜索框下拉框新增「隐藏图标」选项。"].join("\n");const CHANGELOG_STORAGE_KEY="lastChangelogDate";const NEVER_SHOW_CHANGELOG_KEY="neverShowChangelog";
 // 初始化：页面加载时检查是否需要弹窗
 function initChangelog(){try{const neverShow=localStorage.getItem(NEVER_SHOW_CHANGELOG_KEY)==="true";const lastShownDate=localStorage.getItem(CHANGELOG_STORAGE_KEY)||"";const toggleEl=document.getElementById("changelogNeverShowToggle");if(toggleEl)toggleEl.checked=neverShow;
 // 当前发布日期 > 用户存储的日期 -> 弹窗（除非关闭了开关）
@@ -2040,8 +2261,7 @@ const originalSetThemeMode=typeof setThemeMode==="function"?setThemeMode:null;fu
 const modal=document.getElementById("favoritesModal");if(modal){modal.style.opacity="0";if(typeof window.kgSyncOverlay==="function")window.kgSyncOverlay();setTimeout(()=>{modal.style.display="none";
 // 同一帧收起磨砂层并恢复主页，避免 Dock 先出现、磨砂随后突然消失。
 if(typeof window.kgSyncShellBlur==="function")window.kgSyncShellBlur();if(typeof window.kgSyncOverlay==="function")window.kgSyncOverlay();
-// After modal is hidden, show elements directly without animation
-const searchContainer=document.querySelector(".search-container");const bottomButtons=document.querySelectorAll(".bottom-btn");if(searchContainer){["transition","animation","opacity","transform"].forEach(function(p){searchContainer.style.removeProperty(p)})}if(bottomButtons&&bottomButtons.length>0){bottomButtons.forEach(btn=>{["transition","animation","opacity","transform"].forEach(function(p){btn.style.removeProperty(p)})})}
+// 关闭界面后让主页元素按 CSS 过渡自然淡入，不再直接闪现
 // 回主页后清除滚动期临时标记，避免毛玻璃一直处于关闭态
 if(document.body.hasAttribute("data-kg-scrolling"))document.body.removeAttribute("data-kg-scrolling");
 // Apply weather settings entered in the settings panel:
@@ -2351,8 +2571,8 @@ wallpaperVideoInteractionHandler=function(){videoEl.muted=true;videoEl.volume=0;
 // 壁纸接口偶尔会返回低分辨率图 / 缓存的压缩图，铺满屏幕就会糊成一片。
 // 这里检测实际图片宽度，明显偏低时自动重新取一张（最多两次）。
 const isDataUri=url.indexOf("data:")===0;const minWallpaperWidth=Math.max(1280,window.innerWidth);let hqRetry=0;const loadWallpaperOnce=function(src){
-// 先把背景挂上，请求与后面 new Image() 共用同一份缓存，省掉一次等待
-filterOverlay.style.backgroundImage="url('"+src+"')";const img=new Image;img.onload=function(){if(!isDataUri&&hqRetry<2&&img.naturalWidth>0&&img.naturalWidth<minWallpaperWidth*.85){hqRetry++;loadWallpaperOnce(getCurrentWallpaperUrl(force));return}filterOverlay.style.backgroundImage="url('"+img.src+"')";if(window.kgQueueDropdownSync)window.kgQueueDropdownSync();kgPlayWallpaperIn(filterOverlay);if(typeof window.kgMarkWallpaperReady==="function")window.kgMarkWallpaperReady()};img.onerror=function(){if(typeof window.kgMarkWallpaperReady==="function")window.kgMarkWallpaperReady();filterOverlay.style.background="linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)";filterOverlay.style.opacity="0";filterOverlay.style.transition="opacity 1s ease";requestAnimationFrame(function(){filterOverlay.style.opacity="1"});const nameEl=document.getElementById("currentWallpaperName");if(nameEl){const src=getCurrentWallpaperSource();nameEl.textContent=(src?src.name:"")+" (加载失败)";nameEl.style.color="#FF6B6B";setTimeout(function(){nameEl.style.color="#666"},3e3)}};img.src=src};loadWallpaperOnce(url)}function refreshWallpaper(){const nameEl=document.getElementById("currentWallpaperName");if(nameEl){const src=getCurrentWallpaperSource();nameEl.textContent=(src?src.name:"")+" (加载中...)"}loadWallpaperImage(true)}
+// 先完整下载并解码，再一次性挂上背景，避免图片从上到下逐段显示
+const img=new Image;img.onload=function(){if(!isDataUri&&hqRetry<2&&img.naturalWidth>0&&img.naturalWidth<minWallpaperWidth*.85){hqRetry++;loadWallpaperOnce(getCurrentWallpaperUrl(force));return}const apply=function(){filterOverlay.style.backgroundImage="url('"+img.src+"')";if(window.kgQueueDropdownSync)window.kgQueueDropdownSync();if(typeof window.kgMarkWallpaperReady==="function")window.kgMarkWallpaperReady()};if(img.decode){img.decode().then(apply).catch(apply)}else{apply()}};img.onerror=function(){if(typeof window.kgMarkWallpaperReady==="function")window.kgMarkWallpaperReady();filterOverlay.style.background="linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)";filterOverlay.style.opacity="0";filterOverlay.style.transition="opacity 1s ease";requestAnimationFrame(function(){filterOverlay.style.opacity="1"});const nameEl=document.getElementById("currentWallpaperName");if(nameEl){const src=getCurrentWallpaperSource();nameEl.textContent=(src?src.name:"")+" (加载失败)";nameEl.style.color="#FF6B6B";setTimeout(function(){nameEl.style.color="#666"},3e3)}};img.src=src};loadWallpaperOnce(url)}function refreshWallpaper(){const nameEl=document.getElementById("currentWallpaperName");if(nameEl){const src=getCurrentWallpaperSource();nameEl.textContent=(src?src.name:"")+" (加载中...)"}loadWallpaperImage(true)}
 // Focus zoom feature
 let focusZoomEnabled=false;let savedWallpaperFilter="";function toggleFocusZoom(enabled){focusZoomEnabled=enabled;localStorage.setItem("focusZoomEnabled",enabled?"true":"false");if(!enabled){
 // Restore immediately if disabled while focused
@@ -2568,8 +2788,8 @@ if(document.body&&document.body.classList.contains("kg-entry-ready"))return;["#t
 /* ===== 时间/天气/日期描边开关 + 显示秒开关 ===== */function kgStrokeState(){let o={};try{o=JSON.parse(localStorage.getItem("textStroke")||"{}")||{}}catch(e){o={}}return{time:o.time!==false,weather:o.weather!==false,date:o.date!==false}}function setStroke(part,on){const st=kgStrokeState();st[part]=!!on;localStorage.setItem("textStroke",JSON.stringify(st));applyStrokeSettings();requestAnimationFrame(applyStrokeSettings)}function applyStrokeSettings(){const st=kgStrokeState();const root=document.documentElement;Object.keys(st).forEach(function(part){const rawF=localStorage.getItem("fontColorMode")||"auto";const gColor=rawF==="auto"?document.body.getAttribute("data-theme")==="dark"?"white":"black":rawF;const tColor=localStorage.getItem("timeFontColorMode")||"auto";const strokeColor=(tColor==="auto"?gColor:tColor)==="white"?"#000000":"#ffffff";root.style.setProperty("--stroke-"+part,st[part]?"1.2px "+strokeColor:"0px transparent");document.body.setAttribute("data-stroke-"+part,st[part]?"on":"off")});const t=document.getElementById("strokeTimeToggle");const w=document.getElementById("strokeWeatherToggle");const d=document.getElementById("strokeDateToggle");if(t)t.checked=st.time;if(w)w.checked=st.weather;if(d)d.checked=st.date}window.applyStrokeSettings=applyStrokeSettings;
 /* ===== 字体颜色 ===== */function applyFontColors(){const raw=localStorage.getItem("fontColorMode")||"auto";const isDark=document.body.getAttribute("data-theme")==="dark";
 /* 自动项跟随深浅色模式：深色用白字，浅色用黑字 */const g=raw==="auto"?isDark?"white":"black":raw;const t=localStorage.getItem("timeFontColorMode")||"auto";document.body.setAttribute("data-font-color",g);const eff=t==="auto"?g:t;const c=eff==="white"?"#ffffff":"#000000";["clockText","weatherTemp","weatherDesc","weatherCity","weatherDate"].forEach(function(id){const el=document.getElementById(id);if(el)el.style.setProperty("color",c,"important")});document.querySelectorAll('input[name="fontColorMode"]').forEach(function(r){r.checked=r.value===raw});document.querySelectorAll('input[name="timeFontColorMode"]').forEach(function(r){r.checked=r.value===t});if(typeof applyStrokeSettings==="function")applyStrokeSettings()}function setFontColorMode(v){localStorage.setItem("fontColorMode",v);applyFontColors()}function setTimeFontColorMode(v){localStorage.setItem("timeFontColorMode",v);applyFontColors()}
-/* ===== Dock 对齐 / 下拉框模式 ===== */function setDockAlign(v){localStorage.setItem("dockAlign",v);applyDockAlign()}function applyDockAlign(){const v=localStorage.getItem("dockAlign")||"center";const dock=document.getElementById("dockContainer");if(dock){dock.style.justifyContent=v==="left"?"flex-start":"center";dock.style.boxSizing="border-box";dock.style.paddingLeft=v==="left"?window.innerWidth<=768?"16px":"32px":"0"}document.querySelectorAll('input[name="dockAlign"]').forEach(function(r){r.checked=r.value===v})}window.addEventListener("resize",applyDockAlign);function setDropdownMode(v){localStorage.setItem("dropdownMode",v);applyDropdownMode()}function applyDropdownMode(){const v=localStorage.getItem("dropdownMode")||"expanded";document.body.setAttribute("data-dropdown-mode",v);const menu=document.getElementById("dropdownMenu");if(menu){if(v==="hidden"){menu.style.display="none";menu.style.opacity="0";menu.style.transform="translateY(-10px)";menu.style.setProperty("background","var(--kg-surf)","important");menu.style.setProperty("background-image","none","important");menu.style.setProperty("box-shadow","var(--kg-shadow)","important");menu.style.setProperty("border","none","important");menu.style.setProperty("backdrop-filter","none","important");menu.style.setProperty("-webkit-backdrop-filter","none","important")}else{menu.style.display="flex";menu.style.opacity="1";menu.style.transform="translateY(0)";menu.style.setProperty("background","transparent","important");menu.style.setProperty("background-image","none","important");menu.style.setProperty("box-shadow","none","important");menu.style.setProperty("border","none","important");menu.style.setProperty("backdrop-filter","none","important");menu.style.setProperty("-webkit-backdrop-filter","none","important")}}document.querySelectorAll('input[name="dropdownMode"]').forEach(function(r){r.checked=r.value===v})}
-/* ===== 主页控件位置偏移：用独立 translate 属性，不改定位也不参与 transform 动画 ===== */const KG_OFFSET_PARTS={main:["#mainContent"],poem:[".poem-container"],search:["#searchContainer"],time:["#timeDisplay","#weatherDisplay"],dropdown:["#dropdownMenu"]};function kgGetOffsets(){let o={};try{o=JSON.parse(localStorage.getItem("uiOffsets")||"{}")||{}}catch(e){o={}}Object.keys(KG_OFFSET_PARTS).forEach(function(k){if(!o[k]||typeof o[k]!=="object")o[k]={x:0,y:0}});return o}function applyUiOffsets(){const o=kgGetOffsets();Object.keys(KG_OFFSET_PARTS).forEach(function(k){const v=o[k]||{x:0,y:0};const x=Number(v.x)||0,y=Number(v.y)||0;KG_OFFSET_PARTS[k].forEach(function(sel){document.querySelectorAll(sel).forEach(function(el){if(x||y)el.style.setProperty("translate",x+"px "+y+"px","important");else el.style.removeProperty("translate")})});["x","y"].forEach(function(ax){const val=ax==="x"?x:y;const inp=document.getElementById("kgOff_"+k+"_"+ax);if(inp)inp.value=val;const out=document.getElementById("kgOff_"+k+"_"+ax+"Out");if(out)out.textContent=val+"px"})})}function setUiOffset(part,ax,val){const o=kgGetOffsets();o[part][ax]=Number(val)||0;localStorage.setItem("uiOffsets",JSON.stringify(o));applyUiOffsets()}function resetUiOffset(part){const o=kgGetOffsets();o[part]={x:0,y:0};localStorage.setItem("uiOffsets",JSON.stringify(o));applyUiOffsets()}function resetAllUiOffsets(){localStorage.setItem("uiOffsets","{}");applyUiOffsets()}
+/* ===== Dock 对齐 / 下拉框模式 ===== */function setDockAlign(v){localStorage.setItem("dockAlign",v);applyDockAlign()}function applyDockAlign(){const v=localStorage.getItem("dockAlign")||"center";const dock=document.getElementById("dockContainer");if(dock){dock.style.justifyContent=v==="left"?"flex-start":"center";dock.style.boxSizing="border-box";dock.style.paddingLeft=v==="left"?window.innerWidth<=768?"16px":"32px":"0"}document.querySelectorAll('input[name="dockAlign"]').forEach(function(r){r.checked=r.value===v})}window.addEventListener("resize",applyDockAlign);function setDropdownMode(v){localStorage.setItem("dropdownMode",v);applyDropdownMode()}function applyDropdownMode(){const v=localStorage.getItem("dropdownMode")||"expanded";document.body.setAttribute("data-dropdown-mode",v);const menu=document.getElementById("dropdownMenu");if(menu){if(v==="hidden"){menu.style.display="none";menu.style.opacity="0";menu.style.transform="translateY(-10px)";menu.style.setProperty("background","var(--kg-surf)","important");menu.style.setProperty("background-image","none","important");menu.style.setProperty("box-shadow","var(--kg-shadow)","important");menu.style.setProperty("border","none","important");menu.style.setProperty("backdrop-filter","none","important");menu.style.setProperty("-webkit-backdrop-filter","none","important")}else{menu.style.display="flex";menu.style.opacity="1";menu.style.transform="translateY(0)";menu.style.setProperty("background","transparent","important");menu.style.setProperty("background-image","none","important");menu.style.setProperty("box-shadow","none","important");menu.style.setProperty("border","none","important");menu.style.setProperty("backdrop-filter","none","important");menu.style.setProperty("-webkit-backdrop-filter","none","important")}}document.querySelectorAll('input[name="dropdownMode"]').forEach(function(r){r.checked=r.value===v});if(typeof kgWindowsRefresh==="function")kgWindowsRefresh()}
+/* ===== 主页控件位置偏移：用独立 translate 属性，不改定位也不参与 transform 动画 ===== */const KG_OFFSET_PARTS={main:["#mainContent"],poem:[".poem-container"],search:["#searchContainer"],time:["#timeDisplay","#weatherDisplay"],dropdown:["#dropdownMenu"]};function kgGetOffsets(){let o={};try{o=JSON.parse(localStorage.getItem("uiOffsets")||"{}")||{}}catch(e){o={}}Object.keys(KG_OFFSET_PARTS).forEach(function(k){if(!o[k]||typeof o[k]!=="object")o[k]={x:0,y:0}});return o}function applyUiOffsets(){const o=kgGetOffsets();Object.keys(KG_OFFSET_PARTS).forEach(function(k){const v=o[k]||{x:0,y:0};const x=Number(v.x)||0,y=Number(v.y)||0;KG_OFFSET_PARTS[k].forEach(function(sel){document.querySelectorAll(sel).forEach(function(el){if(document.body.getAttribute("data-bottom-display")==="windows"){el.style.removeProperty("translate");return}if(x||y)el.style.setProperty("translate",x+"px "+y+"px","important");else el.style.removeProperty("translate")})});["x","y"].forEach(function(ax){const val=ax==="x"?x:y;const inp=document.getElementById("kgOff_"+k+"_"+ax);if(inp)inp.value=val;const out=document.getElementById("kgOff_"+k+"_"+ax+"Out");if(out)out.textContent=val+"px"})})}function setUiOffset(part,ax,val){const o=kgGetOffsets();o[part][ax]=Number(val)||0;localStorage.setItem("uiOffsets",JSON.stringify(o));applyUiOffsets()}function resetUiOffset(part){const o=kgGetOffsets();o[part]={x:0,y:0};localStorage.setItem("uiOffsets",JSON.stringify(o));applyUiOffsets()}function resetAllUiOffsets(){localStorage.setItem("uiOffsets","{}");applyUiOffsets()}
 /* ===== 时钟制式与自动聚焦 ===== */function setClockHour12(v){localStorage.setItem("clockHour12",v?"true":"false");document.querySelectorAll('input[name="clockHour12"]').forEach(function(r){r.checked=r.value===(v?"12":"24")});if(typeof updateClock==="function")updateClock()}function setAutoFocusSearch(v){localStorage.setItem("autoFocusSearch",v?"true":"false")}function applyClockAndFocus(){const h12=localStorage.getItem("clockHour12")==="true";document.querySelectorAll('input[name="clockHour12"]').forEach(function(r){r.checked=r.value===(h12?"12":"24")});const af=document.getElementById("autoFocusSearchToggle");if(af)af.checked=localStorage.getItem("autoFocusSearch")==="true"}
 /* ===== 固定窗口：收藏 / 壁纸源 / 更新日志 / 扫一扫 变成居中固定窗口 ===== */function toggleFixedWindow(on){localStorage.setItem("fixedWindow",on?"on":"off");document.body.setAttribute("data-fixed-window",on?"on":"off");
 // 必须重新应用：固定窗口用的是内联 !important 样式，
@@ -2581,7 +2801,7 @@ el.style.setProperty("height",sz.h+"vh","important");el.style.setProperty("max-h
 /* ===== 搜索框尺寸：走 CSS 变量 --search-box-width / --search-box-height ===== */function kgGetSearchBoxSize(){let o={};try{o=JSON.parse(localStorage.getItem("uiSearchBox")||"{}")||{}}catch(e){o={}}return o}function applySearchBoxSize(){const o=kgGetSearchBoxSize();const root=document.documentElement;if(o.w)root.style.setProperty("--search-box-width",o.w+"px");else root.style.removeProperty("--search-box-width");if(o.h)root.style.setProperty("--search-box-height",o.h+"px");else root.style.removeProperty("--search-box-height");const inp=document.getElementById("searchInput");const defH=inp?Math.round(inp.getBoundingClientRect().height)||44:44;const wVal=Number(o.w)||500;const hVal=Number(o.h)||defH;const wInp=document.getElementById("kgSearchBoxWidth");const hInp=document.getElementById("kgSearchBoxHeight");if(wInp)wInp.value=Math.min(900,Math.max(240,wVal));if(hInp)hInp.value=Math.min(72,Math.max(32,hVal));const wOut=document.getElementById("kgSearchBoxWidthOut");const hOut=document.getElementById("kgSearchBoxHeightOut");if(wOut)wOut.textContent=wVal+"px";if(hOut)hOut.textContent=hVal+"px"}function setSearchBoxSize(ax,val){const o=kgGetSearchBoxSize();o[ax]=Number(val)||0;localStorage.setItem("uiSearchBox",JSON.stringify(o));applySearchBoxSize()}function resetSearchBoxSize(){localStorage.removeItem("uiSearchBox");applySearchBoxSize()}
 /* ===== 全局字体描边开关：默认关闭，只在打开时写 body 属性 ===== */function applyGlobalFontStroke(){const on=localStorage.getItem("globalFontStroke")==="on";if(on)document.body.setAttribute("data-global-font-stroke","on");else document.body.removeAttribute("data-global-font-stroke");const cb2=document.getElementById("globalFontStrokeToggle");if(cb2)cb2.checked=on}function setGlobalFontStroke(on){localStorage.setItem("globalFontStroke",on?"on":"off");applyGlobalFontStroke()}(function(){applyDockAlign();applyDropdownMode();applyFontColors();applyGlobalFontStroke();applyUiOffsets();applySearchBoxSize();applyFixedWindow();applyClockAndFocus();
 // 搜索框淡入与自动聚焦在 DOM 就绪后立即开始，不再挂在 window.load 上（否则会被在线图片 / 视频拖住）
-var kgEntryShow=function(){try{if(document.body.classList.contains("kg-bg-pending"))return;document.body.classList.add("kg-entry-ready")}catch(e){}};window.kgMarkWallpaperReady=function(){try{var b=document.body;if(!b.classList.contains("kg-bg-pending"))return;b.classList.remove("kg-bg-pending");b.classList.add("kg-entry-ready")}catch(e){}};if(window.requestAnimationFrame){requestAnimationFrame(function(){requestAnimationFrame(kgEntryShow)})}setTimeout(kgEntryShow,400);
+var kgEntryDone=function(b){try{b.classList.add("kg-entry-ready");b.classList.add("kg-entering");setTimeout(function(){try{b.classList.remove("kg-entering")}catch(e){}},900)}catch(e){}};var kgEntryShow=function(){try{if(document.body.classList.contains("kg-bg-pending"))return;kgEntryDone(document.body)}catch(e){}};window.kgMarkWallpaperReady=function(){try{var b=document.body;if(!b.classList.contains("kg-bg-pending"))return;b.classList.remove("kg-bg-pending");kgEntryDone(b)}catch(e){}};if(window.requestAnimationFrame){requestAnimationFrame(function(){requestAnimationFrame(kgEntryShow)})}setTimeout(kgEntryShow,400);
 /* 网络再差也不能一直白等：8 秒后强制放行 */if(document.body.classList.contains("kg-bg-pending"))setTimeout(window.kgMarkWallpaperReady,8e3);if(localStorage.getItem("autoFocusSearch")==="true"){const si=document.getElementById("searchInput");if(si)setTimeout(function(){try{si.focus()}catch(e){}},80)}const cb=document.getElementById("urlDetectEnabled");if(cb)cb.checked=localStorage.getItem("urlDetectEnabled")!=="false";window.addEventListener("load",function(){applyDockAlign();applyDropdownMode();applyFontColors();applyGlobalFontStroke();applyUiOffsets();applySearchBoxSize();applyFixedWindow();applyClockAndFocus();setTimeout(function(){if(window.requestIdleCallback)requestIdleCallback(function(){kgRefreshIconCache()});else setTimeout(kgRefreshIconCache,1200)},0)})})();function setShowSeconds(on){localStorage.setItem("showSeconds",on?"true":"false");if(typeof updateClock==="function")updateClock()}(function(){applyStrokeSettings();const sec=document.getElementById("showSecondsToggle");if(sec)sec.checked=localStorage.getItem("showSeconds")!=="false";window.addEventListener("load",function(){applyStrokeSettings()})})();
 </script>
 <!-- QR Code Scanner Modal -->
@@ -2674,7 +2894,7 @@ var wantBg="var(--dropdown-bg, var(--kg-surf))";if(el.style.getPropertyValue("ba
 if(d==="block"||d==="flex"||d==="grid"||d==="inline-block"){open=true;break}}var wasOpen=document.body.classList.contains("kg-overlay-open");if(wasOpen===open)return;document.body.classList.toggle("kg-overlay-open",open);
 // 关闭弹窗恢复主页时，Dock 直接瞬时显示：若走 0.5s 的 opacity 过渡，
 // Chrome 在过渡期间不渲染 backdrop-filter，模糊会晚一步才出现。
-if(wasOpen&&!open){var dk=document.getElementById("dockContainer");if(dk){dk.style.transition="none";dk.style.opacity="1";dk.style.transform="translateY(0)"}}}window.kgSyncOverlay=sync;function bind(){sync();if(!window.MutationObserver)return;var mo=new MutationObserver(sync);ids.forEach(function(id){var el=document.getElementById(id);if(el)mo.observe(el,{attributes:true,attributeFilter:["style","class"]})});window.addEventListener("resize",sync);window.addEventListener("popstate",sync);setTimeout(sync,1200)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bind);else bind();window.addEventListener("load",sync)})()})();
+/* 关闭弹窗恢复主页时交给 CSS 过渡淡入，避免元素突然出现 */}window.kgSyncOverlay=sync;function bind(){sync();if(!window.MutationObserver)return;var mo=new MutationObserver(sync);ids.forEach(function(id){var el=document.getElementById(id);if(el)mo.observe(el,{attributes:true,attributeFilter:["style","class"]})});window.addEventListener("resize",sync);window.addEventListener("popstate",sync);setTimeout(sync,1200)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bind);else bind();window.addEventListener("load",sync)})()})();
 /* ===== 设置面板：五大模块折叠 + 壁纸宽度 ===== */function kgToggleMod(key){var body=document.getElementById("kgMod_"+key);if(!body)return;var open=body.style.display!=="none";body.style.display=open?"none":"block";var mod=body.parentElement;if(mod)mod.classList.toggle("kg-mod-open",!open);try{localStorage.setItem("kgModState_"+key,open?"0":"1")}catch(e){}}function kgInitMods(){["look","bg","layout","func","data"].forEach(function(key,i){var body=document.getElementById("kgMod_"+key);if(!body)return;var st=null;try{st=localStorage.getItem("kgModState_"+key)}catch(e){}var open=st===null?i===0:st==="1";body.style.display=open?"block":"none";var mod=body.parentElement;if(mod)mod.classList.toggle("kg-mod-open",open)})}function applyWallpaperWidth(){var w=parseInt(localStorage.getItem("wallpaperWidth")||"100",10);if(isNaN(w))w=100;w=Math.max(50,Math.min(100,w));var el=document.getElementById("wallpaperFilterOverlay");if(el)el.style.backgroundSize=w>=100?"cover":w+"% auto";var sl=document.getElementById("wallpaperWidthSlider");if(sl&&String(sl.value)!==String(w))sl.value=w;var out=document.getElementById("wallpaperWidthOut");if(out)out.textContent=w+"%"}function updateWallpaperWidth(v){var w=Math.max(50,Math.min(100,parseInt(v,10)||100));localStorage.setItem("wallpaperWidth",String(w));applyWallpaperWidth()}function kgUseAnimeWallpaper(){if(typeof selectWallpaperSource==="function")selectWallpaperSource("scenery-anime");else{currentWallpaperSourceId="scenery-anime";saveWallpaperSources()}if(typeof loadWallpaperImage==="function")loadWallpaperImage(true)}
 /* 性能：把 [style*=...] 子串选择器换成属性标记，避免每次样式重算都全文档做子串搜索 */var KG_MARKS=["data-kg-nm","data-kg-nm62","data-kg-nm40","data-kg-inset","data-kg-inset5","data-kg-inset4","data-kg-nmdark","data-kg-nmdark62","data-kg-nmdark40","data-kg-inset5d","data-kg-inset4d","data-kg-ltsurf","data-kg-blacktext"];function kgMarkOne(el){var st="";try{st=el.getAttribute("style")||""}catch(e){return}var set=function(name,cond){try{if(cond){if(el.getAttribute(name)!=="1")el.setAttribute(name,"1")}else if(el.getAttribute(name)!==null)el.removeAttribute(name)}catch(e){}};set("data-kg-nm",st.indexOf("box-shadow")>-1);set("data-kg-nm62",st.indexOf("20px 20px 62px")>-1);set("data-kg-nm40",st.indexOf("15px 15px 40px")>-1);set("data-kg-inset",st.indexOf("inset")>-1&&st.indexOf("box-shadow")>-1);set("data-kg-inset5",st.indexOf("inset 5px 5px 10px")>-1);set("data-kg-inset4",st.indexOf("inset 4px 4px 8px")>-1);set("data-kg-nmdark",st.indexOf("#2a2a2a")>-1||st.indexOf("#4a4a4a")>-1||st.indexOf("#3a3a3a")>-1||st.indexOf("#e0e0e0")>-1);set("data-kg-nmdark62",st.indexOf("20px 20px 62px #2a2a2a")>-1);set("data-kg-nmdark40",st.indexOf("15px 15px 40px #2a2a2a")>-1);set("data-kg-inset5d",st.indexOf("inset 5px 5px 10px #2a2a2a")>-1);set("data-kg-inset4d",st.indexOf("inset 4px 4px 8px #2a2a2a")>-1);set("data-kg-ltsurf",st.indexOf("#F0F0F0")>-1||st.indexOf("#f0f0f0")>-1);set("data-kg-blacktext",st.indexOf("#000000")>-1||st.indexOf("color: #000")>-1)}function kgMarkStyleDeps(root){try{var els=[];if(root&&root.nodeType===1)els.push(root);if(root&&root.querySelectorAll){els=els.concat(Array.prototype.slice.call(root.querySelectorAll("[style]")))}for(var i=0;i<els.length;i++)kgMarkOne(els[i])}catch(e){}}window.kgMarkStyleDeps=kgMarkStyleDeps;
 /* ===== “滚动时关闭毛玻璃”开关 =====
@@ -2686,11 +2906,108 @@ if(wasOpen&&!open){var dk=document.getElementById("dockContainer");if(dk){dk.sty
 /* 初始化（必须放在函数定义之后，否则 typeof 判断为 false，从未执行） */try{kgInitMods()}catch(e){}try{applyKgScrollBlur()}catch(e){}try{applyKgShadow()}catch(e){}try{applyIconTimeout()}catch(e){}try{applyWallpaperWidth()}catch(e){}
 </script>
 <script>/* 磨砂层显隐与弹窗同步（监听弹窗 style，覆盖所有打开/关闭路径） */
-(function(){var layer=document.getElementById("kgShellBlur");var modal=document.getElementById("favoritesModal");if(!layer||!modal)return;var body=document.body;
+(function(){var layer=document.getElementById("kgShellBlur");var modal=document.getElementById("favoritesModal");var modal2=document.getElementById("wallpaperSourceModal");if(!layer||!modal)return;var body=document.body;
 /* 磨砂层的背景 = 壁纸的静态副本（同一张图，不做任何采样）。
-     依次尝试壁纸层与 body，避免壁纸来源不同时取到空图导致"调模糊没反应"。 */function kgSyncFrostBg(){var img="";var fo=document.getElementById("wallpaperFilterOverlay");if(fo&&getComputedStyle(fo).display!=="none"){var bi=getComputedStyle(fo).backgroundImage;if(bi&&bi!=="none")img=bi}if(!img){var bb=getComputedStyle(body).backgroundImage;if(bb&&bb!=="none")img=bb}if(layer.style.backgroundImage!==img)layer.style.backgroundImage=img}var kgFrostLateTimer=0;function kgSyncShellBlur(){var open=modal.style.display!=="none"&&getComputedStyle(modal).display!=="none";var want=open?"block":"none";var opacity=open&&modal.style.opacity!=="0"?"1":"0";if(layer.style.opacity!==opacity)layer.style.opacity=opacity;if(layer.style.display!==want)layer.style.display=want;if(open){kgSyncFrostBg();if(body.getAttribute("data-kg-frost")!=="on")body.setAttribute("data-kg-frost","on");
-/* 壁纸是异步加载的，打开后再补同步一次，避免拿到空背景 */if(kgFrostLateTimer)clearTimeout(kgFrostLateTimer);kgFrostLateTimer=setTimeout(function(){kgFrostLateTimer=0;if(layer.style.display!=="none")kgSyncFrostBg()},400)}else if(body.hasAttribute("data-kg-frost")){body.removeAttribute("data-kg-frost")}}if(window.MutationObserver){var mo=new MutationObserver(kgSyncShellBlur);mo.observe(modal,{attributes:true,attributeFilter:["style","class"]});mo.observe(body,{attributes:true,attributeFilter:["data-panel-bg","data-bg-mode","data-wallpaper-live"]});var fo0=document.getElementById("wallpaperFilterOverlay");if(fo0)mo.observe(fo0,{attributes:true,attributeFilter:["style"]})}window.kgSyncShellBlur=kgSyncShellBlur;kgSyncShellBlur()})();
+     依次尝试壁纸层与 body，避免壁纸来源不同时取到空图导致"调模糊没反应"。 */function kgSyncFrostBg(){var img="";var fo=document.getElementById("wallpaperFilterOverlay");if(fo&&getComputedStyle(fo).display!=="none"){var bi=getComputedStyle(fo).backgroundImage;if(bi&&bi!=="none")img=bi}if(!img){var bb=getComputedStyle(body).backgroundImage;if(bb&&bb!=="none")img=bb}if(layer.style.backgroundImage!==img)layer.style.backgroundImage=img}var kgFrostLateTimer=0;function kgIsPanelOpen(el){if(!el)return false;return el.style.display!=="none"&&el.style.display!==""&&getComputedStyle(el).display!=="none"}
+function kgSyncShellBlur(){var openFav=kgIsPanelOpen(modal);var openWall=kgIsPanelOpen(modal2);var open=openFav||openWall;var target=openWall?modal2:(openFav?modal:null);var want=open?"block":"none";var opacity=open&&target&&target.style.opacity!=="0"?"1":"0";if(layer.style.opacity!==opacity)layer.style.opacity=opacity;if(layer.style.display!==want)layer.style.display=want;if(open){kgSyncFrostBg();if(body.getAttribute("data-kg-frost")!=="on")body.setAttribute("data-kg-frost","on");var src=openWall?"wallpaper":"favorites";if(body.getAttribute("data-kg-frost-src")!==src)body.setAttribute("data-kg-frost-src",src);
+/* 壁纸是异步加载的，打开后再补同步一次，避免拿到空背景 */if(kgFrostLateTimer)clearTimeout(kgFrostLateTimer);kgFrostLateTimer=setTimeout(function(){kgFrostLateTimer=0;if(layer.style.display!=="none")kgSyncFrostBg()},400)}else{if(body.hasAttribute("data-kg-frost"))body.removeAttribute("data-kg-frost");if(body.hasAttribute("data-kg-frost-src"))body.removeAttribute("data-kg-frost-src")}}if(window.MutationObserver){var mo=new MutationObserver(kgSyncShellBlur);mo.observe(modal,{attributes:true,attributeFilter:["style","class"]});if(modal2)mo.observe(modal2,{attributes:true,attributeFilter:["style","class"]});mo.observe(body,{attributes:true,attributeFilter:["data-panel-bg","data-bg-mode","data-wallpaper-live"]});var fo0=document.getElementById("wallpaperFilterOverlay");if(fo0)mo.observe(fo0,{attributes:true,attributeFilter:["style"]})}window.kgSyncShellBlur=kgSyncShellBlur;kgSyncShellBlur()})();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"a835634032954826ac1ab07c156424af","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>/* ===== 2026-12-06 交互补丁：搜索后行为 / 模糊降级 / 历史联想 / 劳Windows模式 ===== */
+/* 搜索后行为 */
+function setSearchAfterAction(v){try{localStorage.setItem("searchAfterAction",v)}catch(e){}}window.setSearchAfterAction=setSearchAfterAction;
+(function(){var v="keep";try{v=localStorage.getItem("searchAfterAction")||"keep"}catch(e){}document.querySelectorAll('input[name="searchAfterAction"]').forEach(function(r){r.checked=r.value===v})})();
+/* 低配设备：用半透明纯色替代实时毛玻璃 */
+(function(){try{var c=navigator.hardwareConcurrency||8,m=navigator.deviceMemory||8;if(c<=4||m<=4)document.documentElement.setAttribute("data-kg-low-perf","on")}catch(e){}})();
+/* 搜索历史联想：输入“小”/“米”时，把最相关的 2 条历史以蓝色显示在最上方 */
+(function(){var si=document.getElementById("searchInput");var sl=document.getElementById("suggestions");if(!si||!sl)return;
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function score(item,q){var t=String(item).toLowerCase();var pos=t.indexOf(q);if(pos>=0)return 10000-pos*10+(pos===0?500:0);var ti=0,first=-1,last=-1;for(var i=0;i<q.length;i++){var f=t.indexOf(q.charAt(i),ti);if(f<0)return -1;if(first<0)first=f;last=f;ti=f+1}return 5000-(last-first)*5-first}
+function matches(kw){var q=String(kw||"").trim().toLowerCase();if(!q)return[];var hist=(typeof getSearchHistory==="function")?getSearchHistory():[];var out=[];hist.forEach(function(item,idx){var s=score(item,q);if(s>0)out.push({item:item,idx:idx,s:s})});out.sort(function(a,b){return b.s-a.s||a.idx-b.idx});return out.slice(0,2)}
+function itemHtml(m){var icon=(typeof kgHistoryIconHtml==="function")?kgHistoryIconHtml(m.item):"";return'<li class="kg-history-match" data-kg-history="1" data-kg-text="'+esc(m.item)+'" style="color:#1677ff!important;font-weight:600;animation-delay:0s">'+icon+esc(m.item)+'</li>'}
+function renderOnly(kw){var ms=matches(kw);if(!ms.length)return false;sl.innerHTML=ms.map(itemHtml).join("");sl.classList.add("visible");return true}
+window.kgRenderHistoryMatches=renderOnly;
+var orig=window.renderSuggestions;
+window.renderSuggestions=function(data){try{var kw=(si.value||"").trim();var ms=matches(kw);var items=(data&&data.s)?data.s:[];if(items.length===0&&ms.length===0){if(typeof hideSuggestions==="function")hideSuggestions();else sl.classList.remove("visible");return}if(typeof orig==="function"&&items.length>0){orig(data);if(ms.length){sl.insertAdjacentHTML("afterbegin",ms.map(itemHtml).join(""));sl.classList.add("visible")}return}sl.innerHTML=ms.map(itemHtml).join("");sl.classList.add("visible")}catch(e){if(typeof orig==="function")orig(data)}};
+si.addEventListener("input",function(){var kw=(si.value||"").trim();if(kw)setTimeout(function(){if(!sl.classList.contains("visible")||!sl.querySelector("li"))renderOnly(kw)},0)});
+sl.addEventListener("click",function(e){var li=e.target&&e.target.closest?e.target.closest("li[data-kg-history]"):null;if(!li)return;e.stopImmediatePropagation();e.preventDefault();var t=li.getAttribute("data-kg-text")||li.textContent.trim();if(typeof selectHistory==="function")selectHistory(t);else{si.value=t;if(typeof performSearch==="function")performSearch()}},true);
+})();
+/* 劳 Windows 模式：Dock 变任务栏，搜索框、Dock 收藏、下拉框 5 按钮、时间排成一行 */
+(function(){var KG_WIN_STATE=null;var IDS=["searchContainer","dockContainer","dropdownMenu"];
+function kgWinStartBtn(){var da=document.getElementById("dockScrollArea");if(!da)return null;for(var i=0;i<da.children.length;i++){var c=da.children[i];if(c.tagName==="BUTTON"&&c.classList.contains("dock-item"))return c}return null}
+/* 把 Dock 第一个固定的收藏项变成任务栏最左的开始菜单 */
+function arrangeWinStart(){if(document.body.getAttribute("data-bottom-display")!=="windows")return;var bar=document.querySelector(".bottom-buttons-container");if(!bar)return;var old=bar.querySelector(".kg-win-start");var btn=kgWinStartBtn();if(!btn)return;if(old&&old!==btn){try{old.parentNode.removeChild(old)}catch(e){}}btn.classList.add("kg-win-start");var sc=document.getElementById("searchContainer");if(sc&&sc.parentNode===bar)bar.insertBefore(btn,sc);else bar.appendChild(btn)}
+function restoreWinStart(){var bar=document.querySelector(".bottom-buttons-container");var btn=bar&&bar.querySelector(".kg-win-start");if(!btn)return;btn.classList.remove("kg-win-start");var da=document.getElementById("dockScrollArea");if(da)da.insertBefore(btn,da.firstChild)}
+function watchDockStart(){var da=document.getElementById("dockScrollArea");if(!da||!window.MutationObserver||da.__kgStartWatched)return;da.__kgStartWatched=true;new MutationObserver(function(){if(document.body.getAttribute("data-bottom-display")==="windows")arrangeWinStart()}).observe(da,{childList:true})}
+function winClockText(){var now=new Date;var h12=localStorage.getItem("clockHour12")==="true";var hh=now.getHours();if(h12){hh=hh%12;if(hh===0)hh=12}var h=h12?String(hh):String(hh).padStart(2,"0");var m=String(now.getMinutes()).padStart(2,"0");var s=String(now.getSeconds()).padStart(2,"0");return localStorage.getItem("showSeconds")!=="false"?h+":"+m+":"+s:h+":"+m}
+function ensureWinClock(){var bar=document.querySelector(".bottom-buttons-container");if(!bar)return;var el=document.getElementById("kgWinClock");
+if(!el){el=document.createElement("div");el.id="kgWinClock";el.title="时钟";el.addEventListener("click",function(){if(typeof toggleFullScreenClock==="function")toggleFullScreenClock()})}
+bar.appendChild(el);el.textContent=winClockText();
+if(!window.__kgWinClockTimer)window.__kgWinClockTimer=setInterval(function(){var c=document.getElementById("kgWinClock");if(c)c.textContent=winClockText()},1000)}
+function bindDockWheel(){var da=document.getElementById("dockScrollArea");if(!da||da.__kgWheelBound)return;da.__kgWheelBound=true;da.addEventListener("wheel",function(e){if(document.body.getAttribute("data-bottom-display")!=="windows")return;if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;da.scrollLeft+=e.deltaY;e.preventDefault()},{passive:false})}
+/* 进入任务栏时临时清掉的内联样式，退出时必须原样还回去，否则古诗/无/Dock 模式会错位 */
+var STYLE_BACKUP=null;
+var TOUCH_PROPS={
+  dropdownMenu:["width","left","right","top","margin-top","padding","justify-content","align-items","flex-wrap","gap","display","opacity","transform","position"],
+  dockScrollArea:["background","background-color","box-shadow","max-width","padding","gap","border-radius","overflow"],
+  dockContainer:["position","bottom","left","width","justify-content","opacity","transform","visibility","box-sizing","padding-left","z-index","display"],
+  favBtn:["animation","opacity","transform","display"]
+};
+function backupInlineStyles(){if(STYLE_BACKUP)return;STYLE_BACKUP={};Object.keys(TOUCH_PROPS).forEach(function(id){var el=document.getElementById(id);if(!el)return;var o={};TOUCH_PROPS[id].forEach(function(p){o[p]=[el.style.getPropertyValue(p),el.style.getPropertyPriority(p)]});STYLE_BACKUP[id]=o})}
+function restoreInlineStyles(){if(!STYLE_BACKUP)return;Object.keys(STYLE_BACKUP).forEach(function(id){var el=document.getElementById(id);if(!el)return;var o=STYLE_BACKUP[id];Object.keys(o).forEach(function(p){var v=o[p];try{if(v[0])el.style.setProperty(p,v[0],v[1]);else el.style.removeProperty(p)}catch(e){}})});STYLE_BACKUP=null}
+/* 清掉从主页样式继承来的内联布局/背景（内联 !important 会压过任务栏规则） */
+function cleanInlineStyles(){
+  var mn=document.getElementById("dropdownMenu");
+  if(mn){["width","left","right","top","margin-top","padding","justify-content","align-items","flex-wrap","gap"].forEach(function(p){mn.style.removeProperty(p)})}
+  var ds=document.getElementById("dockScrollArea");
+  if(ds){["background","background-color","box-shadow","max-width","padding","gap","border-radius"].forEach(function(p){ds.style.removeProperty(p)})}
+  var dk=document.getElementById("dockContainer");
+  if(dk){["position","bottom","left","width","justify-content","opacity","transform","visibility","box-sizing","padding-left","z-index"].forEach(function(p){dk.style.removeProperty(p)})}
+  var fb=document.getElementById("favBtn");
+  if(fb){fb.style.removeProperty("animation");fb.style.removeProperty("opacity");fb.style.removeProperty("transform")}
+}
+function kgEnterWindowsMode(){var bar=document.querySelector(".bottom-buttons-container");if(!bar)return;if(!KG_WIN_STATE){KG_WIN_STATE={};IDS.forEach(function(id){var el=document.getElementById(id);if(el)KG_WIN_STATE[id]={parent:el.parentNode,next:el.nextSibling,display:el.style.display}})}document.body.setAttribute("data-bottom-display","windows");bindDockWheel();IDS.forEach(function(id){var el=document.getElementById(id);if(el){el.style.removeProperty("translate");bar.appendChild(el)}});backupInlineStyles();cleanInlineStyles();ensureWinClock();var dk=document.getElementById("dockContainer");if(dk){dk.style.display="flex";dk.style.opacity="1";dk.style.transform="none";dk.style.visibility="visible"}var mn=document.getElementById("dropdownMenu");if(mn){mn.style.display="flex";mn.style.opacity="1";mn.style.transform="none"}if(typeof renderDock==="function"){try{renderDock()}catch(e){}}watchDockStart();arrangeWinStart()}
+function kgExitWindowsMode(){if(!KG_WIN_STATE)return;restoreWinStart();Object.keys(KG_WIN_STATE).forEach(function(id){var el=document.getElementById(id),st=KG_WIN_STATE[id];if(el&&st&&st.parent){try{el.style.display=st.display||"";if(st.next&&st.next.parentNode===st.parent)st.parent.insertBefore(el,st.next);else st.parent.appendChild(el)}catch(e){}}});restoreInlineStyles();KG_WIN_STATE=null;var mn=document.getElementById("dropdownMenu");if(mn&&document.body.getAttribute("data-dropdown-mode")==="hidden"){mn.style.display="none";mn.style.opacity="0"}if(typeof applyUiOffsets==="function"){try{applyUiOffsets()}catch(e){}}}
+function kgWindowsRefresh(){if(!KG_WIN_STATE)return;cleanInlineStyles();var dk=document.getElementById("dockContainer");if(dk){if(dk.style.display==="none"){dk.style.display="flex";dk.style.opacity="1";dk.style.transform="none"}dk.style.visibility="visible"}bindDockWheel();if(typeof renderDock==="function"){try{renderDock()}catch(e){}}watchDockStart();arrangeWinStart();var c=document.getElementById("kgWinClock");if(c)c.textContent=winClockText()}
+window.kgEnterWindowsMode=kgEnterWindowsMode;window.kgExitWindowsMode=kgExitWindowsMode;window.kgWindowsRefresh=kgWindowsRefresh;
+try{setBottomDisplayMode(localStorage.getItem("bottomDisplayMode")||"poem")}catch(e){}
+})();
+/* 毛玻璃强度动画：进入网页 / 关闭界面时，模糊半径从 0 平滑增长到目标值 */
+(function(){
+function run(){
+  if(document.body.getAttribute("data-bottom-display")==="windows")return;
+  ["searchInput","dockScrollArea"].forEach(function(id){
+    var el=document.getElementById(id);if(!el)return;
+    try{el.style.removeProperty("backdrop-filter");el.style.removeProperty("-webkit-backdrop-filter")}catch(e){}
+    void el.offsetWidth;
+    var cs=getComputedStyle(el);
+    var target=cs.backdropFilter;
+    if(!target||target==="none")target=cs.webkitBackdropFilter;
+    if(!target||target==="none")return;
+    var m=target.match(/blur\(([\d.]+)px\)/);
+    if(!m)return;
+    var max=parseFloat(m[1]);if(!(max>0))return;
+    var suffix=target.slice(m.index+m[0].length);
+    el.__kgBlurToken=(el.__kgBlurToken||0)+1;
+    var token=el.__kgBlurToken,t0=0;
+    function setpx(v){var f="blur("+v.toFixed(2)+"px)"+suffix;el.style.setProperty("backdrop-filter",f,"important");el.style.setProperty("-webkit-backdrop-filter",f,"important")}
+    try{setpx(0)}catch(e){}
+    setTimeout(function(){
+      function step(now){
+        if(el.__kgBlurToken!==token)return;
+        if(!t0)t0=now;
+        var t=Math.min(1,(now-t0)/900);
+        var e=1-Math.pow(1-t,3);
+        setpx(max*e);
+        if(t<1)requestAnimationFrame(step);else{setpx(max);setTimeout(function(){try{el.style.removeProperty("backdrop-filter");el.style.removeProperty("-webkit-backdrop-filter")}catch(e){}},80)}
+      }
+      requestAnimationFrame(step);
+    },90);
+  });
+}
+window.kgAnimateBlurIn=run;var wasOverlay=false,wasReady=false,inited=false;function check(){var open=document.body.classList.contains("kg-overlay-open");var ready=document.body.classList.contains("kg-entry-ready");if(!inited){wasOverlay=open;wasReady=ready;inited=true;return}if((wasOverlay&&!open)||(!wasReady&&ready))run();wasOverlay=open;wasReady=ready}try{new MutationObserver(check).observe(document.body,{attributes:true,attributeFilter:["class"]})}catch(e){}check();run();window.addEventListener("pageshow",function(e){if(e.persisted)setTimeout(run,30)});
+})();
+try{applyDropdownMode()}catch(e){}
+</script>
 </body>
 </html>
