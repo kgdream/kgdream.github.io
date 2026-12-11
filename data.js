@@ -120,10 +120,10 @@ var softData = [
     }
   },
   {
-    name: "KTV",
+  name: "K·Cast",
     img: "IndexData/KTV.png",
     platform: "Windows Android",
-    desc: "KGTV免费投屏工具为找不到4K 60Hz的我们而生",
+    desc: "KGTV免费投屏工具为找不到2K 60Hz的我们而生，不要钱好用就对了",
     links: {
       "123": "https://1823501963.share.123pan.cn/123pan/jE4Fjv-ozsVh?pwd=qkzm#",
       lanzou: "https://qkzm.lanzoum.com/b0188tte5g",
