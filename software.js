@@ -1,0 +1,35 @@
+/* 预制网站数据（共 30 个）
+   由 x.html 通过 <script src="software.js"></script> 引入。
+   设置 → 功能与交互 → 收藏管理 → 预制网站：一键添加 / 恢复、一键删除。 */
+window.KG_SOFTWARE_PRESETS = [
+  { name: "百度", url: "https://www.baidu.com" },
+  { name: "必应", url: "https://cn.bing.com" },
+  { name: "谷歌", url: "https://www.google.com" },
+  { name: "知乎", url: "https://www.zhihu.com" },
+  { name: "哔哩哔哩", url: "https://www.bilibili.com" },
+  { name: "微博", url: "https://weibo.com" },
+  { name: "豆瓣", url: "https://www.douban.com" },
+  { name: "小红书", url: "https://www.xiaohongshu.com" },
+  { name: "抖音", url: "https://www.douyin.com" },
+  { name: "快手", url: "https://www.kuaishou.com" },
+  { name: "淘宝", url: "https://www.taobao.com" },
+  { name: "京东", url: "https://www.jd.com" },
+  { name: "拼多多", url: "https://www.pinduoduo.com" },
+  { name: "闲鱼", url: "https://www.goofish.com" },
+  { name: "网易", url: "https://www.163.com" },
+  { name: "腾讯网", url: "https://www.qq.com" },
+  { name: "新浪", url: "https://www.sina.com.cn" },
+  { name: "搜狐", url: "https://www.sohu.com" },
+  { name: "36氪", url: "https://36kr.com" },
+  { name: "少数派", url: "https://sspai.com" },
+  { name: "掘金", url: "https://juejin.cn" },
+  { name: "CSDN", url: "https://www.csdn.net" },
+  { name: "博客园", url: "https://www.cnblogs.com" },
+  { name: "GitHub", url: "https://github.com" },
+  { name: "Gitee", url: "https://gitee.com" },
+  { name: "MDN 文档", url: "https://developer.mozilla.org/zh-CN/" },
+  { name: "Stack Overflow", url: "https://stackoverflow.com" },
+  { name: "维基百科", url: "https://zh.wikipedia.org" },
+  { name: "YouTube", url: "https://www.youtube.com" },
+  { name: "Reddit", url: "https://www.reddit.com" }
+];
