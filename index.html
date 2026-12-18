@@ -352,6 +352,8 @@ html.dark-mode .chip.chip-windows{background:#22303f;color:#8fb8e0;border-color:
 .md-panel{min-width:0}
 .md-eyebrow{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
 .md-title{margin:6px 0 6px;font-size:1.7rem;line-height:1.25;font-weight:700;letter-spacing:.02em}
+.md-head{display:flex;align-items:center;gap:14px}
+.md-logo{width:56px;height:56px;flex:none;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:#f7f2e7;padding:5px;box-sizing:border-box}
 .md-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.84rem;color:var(--ink-soft)}
 .md-shot{
   margin-top:18px;aspect-ratio:16/9;width:100%;
@@ -466,17 +468,19 @@ html.dark-mode .chip.chip-windows{background:#22303f;color:#8fb8e0;border-color:
 .lightbox .modal-box{width:auto;max-width:92vw;background:transparent;border:none;box-shadow:none;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none}
 .lightbox img{max-width:92vw;max-height:86vh;object-fit:contain;border-radius:8px}
 /* 软件详情弹窗 */
-.detail-box{width:min(880px,94vw);max-height:90vh;overflow:hidden;display:flex;flex-direction:column}
-.detail-scroll{flex:1;min-height:0;overflow:auto;padding:26px}
-.detail-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:4px 40px 0;margin-bottom:14px}
-.detail-titles{min-width:0}
+.detail-box{width:min(880px,94vw);max-height:calc(100vh - 32px);overflow:hidden;display:flex;flex-direction:column}
+/* 整屏展示：logo 与标题同排，截图弹性占满剩余空间，所有内容一屏放下、无需滚动 */
+.detail-scroll{flex:1;min-height:0;overflow:auto;padding:22px 26px;display:flex;flex-direction:column;gap:12px}
+.detail-head{display:flex;align-items:center;gap:14px;text-align:left;padding:0;margin:0;flex:none}
+.detail-logo{width:64px;height:64px;flex:none;object-fit:contain;border-radius:14px;border:1px solid var(--line);background:#f7f2e7;padding:6px;box-sizing:border-box}
+.detail-titles{min-width:0;flex:1 1 auto}
 .detail-titles h3{font-size:1.3rem;font-weight:700;letter-spacing:.02em}
-.detail-titles p{color:var(--ink-soft);font-size:.86rem;margin-top:4px}
-.detail-badge{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
-.detail-desc{color:var(--ink-soft);font-size:.95rem;line-height:1.8;margin:8px 0 18px;text-align:center;white-space:normal;overflow-wrap:anywhere}
-.detail-shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0a0a0c}
-.detail-shot img{display:block;width:100%;max-height:46vh;object-fit:contain}
-.detail-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;justify-content:center}
+.detail-titles p{color:var(--ink-soft);font-size:.86rem;margin-top:3px}
+.detail-badge{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex:none}
+.detail-desc{color:var(--ink-soft);font-size:.9rem;line-height:1.65;margin:0;text-align:left;white-space:normal;overflow-wrap:anywhere;flex:none}
+.detail-shot{flex:1 1 auto;min-height:80px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0a0a0c;display:flex;align-items:center;justify-content:center}
+.detail-shot img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.detail-links{display:flex;flex-wrap:wrap;gap:10px;margin:0;justify-content:center;flex:none}
 .detail-links .spec-btn{flex:1 1 150px;min-width:0;text-align:center}
 .detail-box .modal-close{position:absolute;top:12px;right:12px;z-index:3}
 
@@ -549,6 +553,16 @@ html.dark-mode .chip.chip-windows{background:#22303f;color:#8fb8e0;border-color:
   .md-panel{padding:0}
   .md-title{font-size:1.4rem}
   .md-shot{margin-top:14px}
+  /* 详情弹窗手机端同样一屏展示 */
+  .detail-scroll{padding:18px 16px;gap:10px}
+  .detail-head{gap:10px;flex-wrap:wrap}
+  .detail-logo{width:52px;height:52px;border-radius:12px}
+  .detail-titles{flex:1 1 120px}
+  .detail-titles h3{font-size:1.12rem}
+  .detail-badge{justify-content:flex-start;width:100%}
+  .detail-desc{font-size:.86rem;line-height:1.55}
+  .detail-links{gap:8px}
+  .detail-links .spec-btn{flex:1 1 100px;padding:8px 10px;font-size:.82rem}
   .md-desc{margin:16px 0 20px;font-size:.9rem;line-height:1.8}
   .md-actions .spec-btn{padding:9px 16px;font-size:.86rem}
   .bottom-nav{display:block}
@@ -1673,6 +1687,7 @@ void main() {
     <button class="modal-close" type="button" data-close="detailModal" aria-label="关闭">✕</button>
     <div class="detail-scroll">
       <div class="detail-head">
+        <img class="detail-logo" id="detailLogo" alt="" hidden>
         <div class="detail-titles">
           <h3 id="detailTitle"></h3>
           <p id="detailSub"></p>
@@ -1798,9 +1813,12 @@ void main() {
     }
     var actions = linkButtonsHtml(item) + '<button type="button" class="spec-btn" data-action="detail">详情</button>';
 
+    var logoHtml = item.logo
+      ? '<img class="md-logo" src="' + decodeURI(item.logo) + '" alt="' + item.name + ' logo">'
+      : '';
     panelEl.innerHTML = '' +
       '<div class="md-eyebrow">Software</div>' +
-      '<h3 class="md-title">' + item.name + '</h3>' +
+      '<div class="md-head">' + logoHtml + '<h3 class="md-title">' + item.name + '</h3></div>' +
       '<div class="md-meta">' + metaText(item) + '</div>' +
       '<div class="md-shot"><img src="' + decodeURI(item.img) + '" alt="' + item.name + '"></div>' +
       '<p class="md-desc">' + (item.desc || '') + '</p>' +
@@ -2256,6 +2274,15 @@ void main() {
     document.getElementById('detailSub').textContent = item.note || '免费 · 开源 · 无广告';
     document.getElementById('detailDesc').textContent = item.desc || '';
     document.getElementById('detailBadge').innerHTML = platformChips(item);
+    var logoEl = document.getElementById('detailLogo');
+    if (item.logo) {
+      logoEl.src = decodeURI(item.logo);
+      logoEl.alt = item.name + ' logo';
+      logoEl.hidden = false;
+    } else {
+      logoEl.hidden = true;
+      logoEl.removeAttribute('src');
+    }
     var img = document.getElementById('detailImg');
     img.src = decodeURI(item.img);
     img.alt = item.name;
