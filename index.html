@@ -593,6 +593,9 @@ body::before,html.dark-mode body::before{display:none}
     backdrop-filter:none!important;
     -webkit-backdrop-filter:none!important;
   }
+  /* 上面禁用了全部动画，需把描边标题钉在「绘制完成」状态，否则手机上整块标题不可见 */
+  .stroke-title__char{animation:none!important;stroke-dashoffset:0!important}
+  .stroke-title__fill{animation:none!important;opacity:1!important}
   .stars-bg{display:none}
   .header-inner::before,
   .spec-btn::after{display:none}
@@ -606,10 +609,41 @@ body::before,html.dark-mode body::before{display:none}
   .spec-btn:active{transform:none!important}
   .modal-box{background:#0c0c0e!important;box-shadow:none!important}
 }
+
+/* ---------- 12. 春节烟花 + 星空叠加 + 底部倒计时 ---------- */
+#fireworksLayer{
+  position:fixed;inset:0;width:100%;height:100%;
+  z-index:-1;pointer-events:none;display:none;
+}
+body.sf-fireworks #fireworksLayer{display:block}
+.sf-countdown{
+  display:inline-flex;align-items:center;gap:9px;
+  margin-top:16px;padding:8px 16px;border-radius:999px;white-space:nowrap;
+  background:rgba(127,127,127,.12);border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 rgba(127,127,127,.15);
+  color:var(--ink);font-size:.82rem;letter-spacing:.03em;
+  user-select:none;-webkit-user-select:none;
+}
+.sf-countdown__seal{
+  display:inline-grid;place-items:center;width:22px;height:22px;flex:none;
+  border-radius:5px;background:#c0392b;color:#fff;
+  font-size:.78rem;font-weight:700;line-height:1;
+  box-shadow:0 1px 4px rgba(192,57,43,.5);
+}
+.sf-countdown__label{color:var(--accent);font-weight:600;letter-spacing:.06em}
+.sf-countdown__time{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+.sf-countdown__time b{font-weight:700;color:var(--ink)}
+body.sf-fireworks .sf-countdown__seal{background:#e74c3c;box-shadow:0 0 12px rgba(231,76,60,.6)}
+@media (max-width:768px){
+  .sf-countdown{padding:6px 12px;gap:7px;font-size:.74rem}
+  .sf-countdown__seal{width:19px;height:19px;font-size:.7rem}
+}
 </style>
 </head>
 <body>
 <div class="stars-bg" aria-hidden="true"><div class="particles-container" id="particles-container"><canvas class="particles-canvas" id="particles-canvas" aria-hidden="true"></canvas></div></div>
+<!-- 春节烟花 + 星空叠加层（WebGL 星空之上、正文之下） -->
+<canvas id="fireworksLayer" aria-hidden="true"></canvas>
 <script>
 (function () {
   'use strict';
@@ -1616,6 +1650,12 @@ void main() {
 <footer class="site-footer">
   <p>版权所有 © 2026 kgdream · <a href="https://www.kgdream.cc.cd" target="_blank" rel="noopener">www.kgdream.cc.cd</a></p>
   <p style="margin-top:6px">本附加条款受中华人民共和国著作权法及国际公约保护</p>
+  <!-- ============ 春节倒计时（版权信息下方） ============ -->
+  <div class="sf-countdown" id="sfCountdown" role="timer" aria-label="春节倒计时">
+    <span class="sf-countdown__seal" aria-hidden="true">春</span>
+    <span class="sf-countdown__label" id="sfLabel">距春节还有</span>
+    <span class="sf-countdown__time"><b id="sfDays">--</b> 天 <b id="sfHours">--</b>:<b id="sfMins">--</b>:<b id="sfSecs">--</b></span>
+  </div>
 </footer>
 
 <!-- ============ 移动端底部导航 ============ -->
@@ -1843,7 +1883,7 @@ void main() {
   renderList();
 
   /* ---------- 4. 底部截图：漂移墙（漂移墙.html） ---------- */
-  // IndexData 目录下的截图（新增图片时在此补一行即可）
+  // 兜底清单：离线 / GitHub API 不可用时显示。在线时会自动扫描 IndexData 全部图片，新增图片无需改代码。
   var galleryItems = [
     { src: 'IndexData/kgNAS.png', label: 'KgPan' },
     { src: 'IndexData/KGDream chrome扩展.png', label: 'KGDream chrome扩展' },
@@ -1859,6 +1899,22 @@ void main() {
     { src: 'IndexData/壁纸pro版本.png', label: 'kgBing壁纸 Pro' },
     { src: 'IndexData/起始页.png', label: '起始页' }
   ];
+  // 文件名 → 显示名（仅美化已知项；新图片自动用文件名，无需维护此表）
+  var GALLERY_LABELS = {
+    'kgNAS.png': 'KgPan', 'KGDream chrome扩展.png': 'KGDream chrome扩展',
+    'Kg跃点网络优先切换.png': 'Kg跃点网络优先切换', 'KGCode.png': '千克KG Code',
+    'MC服务器启动器-CLI.png': '我的世界服务器启动器-CLI', '壁纸.png': 'kgBing壁纸',
+    'MC服务器启动器.png': '我的世界服务器启动器', '收银.png': 'KG收银', '门铃.png': '门铃',
+    'windows11仿mac.png': 'Windows10&11仿MacOS', 'KGTV.png': 'KTV',
+    '壁纸pro版本.png': 'kgBing壁纸 Pro', '起始页.png': '起始页'
+  };
+  var rebuildGallery = null;
+  // 供自动发现脚本替换截图清单并重建漂移墙
+  window.KG_SET_GALLERY = function (items) {
+    if (!items || !items.length) return;
+    galleryItems = items;
+    if (typeof rebuildGallery === 'function') rebuildGallery();
+  };
 
   try {
   (function initDriftWall() {
@@ -2061,6 +2117,7 @@ void main() {
       requestAnimationFrame(animate);
     }
     build();
+    rebuildGallery = build;
     requestAnimationFrame(animate);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
@@ -2090,10 +2147,14 @@ void main() {
       fallbackWall.style.webkitMaskImage = 'none';
       fallbackWall.style.maskImage = 'none';
       fallbackPlane.style.cssText = 'position:absolute;top:0;left:0;transform:none;display:flex;flex-wrap:wrap;gap:18px;justify-content:center;width:100%;height:100%;overflow:auto';
-      fallbackPlane.innerHTML = galleryItems.map(function (item) {
-        return '<div class="drift-wall__tile dw-fallback" data-image="' + item.src + '" data-title="' + item.label + '" role="button" tabindex="0">' +
-          '<span class="drift-wall__inner"><img src="' + item.src + '" alt="' + item.label + '" loading="lazy"><span class="drift-wall__overlay"></span></span></div>';
-      }).join('');
+      function renderFallback() {
+        fallbackPlane.innerHTML = galleryItems.map(function (item) {
+          return '<div class="drift-wall__tile dw-fallback" data-image="' + item.src + '" data-title="' + item.label + '" role="button" tabindex="0">' +
+            '<span class="drift-wall__inner"><img src="' + item.src + '" alt="' + item.label + '" loading="lazy"><span class="drift-wall__overlay"></span></span></div>';
+        }).join('');
+      }
+      renderFallback();
+      rebuildGallery = renderFallback;
     }
   }
 
@@ -2352,6 +2413,357 @@ void main() {
   window.addEventListener('hashchange', openFromHash);
   openFromHash();
 
+})();
+</script>
+
+<!-- ============ 截图自动发现：扫描 IndexData 全部图片（新增图片无需改代码） ============ -->
+<script>
+/* ============================================================
+   KGDREAM 截图自动发现
+   通过 GitHub Contents API 列出 IndexData 目录下所有图片；
+   新增图片只要上传到该目录即自动出现在漂移墙，无需改 HTML/JS。
+   失败时保留上方兜底清单，绝不阻断页面。
+   ============================================================ */
+(function () {
+  'use strict';
+  if (!window.fetch) return;
+  var API = 'https://api.github.com/repos/kgdream/kgdream.github.io/contents/IndexData';
+  var EXT = /\.(png|jpe?g|gif|webp|bmp|svg|avif)$/i;
+  var LABELS = {
+    'kgNAS.png': 'KgPan', 'KGDream chrome扩展.png': 'KGDream chrome扩展',
+    'Kg跃点网络优先切换.png': 'Kg跃点网络优先切换', 'KGCode.png': '千克KG Code',
+    'MC服务器启动器-CLI.png': '我的世界服务器启动器-CLI', '壁纸.png': 'kgBing壁纸',
+    'MC服务器启动器.png': '我的世界服务器启动器', '收银.png': 'KG收银', '门铃.png': '门铃',
+    'windows11仿mac.png': 'Windows10&11仿MacOS', 'KGTV.png': 'KTV',
+    '壁纸pro版本.png': 'kgBing壁纸 Pro', '起始页.png': '起始页'
+  };
+  var ctrl = window.AbortController ? new AbortController() : null;
+  var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
+  fetch(API, ctrl ? { signal: ctrl.signal, cache: 'no-store' } : { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (list) {
+      clearTimeout(timer);
+      if (!Array.isArray(list)) return;
+      var imgs = list.filter(function (f) { return f.type === 'file' && EXT.test(f.name); })
+        .sort(function (a, b) { return a.name.localeCompare(b.name, 'zh-CN'); })
+        .map(function (f) { return { src: 'IndexData/' + f.name, label: LABELS[f.name] || f.name.replace(EXT, '') }; });
+      if (imgs.length) window.KG_SET_GALLERY(imgs);
+    })
+    .catch(function () { clearTimeout(timer); /* 离线：保留兜底清单 */ });
+})();
+</script>
+
+<!-- ============ 春节特效：chinese-days 数据 + 烟花星空 + 倒计时 ============ -->
+<script>
+/* ============================================================
+   KGDREAM 春节特效
+   1. 通过 chinese-days CDN JSON 判定当日是否处于春节连续假期
+   2. 春节当天自动开启 / 连点背景 5 下开启：烟花 + 星空叠加动画
+   3. 页面底部实时春节倒计时（节日期间显示假期剩余）
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ---------- 0. 工具 ---------- */
+  var $ = function (id) { return document.getElementById(id); };
+  var pad2 = function (n) { return n < 10 ? '0' + n : '' + n; };
+  var localDay = function (d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
+  var fromDay = function (s) { var p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var isMobile = window.matchMedia && window.matchMedia('(max-width:768px)').matches;
+
+  /* ---------- 1. 数据：chinese-days CDN + 内置兜底 ---------- */
+  // 静态 JSON，无需服务端。按年份版本：https://cdn.jsdelivr.net/npm/chinese-days/dist/years/2026.json
+  var CDN = 'https://cdn.jsdelivr.net/npm/chinese-days/dist/chinese-days.json';
+  // 兜底：2004–2027 全部春节假期区间（2026 为 02-15 ~ 02-23，与国务院放假安排一致）
+  var FALLBACK = [
+    ['2004-01-22','2004-01-28'],['2005-02-09','2005-02-15'],['2006-01-29','2006-02-04'],
+    ['2007-02-18','2007-02-24'],['2008-02-06','2008-02-12'],['2009-01-25','2009-01-31'],
+    ['2010-02-13','2010-02-19'],['2011-02-02','2011-02-08'],['2012-01-22','2012-01-28'],
+    ['2013-02-09','2013-02-15'],['2014-01-31','2014-02-06'],['2015-02-18','2015-02-24'],
+    ['2016-02-07','2016-02-13'],['2017-01-27','2017-02-02'],['2018-02-15','2018-02-21'],
+    ['2019-02-04','2019-02-10'],['2020-01-24','2020-02-02'],['2021-02-11','2021-02-17'],
+    ['2022-01-31','2022-02-06'],['2023-01-21','2023-01-27'],['2024-02-10','2024-02-17'],
+    ['2025-01-28','2025-02-04'],['2026-02-15','2026-02-23'],['2027-02-05','2027-02-13']
+  ];
+  var blocks = FALLBACK.slice();
+
+  /* ---- 农历正月初一推算（1900–2100）：数据源停更后的本地兜底 ---- */
+  // 压缩农历表：每年 16 位表示 12/13 个月大小，低 4 位表示闰月，bit16 表示闰月天数
+  var LUNAR_INFO = [
+    0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,
+    0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,
+    0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,
+    0x06566,0x0d4a0,0x0ea50,0x06e95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,
+    0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,
+    0x06ca0,0x0b550,0x15355,0x04da0,0x0a5d0,0x14573,0x052d0,0x0a9a8,0x0e950,0x06aa0,
+    0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,
+    0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b5a0,0x195a6,
+    0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,
+    0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x05ac0,0x0ab60,0x096d5,0x092e0,
+    0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,
+    0x0a950,0x0b4a0,0x0baa4,0x0ad50,0x055d9,0x04ba0,0x0a5b0,0x15176,0x052b0,0x0a930,
+    0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,
+    0x05aa0,0x076a3,0x096d0,0x04bd7,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,
+    0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0,
+    0x14b63,0x09370,0x049f8,0x04970,0x064b0,0x168a6,0x0ea50,0x06b20,0x1a6c4,0x0aae0,
+    0x0a2e0,0x0d2e3,0x0c960,0x0d557,0x0d4a0,0x0da50,0x05d55,0x056a0,0x0a6d0,0x055d4,
+    0x052d0,0x0a9b8,0x0a950,0x0b4a0,0x0b6a6,0x0ad50,0x055a0,0x0aba4,0x0a5b0,0x052b0,
+    0x0b273,0x06930,0x07337,0x06aa0,0x0ad50,0x14b55,0x04b60,0x0a570,0x054e4,0x0d160,
+    0x0e968,0x0d520,0x0daa0,0x16aa6,0x056d0,0x04ae0,0x0a9d4,0x0a2d0,0x0d150,0x0f252,
+    0x0d520
+  ];
+  function lunarLeapMonth(y) { return LUNAR_INFO[y - 1900] & 0xf; }
+  function lunarLeapDays(y) {
+    if (lunarLeapMonth(y)) return (LUNAR_INFO[y - 1900] & 0x10000) ? 30 : 29;
+    return 0;
+  }
+  function lunarYearDays(y) {
+    var sum = 348; // 12 * 29
+    for (var i = 0x8000; i > 0x8; i >>= 1) sum += (LUNAR_INFO[y - 1900] & i) ? 1 : 0;
+    return sum + lunarLeapDays(y);
+  }
+  // 返回 y 年农历正月初一对应的公历 Date（本地零点）；超出表范围返回 null
+  function chineseNewYear(y) {
+    if (y < 1901 || y > 2100) return null;
+    var offset = 0;
+    for (var i = 1900; i < y; i++) offset += lunarYearDays(i);
+    return new Date(1900, 0, 31 + offset); // 1900-01-31 为农历 1900 年正月初一
+  }
+  // 合并数据源与农历推算：某年春节未被数据覆盖时，用「除夕 ~ 初七」区间补上
+  function effectiveBlocks() {
+    var out = blocks.slice();
+    var nowY = new Date().getFullYear();
+    for (var y = nowY - 1; y <= nowY + 2; y++) {
+      var cny = chineseNewYear(y);
+      if (!cny) continue;
+      var day = localDay(cny);
+      var covered = false;
+      for (var j = 0; j < out.length; j++) {
+        if (day >= out[j][0] && day <= out[j][1]) { covered = true; break; }
+      }
+      if (!covered) {
+        var s = new Date(cny.getTime() - 86400000);       // 除夕
+        var e = new Date(cny.getTime() + 6 * 86400000);    // 初七
+        out.push([localDay(s), localDay(e)]);
+      }
+    }
+    out.sort(function (a, b) { return a[0] < b[0] ? -1 : (a[0] > b[0] ? 1 : 0); });
+    return out;
+  }
+
+  function dayDiff(a, b) { return Math.round((fromDay(b).getTime() - fromDay(a).getTime()) / 86400000); }
+  function parseBlocks(holidays) {
+    var days = [];
+    for (var key in holidays) {
+      if (!Object.prototype.hasOwnProperty.call(holidays, key)) continue;
+      if (/春节|Spring Festival/i.test(holidays[key])) days.push(key);
+    }
+    days.sort();
+    var out = [], cur = null;
+    for (var i = 0; i < days.length; i++) {
+      var d = days[i];
+      if (cur && dayDiff(cur[1], d) === 1) cur[1] = d;
+      else { cur = [d, d]; out.push(cur); }
+    }
+    return out;
+  }
+  function loadData() {
+    if (!window.fetch) return;
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
+    fetch(CDN, ctrl ? { signal: ctrl.signal, cache: 'force-cache' } : { cache: 'force-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (json) {
+        clearTimeout(timer);
+        if (!json || !json.holidays) return;
+        var parsed = parseBlocks(json.holidays);
+        if (parsed.length) { blocks = parsed; refresh(); }
+      })
+      .catch(function () { clearTimeout(timer); /* 断网时用内置数据，功能不失效 */ });
+  }
+
+  /* ---------- 2. 状态：是否春节 / 倒计时目标 ---------- */
+  var state = { inFestival: false, target: null, label: '距春节还有' };
+  function refresh() {
+    var today = localDay(new Date());
+    var all = effectiveBlocks(); // 数据源 + 农历推算（覆盖 2028 及以后）
+    var inF = false, endDay = null, nextStart = null;
+    for (var i = 0; i < all.length; i++) {
+      var b = all[i];
+      if (today >= b[0] && today <= b[1]) { inF = true; endDay = b[1]; break; }
+      if (b[0] > today && !nextStart) nextStart = b[0];
+    }
+    state.inFestival = inF;
+    if (inF) {
+      state.target = new Date(fromDay(endDay).getTime() + 86400000 - 1); // 假期最后一天 23:59:59.999
+      state.label = '春节假期剩余';
+      if (!reduced) setFireworks(true); // 春节连续假期自动开启烟花星空
+    } else {
+      state.target = nextStart ? fromDay(nextStart) : null;
+      state.label = nextStart ? '距春节还有' : '春节数据待更新';
+    }
+    updateCountdown();
+  }
+
+  var elD = $('sfDays'), elH = $('sfHours'), elM = $('sfMins'), elS = $('sfSecs'), elLabel = $('sfLabel');
+  function updateCountdown() {
+    if (!elD) return;
+    if (elLabel) elLabel.textContent = state.label;
+    if (!state.target) {
+      elD.textContent = elH.textContent = elM.textContent = elS.textContent = '--';
+      return;
+    }
+    var sec = Math.max(0, Math.floor((state.target.getTime() - Date.now()) / 1000));
+    elD.textContent = pad2(Math.floor(sec / 86400));
+    elH.textContent = pad2(Math.floor((sec % 86400) / 3600));
+    elM.textContent = pad2(Math.floor((sec % 3600) / 60));
+    elS.textContent = pad2(sec % 60);
+  }
+  setInterval(updateCountdown, 1000);
+
+  /* ---------- 3. 烟花 + 星空叠加（2D Canvas） ---------- */
+  var canvas = $('fireworksLayer');
+  var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+  var W = 0, H = 0, DPR = 1;
+  var stars = [], rockets = [], parts = [];
+  var raf = 0, last = 0, on = false, visible = true;
+  var PALETTE = ['#ff3b30','#ffd166','#ff9f1c','#ffe66d','#ef476f','#f78ca0','#4dd4ac','#6ad7ff','#ffffff'];
+  var BURST = isMobile ? 46 : 90;
+
+  function resize() {
+    if (!ctx) return;
+    W = window.innerWidth; H = window.innerHeight;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    stars = [];
+    var n = isMobile ? 55 : 110;
+    for (var i = 0; i < n; i++) {
+      stars.push({ x: Math.random() * W, y: Math.random() * H * 0.92,
+        r: Math.random() * 1.2 + 0.3, a: Math.random() * 0.5 + 0.25,
+        s: Math.random() * 2 + 0.8, p: Math.random() * 6.28 });
+    }
+  }
+  function spawnRocket() {
+    if (!W) return;
+    rockets.push({ x: W * (0.08 + Math.random() * 0.84), y: H + 6,
+      vx: (Math.random() - 0.5) * 0.5, vy: -(6.5 + Math.random() * 3.5),
+      top: H * (0.12 + Math.random() * 0.38), px: 0, py: 0,
+      color: PALETTE[(Math.random() * PALETTE.length) | 0] });
+  }
+  function explode(r) {
+    var cap = isMobile ? 420 : 900;
+    for (var i = 0; i < BURST; i++) {
+      var a = Math.random() * Math.PI * 2;
+      var sp = (0.8 + Math.random() * 3.6) * (isMobile ? 0.8 : 1);
+      parts.push({ x: r.x, y: r.y, px: r.x, py: r.y,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        life: 1, decay: 0.008 + Math.random() * 0.014,
+        color: Math.random() < 0.72 ? r.color : PALETTE[(Math.random() * PALETTE.length) | 0],
+        size: Math.random() * 1.8 + 0.9 });
+    }
+    if (parts.length > cap) parts.splice(0, parts.length - cap);
+  }
+  function frame(now) {
+    raf = 0;
+    if (!on || !visible || document.hidden) return;
+    var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
+    last = now;
+    var step = dt * 60, t = now / 1000;
+    ctx.clearRect(0, 0, W, H);
+
+    // 星空：缓慢呼吸闪烁，叠加在原 WebGL 星空之上
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      ctx.globalAlpha = s.a * (0.55 + 0.45 * Math.sin(t * s.s + s.p));
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // 自动发射
+    if (!reduced && Math.random() < dt * (isMobile ? 0.9 : 1.7)) spawnRocket();
+
+    // 上升的烟花弹 + 尾迹
+    for (var i = rockets.length - 1; i >= 0; i--) {
+      var r = rockets[i];
+      r.px = r.x; r.py = r.y;
+      r.vy += dt * 1.8;
+      r.x += r.vx * step; r.y += r.vy * step;
+      ctx.globalAlpha = 0.95; ctx.strokeStyle = r.color; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(r.px, r.py); ctx.lineTo(r.x, r.y); ctx.stroke();
+      ctx.globalAlpha = 0.35; ctx.fillStyle = r.color;
+      ctx.beginPath(); ctx.arc(r.x, r.y, 3.2, 0, 6.2832); ctx.fill();
+      ctx.globalAlpha = 1;
+      if (r.y <= r.top || r.vy >= -0.6) { explode(r); rockets.splice(i, 1); }
+    }
+
+    // 爆炸粒子：重力 + 阻尼 + 渐隐 + 短尾迹
+    for (var i = parts.length - 1; i >= 0; i--) {
+      var p = parts[i];
+      p.px = p.x; p.py = p.y;
+      p.vy += dt * 3.2; p.vx *= 0.992; p.vy *= 0.992;
+      p.x += p.vx * step; p.y += p.vy * step;
+      p.life -= p.decay * step;
+      if (p.life <= 0) { parts.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, 6.2832); ctx.fill();
+      ctx.globalAlpha *= 0.35; ctx.strokeStyle = p.color; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(frame);
+  }
+  function setFireworks(next) {
+    next = !!next;
+    if (on === next) return;
+    on = next;
+    document.body.classList.toggle('sf-fireworks', on);
+    if (on) {
+      resize();
+      if (!reduced) { spawnRocket(); spawnRocket(); }
+      last = 0;
+      if (!raf) raf = requestAnimationFrame(frame);
+    } else {
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      rockets = []; parts = [];
+      if (ctx) ctx.clearRect(0, 0, W, H);
+    }
+  }
+  function toggleFireworks() { setFireworks(!on); }
+
+  /* ---------- 4. 连点背景 5 下切换烟花星空 ---------- */
+  var SKIP = 'a,button,input,textarea,select,[role="button"],[data-contact],.modal,.glass-icon,.spec-btn,.pwd-tip,.bottom-nav,.site-header,.drift-wall__tile,.sf-countdown';
+  var clicks = 0, lastClick = 0, clickTimer = 0;
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    var t = e.target;
+    if (t && t.closest && t.closest(SKIP)) { clicks = 0; return; }
+    if (document.querySelector('.modal.is-open')) { clicks = 0; return; }
+    var now = Date.now();
+    if (now - lastClick > 1500) clicks = 0;
+    lastClick = now;
+    clicks++;
+    clearTimeout(clickTimer);
+    clickTimer = setTimeout(function () { clicks = 0; }, 1500);
+    if (clicks >= 5) { clicks = 0; clearTimeout(clickTimer); toggleFireworks(); }
+  }, { passive: true });
+
+  /* ---------- 5. 生命周期 ---------- */
+  window.addEventListener('resize', function () { if (on) resize(); }, { passive: true });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) last = 0;
+    else if (on && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+  });
+
+  refresh();       // 先用内置数据立即给出倒计时 / 春节判定
+  updateCountdown();
+  loadData();      // 再用 CDN 数据校准（2004–2026，含 2020 春节延长）
 })();
 </script>
 </body>
