@@ -1,0 +1,3511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f4f1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="千克之梦数据归档：把 x.html 导出的 JSON 备份保存到自己的 Cloudflare，支持上传、下载、删除与自动清理。">
+<title>数据归档 · HelloKG</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161614'/%3E%3Cpath d='M19 17v30M19 32l12-15M19 32l12 15M39 17v30M39 46h10' stroke='%23f3f1ea' stroke-width='5' fill='none'/%3E%3C/svg%3E">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("__kgdata_theme_v1");
+    var theme = (saved === "light" || saved === "dark") ? saved : ((window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (e) {
+    document.documentElement.setAttribute("data-theme", "light");
+  }
+})();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f4f4f1;
+    --surface: #ffffff;
+    --surface-2: #f6f6f3;
+    --surface-3: #efefeb;
+    --ink: #17181a;
+    --ink-2: #40434a;
+    --muted: #6c7079;
+    --faint: #989ca5;
+    --line: #e6e6e1;
+    --line-strong: #d2d2cb;
+    --accent: #1c6b4a;
+    --accent-hover: #16583c;
+    --accent-ink: #ffffff;
+    --accent-soft: #e9f3ee;
+    --accent-line: #bcd9cb;
+    --danger: #b23a2b;
+    --danger-soft: #f9ece9;
+    --on-danger: #ffffff;
+    --warn: #98620f;
+    --ring: rgba(28, 107, 74, .24);
+    --overlay: rgba(20, 22, 26, .46);
+    --topbar: rgba(255, 255, 255, .86);
+    --shadow-sm: 0 1px 2px rgba(20, 22, 26, .05);
+    --shadow-md: 0 8px 24px rgba(20, 22, 26, .08), 0 2px 6px rgba(20, 22, 26, .04);
+    --shadow-lg: 0 24px 64px rgba(20, 22, 26, .18), 0 4px 12px rgba(20, 22, 26, .06);
+    --r-xs: 6px;
+    --r-sm: 10px;
+    --r-md: 14px;
+    --r-lg: 18px;
+    --r-xl: 22px;
+    --r-pill: 999px;
+    --font-ui: "MiSans", "HarmonyOS Sans SC", "PingFang SC", "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, "Courier New", monospace;
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0e0f10;
+    --surface: #17181a;
+    --surface-2: #1e2023;
+    --surface-3: #26292d;
+    --ink: #f1f1ee;
+    --ink-2: #c6c9cf;
+    --muted: #989ca5;
+    --faint: #6d717a;
+    --line: #282b2f;
+    --line-strong: #3b3f45;
+    --accent: #63c59c;
+    --accent-hover: #7bd3ae;
+    --accent-ink: #0b2017;
+    --accent-soft: #14271f;
+    --accent-line: #2c5642;
+    --danger: #f0917f;
+    --danger-soft: #2e1c19;
+    --on-danger: #2a0d08;
+    --warn: #e0b060;
+    --ring: rgba(99, 197, 156, .24);
+    --overlay: rgba(0, 0, 0, .62);
+    --topbar: rgba(14, 15, 16, .86);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, .32), 0 2px 6px rgba(0, 0, 0, .2);
+    --shadow-lg: 0 24px 64px rgba(0, 0, 0, .55), 0 4px 12px rgba(0, 0, 0, .3);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-gutter: stable; }
+  html.modal-open, html.modal-open body { overflow: hidden; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  [hidden] { display: none !important; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  a { color: inherit; }
+  code { font-family: var(--font-mono); }
+
+  .svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .ico {
+    width: 18px; height: 18px; display: inline-block; flex: none;
+    fill: none; stroke: currentColor; stroke-width: 1.8;
+    stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px;
+  }
+
+  /* 顶部进度条 */
+  .top-progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 140; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity .2s; }
+  .top-progress.is-active { opacity: 1; }
+  .top-progress::before { content: ""; position: absolute; top: 0; left: 0; width: 42%; height: 100%; background: var(--accent); border-radius: 2px; animation: topSlide 1.05s ease-in-out infinite; }
+  @keyframes topSlide { 0% { transform: translateX(-110%); } 100% { transform: translateX(340%); } }
+
+  /* 顶栏 */
+  .app { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--topbar);
+    -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    backdrop-filter: blur(16px) saturate(1.5);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 860px; margin: 0 auto; height: 56px;
+    padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-mark {
+    width: 28px; height: 28px; border-radius: 8px; flex: none;
+    display: grid; place-items: center;
+    background: var(--ink); color: var(--surface);
+    font-size: 14px; font-weight: 750; letter-spacing: -.02em; line-height: 1;
+  }
+  .brand-name { font-size: 14.5px; font-weight: 650; letter-spacing: -.01em; white-space: nowrap; }
+  .top-actions { display: flex; align-items: center; gap: 6px; }
+  .top-deploy { height: 32px; }
+
+  .conn-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    height: 32px; padding: 0 12px; border-radius: var(--r-pill);
+    border: 1px solid var(--line); background: var(--surface);
+    color: var(--ink-2); font-size: 12.5px; font-weight: 550; white-space: nowrap;
+    transition: border-color .15s, background .15s, color .15s;
+  }
+  .conn-pill:hover { border-color: var(--line-strong); }
+  .conn-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); flex: none; transition: background .15s; }
+  .conn-pill.is-ready { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); }
+  .conn-pill.is-ready .conn-dot { background: var(--accent); }
+  .conn-pill.is-loading { color: var(--warn); border-color: var(--line-strong); }
+  .conn-pill.is-loading .conn-dot { background: var(--warn); animation: pulseDot 1s ease-in-out infinite; }
+  .conn-pill.is-error { color: var(--danger); border-color: var(--line-strong); background: var(--danger-soft); }
+  .conn-pill.is-error .conn-dot { background: var(--danger); }
+  @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+
+  /* 按钮 */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    height: 36px; padding: 0 14px;
+    border: 1px solid transparent; border-radius: var(--r-sm);
+    background: transparent; color: var(--ink);
+    font-size: 13px; font-weight: 550; line-height: 1; white-space: nowrap;
+    transition: background .15s, border-color .15s, color .15s, opacity .15s;
+    user-select: none;
+  }
+  .btn .ico { width: 16px; height: 16px; vertical-align: 0; }
+  .btn:disabled { opacity: .45; }
+  .btn-primary:disabled, .btn-solid:disabled, .btn-danger:disabled { opacity: 1; background: var(--surface-3); border-color: var(--line); color: var(--faint); }
+  .btn-sm { height: 30px; padding: 0 10px; font-size: 12.5px; border-radius: 9px; }
+  .btn-sm .ico { width: 15px; height: 15px; }
+  .btn-grow { flex: 1 1 auto; min-width: 0; }
+  .btn-primary, .btn-solid { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover:not(:disabled), .btn-solid:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn-ghost { background: var(--surface); border-color: var(--line); color: var(--ink); }
+  .btn-ghost:hover:not(:disabled) { background: var(--surface-2); border-color: var(--line-strong); }
+  .btn-quiet { color: var(--muted); }
+  .btn-quiet:hover:not(:disabled) { background: var(--surface-2); color: var(--ink); }
+  .btn-danger { background: var(--danger); border-color: var(--danger); color: var(--on-danger); }
+  .btn-danger:hover:not(:disabled) { filter: brightness(1.06); }
+  .btn-danger-quiet { color: var(--danger); }
+  .btn-danger-quiet:hover:not(:disabled) { background: var(--danger-soft); color: var(--danger); }
+  .icon-btn {
+    width: 34px; height: 34px; flex: none; padding: 0;
+    display: inline-grid; place-items: center;
+    border: 0; border-radius: 10px; background: transparent; color: var(--muted);
+    transition: background .15s, color .15s;
+  }
+  .icon-btn:hover { background: var(--surface-2); color: var(--ink); }
+  .icon-btn.small { width: 30px; height: 30px; border-radius: 9px; }
+  .icon-btn.small .ico { width: 16px; height: 16px; }
+  .icon-btn.is-spinning .ico { animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .spinner {
+    width: 14px; height: 14px; display: inline-block; flex: none; vertical-align: -2px;
+    border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%;
+    animation: spin .7s linear infinite;
+  }
+
+  /* 页面 */
+  .page {
+    width: 100%; max-width: 860px; margin: 0 auto; flex: 1 0 auto;
+    padding: 26px 20px 44px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 2px; }
+  .page-head h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.025em; line-height: 1.25; }
+  .lede { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+
+  /* 概览 */
+  .overview {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--r-lg); box-shadow: var(--shadow-sm); overflow: hidden;
+  }
+  .ov-item { padding: 13px 16px; min-width: 0; }
+  .ov-item + .ov-item { border-left: 1px solid var(--line); }
+  .ov-label { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+  .ov-value {
+    display: flex; align-items: baseline; gap: 4px; margin-top: 3px;
+    font-size: 19px; font-weight: 650; letter-spacing: -.02em; line-height: 1.3;
+    font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ov-value small { font-size: 11.5px; font-weight: 500; color: var(--faint); letter-spacing: 0; }
+  .ov-sub { margin-top: 2px; font-size: 11.5px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .meter { height: 3px; margin-top: 7px; border-radius: var(--r-pill); background: var(--surface-3); overflow: hidden; }
+  .meter > span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--accent); transition: width .35s ease, background .2s; }
+  .meter.is-high > span { background: var(--danger); }
+
+  .stack { display: flex; flex-direction: column; gap: 14px; }
+
+  /* 卡片 */
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--r-lg); box-shadow: var(--shadow-sm);
+  }
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 15px 20px 0;
+  }
+  .card-head h2 { margin: 0; font-size: 14.5px; font-weight: 650; letter-spacing: -.01em; }
+  .card-note { font-size: 12px; color: var(--faint); }
+  .card-body { padding: 13px 20px 20px; }
+
+  /* 上传区 */
+  .dropzone {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 18px; border: 1.5px dashed var(--line-strong); border-radius: var(--r-md);
+    background: var(--surface-2); cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .dropzone:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .upload-card.is-dragging .dropzone { border-color: var(--accent); background: var(--accent-soft); }
+  .dz-icon {
+    width: 42px; height: 42px; flex: none; display: grid; place-items: center;
+    border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--accent);
+  }
+  .dz-icon .ico { width: 20px; height: 20px; }
+  .dz-copy { flex: 1 1 auto; min-width: 0; }
+  .dz-title { margin: 0; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .dz-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .dz-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+
+  .staged { display: flex; flex-direction: column; gap: 12px; }
+  .staged-file {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 10px 10px 12px; border: 1px solid var(--line);
+    border-radius: var(--r-md); background: var(--surface-2);
+  }
+  .file-badge {
+    width: 34px; height: 34px; flex: none; display: grid; place-items: center;
+    border-radius: 10px; background: var(--accent-soft); color: var(--accent);
+  }
+  .file-badge .ico { width: 18px; height: 18px; }
+  .staged-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+  .staged-info strong { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .staged-info span { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+  .staged-actions { display: flex; gap: 8px; }
+
+  /* 标签 */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    display: inline-flex; align-items: center; height: 22px; padding: 0 8px;
+    border-radius: var(--r-xs); border: 1px solid var(--line); background: var(--surface-2);
+    color: var(--muted); font-size: 11.5px; line-height: 1; white-space: nowrap;
+  }
+  .chip-accent { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); font-weight: 550; }
+
+  /* 表单 */
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .field-label { font-size: 12.5px; font-weight: 550; color: var(--ink-2); }
+  .field-help { font-size: 12px; color: var(--muted); line-height: 1.55; }
+  .field-help.is-error { color: var(--danger); }
+  input[type="text"], input[type="url"], input[type="password"], input[type="number"] {
+    height: 38px; width: 100%; padding: 0 12px;
+    border: 1px solid var(--line-strong); border-radius: var(--r-sm);
+    background: var(--surface); color: var(--ink); font-size: 13.5px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input::placeholder { color: var(--faint); }
+  input[type="text"]:focus, input[type="url"]:focus, input[type="password"]:focus, input[type="number"]:focus {
+    outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring);
+  }
+  input.is-invalid { border-color: var(--danger); }
+  input:disabled { background: var(--surface-2); color: var(--muted); }
+  .input-affix { position: relative; display: flex; }
+  .input-affix input { padding-right: 56px; }
+  .affix-btn {
+    position: absolute; top: 4px; right: 4px; height: 30px; padding: 0 9px;
+    border: 0; border-radius: 8px; background: transparent; color: var(--muted);
+    font-size: 12px; font-weight: 550;
+  }
+  .affix-btn:hover { background: var(--surface-2); color: var(--ink); }
+  .link-btn {
+    padding: 0; border: 0; background: transparent; color: var(--accent);
+    font-size: inherit; text-decoration: underline; text-underline-offset: 2px;
+  }
+  .form-msg {
+    margin: 0; padding: 8px 10px; border-radius: var(--r-sm);
+    background: var(--danger-soft); color: var(--danger);
+    font-size: 12.5px; line-height: 1.5;
+  }
+  .hint { margin: 0; font-size: 12px; color: var(--faint); line-height: 1.55; }
+
+  /* 设置折叠 */
+  .fold-summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 15px 20px; cursor: pointer; list-style: none; user-select: none;
+    border-radius: var(--r-lg);
+  }
+  .fold-summary::-webkit-details-marker { display: none; }
+  .fold-summary:hover .fold-chevron { color: var(--ink); }
+  .fold-heading { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; min-width: 0; }
+  .fold-heading h2 { margin: 0; font-size: 14.5px; font-weight: 650; letter-spacing: -.01em; }
+  .fold-meta { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .fold-chevron { display: inline-grid; place-items: center; color: var(--muted); transition: transform .2s ease, color .15s; flex: none; }
+  .fold[open] .fold-chevron { transform: rotate(180deg); }
+  .fold-body {
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 4px 20px 18px; border-top: 1px solid var(--line); margin-top: 0;
+  }
+  .setting-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 11px 0; border-bottom: 1px solid var(--line);
+  }
+  .setting-row:last-of-type { border-bottom: 0; }
+  .setting-copy { min-width: 0; }
+  .setting-copy label { display: block; font-size: 13.5px; font-weight: 550; color: var(--ink); cursor: pointer; }
+  .setting-copy p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .stepper {
+    display: inline-flex; align-items: center; flex: none; height: 36px;
+    border: 1px solid var(--line-strong); border-radius: var(--r-sm);
+    background: var(--surface); overflow: hidden;
+  }
+  .stepper button {
+    width: 34px; height: 34px; padding: 0; border: 0; background: transparent;
+    color: var(--ink-2); font-size: 16px; line-height: 1; display: grid; place-items: center;
+  }
+  .stepper button:hover:not(:disabled) { background: var(--surface-2); color: var(--ink); }
+  .stepper button:disabled { opacity: .3; }
+  .stepper input[type="number"] {
+    width: 46px; height: 34px; padding: 0; border: 0; border-left: 1px solid var(--line); border-right: 1px solid var(--line);
+    border-radius: 0; background: transparent; text-align: center; font-size: 13.5px; font-weight: 600;
+    -moz-appearance: textfield; appearance: textfield; box-shadow: none !important;
+  }
+  .stepper input[type="number"]::-webkit-outer-spin-button,
+  .stepper input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .stepper input[type="number"]:focus { border-color: var(--line); }
+  .stepper .unit { height: 34px; display: inline-flex; align-items: center; padding: 0 10px; background: var(--surface-2); color: var(--muted); font-size: 12px; border-left: 0; }
+  .settings-actions { display: flex; align-items: center; gap: 8px; padding-top: 12px; }
+  .settings-actions .btn-primary { min-width: 140px; }
+  .fold-body > .hint { margin-top: 10px; }
+  .fold-body > .form-msg { margin-top: 10px; }
+
+  /* 列表 */
+  .archive-head { padding-bottom: 14px; }
+  .head-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .count-tag {
+    display: inline-flex; align-items: center; height: 22px; padding: 0 8px;
+    border-radius: var(--r-xs); border: 1px solid var(--line); background: var(--surface-2);
+    color: var(--muted); font-size: 11.5px; font-weight: 500; white-space: nowrap;
+  }
+  .archive-tools { display: flex; align-items: center; gap: 6px; }
+  .sort-note { font-size: 12px; color: var(--faint); }
+  .list-region { border-top: 1px solid var(--line); min-height: 160px; border-radius: 0 0 var(--r-lg) var(--r-lg); overflow: hidden; }
+
+  .state-panel { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 38px 20px 40px; }
+  .state-icon {
+    width: 44px; height: 44px; display: grid; place-items: center; margin-bottom: 10px;
+    border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--line); color: var(--muted);
+  }
+  .state-panel.is-error .state-icon { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+  .state-title { margin: 0; font-size: 14.5px; font-weight: 600; }
+  .state-text { margin: 5px 0 0; font-size: 12.5px; color: var(--muted); max-width: 400px; line-height: 1.65; }
+  .state-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+
+  .backup-list { display: flex; flex-direction: column; }
+  .backup-item { display: flex; align-items: flex-start; gap: 12px; padding: 14px 20px; position: relative; transition: background .15s; }
+  .backup-item + .backup-item { border-top: 1px solid var(--line); }
+  .backup-item:hover { background: var(--surface-2); }
+  .backup-item.is-latest::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 0 3px 3px 0; background: var(--accent); }
+  .backup-item.is-new { animation: flashNew 2.2s ease; }
+  @keyframes flashNew { 0%, 45% { background: var(--accent-soft); } 100% { background: transparent; } }
+  .item-index { display: none; }
+  .item-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .item-title { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .item-name { margin: 0; font-size: 13.5px; font-weight: 600; overflow-wrap: anywhere; line-height: 1.45; }
+  .badge {
+    display: inline-flex; align-items: center; height: 19px; padding: 0 6px; border-radius: 5px;
+    background: var(--accent); color: var(--accent-ink); font-size: 10.5px; font-weight: 650; letter-spacing: .01em;
+  }
+  .item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; font-size: 11.5px; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .item-meta span { white-space: nowrap; }
+  .item-meta .meta-format { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-mono); font-size: 11px; white-space: nowrap; }
+  .item-actions { display: flex; align-items: center; gap: 6px; flex: none; padding-top: 1px; }
+
+  .skeleton { padding: 4px 0; }
+  .sk-row { display: flex; align-items: center; gap: 12px; padding: 15px 20px; }
+  .sk-row + .sk-row { border-top: 1px solid var(--line); }
+  .sk-line { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .sk-block {
+    display: block; border-radius: 6px;
+    background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 37%, var(--surface-2) 63%);
+    background-size: 400% 100%; animation: shimmer 1.4s ease infinite;
+  }
+  @keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+
+  /* 页脚 */
+  .footer { border-top: 1px solid var(--line); flex: none; }
+  .footer-inner {
+    max-width: 860px; margin: 0 auto; padding: 16px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; color: var(--faint);
+  }
+
+  /* 弹窗 */
+  .modal {
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; background: var(--overlay);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    overflow-y: auto; animation: fadeIn .16s ease;
+  }
+  .modal-panel {
+    width: 100%; max-width: 440px; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px);
+    display: flex; flex-direction: column;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--r-xl); box-shadow: var(--shadow-lg);
+    animation: popIn .18s ease; outline: none;
+  }
+  .modal-sm { max-width: 440px; }
+  .modal-lg { max-width: 760px; }
+  .modal-panel > form { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+  .modal-head {
+    flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 15px 20px; border-bottom: 1px solid var(--line);
+  }
+  .modal-head h2 { margin: 0; font-size: 15.5px; font-weight: 650; letter-spacing: -.01em; }
+  .modal-head .icon-btn { margin: -4px -6px -4px 0; }
+  .modal-body {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    padding: 18px 20px; display: flex; flex-direction: column; gap: 14px;
+  }
+  .modal-foot {
+    flex: none; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 12px 20px; border-top: 1px solid var(--line); background: var(--surface);
+    border-radius: 0 0 var(--r-xl) var(--r-xl);
+  }
+  .modal-foot .foot-note { flex: 1 1 200px; min-width: 0; font-size: 11.5px; color: var(--faint); line-height: 1.5; }
+  .foot-spacer { flex: 1 1 auto; }
+  .confirm-body { font-size: 13px; color: var(--ink-2); line-height: 1.65; }
+  .confirm-body p { margin: 0 0 8px; }
+  .confirm-body p:last-child { margin-bottom: 0; }
+  .confirm-body strong { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+  .confirm-list { margin: 8px 0 10px; padding-left: 18px; font-size: 12.5px; color: var(--muted); }
+  .confirm-list li { margin: 2px 0; overflow-wrap: anywhere; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes popIn { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
+  @keyframes sheetUp { from { opacity: .6; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+
+  /* 部署弹窗内容 */
+  .deploy-key-box {
+    display: flex; flex-direction: column; gap: 6px;
+    padding: 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2);
+  }
+  .key-row { display: flex; align-items: center; gap: 6px; }
+  .key-row input { flex: 1 1 auto; min-width: 0; font-family: var(--font-mono); font-size: 12.5px; }
+  .scheme-tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px;
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-md);
+  }
+  .scheme-tabs button {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    min-height: 44px; padding: 6px 8px; border: 0; border-radius: 10px;
+    background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; line-height: 1.3;
+    transition: background .15s, color .15s, box-shadow .15s;
+  }
+  .scheme-tabs button span { font-size: 10.5px; font-weight: 500; opacity: .78; }
+  .scheme-tabs button:hover { color: var(--ink); }
+  .scheme-tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+  .scheme-tabs button[aria-selected="true"] span { color: var(--accent); opacity: 1; }
+  .scheme-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .scheme-panel { display: flex; flex-direction: column; gap: 12px; }
+  .scheme-lead { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: flex; flex-direction: column; gap: 11px; }
+  .steps li { position: relative; padding-left: 30px; counter-increment: step; font-size: 13px; color: var(--ink-2); line-height: 1.65; }
+  .steps li::before {
+    content: counter(step); position: absolute; left: 0; top: 1px;
+    width: 21px; height: 21px; border-radius: 7px; display: grid; place-items: center;
+    background: var(--accent-soft); color: var(--accent); font-size: 11.5px; font-weight: 700; line-height: 1;
+  }
+  .steps strong { display: block; margin-bottom: 1px; font-size: 13px; font-weight: 600; color: var(--ink); }
+  .steps p { margin: 0; }
+  .steps code, .scheme-panel .hint code {
+    display: inline; padding: 1px 5px; border-radius: 5px;
+    background: var(--surface-2); border: 1px solid var(--line);
+    color: var(--ink-2); font-family: var(--font-mono); font-size: 12px;
+    overflow-wrap: anywhere; word-break: break-word;
+  }
+  .code-fold { border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; flex: none; }
+  .code-fold summary {
+    padding: 10px 12px; cursor: pointer; list-style: none; user-select: none;
+    background: var(--surface-2); color: var(--muted); font-size: 12.5px; font-weight: 550;
+  }
+  .code-fold summary::-webkit-details-marker { display: none; }
+  .code-view {
+    margin: 0; padding: 12px; max-height: 260px; overflow: auto;
+    background: var(--surface); color: var(--ink-2); border-top: 1px solid var(--line);
+    font-family: var(--font-mono); font-size: 11.5px; line-height: 1.55;
+    white-space: pre; tab-size: 2; -webkit-overflow-scrolling: touch;
+  }
+  .guide-fold {
+    border: 1px solid var(--line); border-radius: var(--r-md);
+    background: var(--surface-2); overflow: hidden; flex: none; text-align: left;
+  }
+  .guide-fold > summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 12px; cursor: pointer; list-style: none; user-select: none;
+    color: var(--ink-2); font-size: 12.5px; font-weight: 550; line-height: 1.45;
+  }
+  .guide-fold > summary::-webkit-details-marker { display: none; }
+  .guide-fold > summary:hover { color: var(--ink); }
+  .guide-fold > summary .ico { width: 15px; height: 15px; flex: none; color: var(--muted); transition: transform .2s ease; }
+  .guide-fold[open] > summary { border-bottom: 1px solid var(--line); }
+  .guide-fold[open] > summary .ico { transform: rotate(180deg); }
+  .guide-body { display: flex; flex-direction: column; gap: 10px; padding: 12px; background: var(--surface); }
+  .guide-lead { margin: 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.65; }
+  .guide-sub { margin: 2px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink); }
+  .guide-body .steps { gap: 9px; }
+  .guide-body .steps li { font-size: 12.5px; padding-left: 28px; }
+  .guide-body code {
+    display: inline; padding: 1px 5px; border-radius: var(--r-xs);
+    background: var(--surface-2); border: 1px solid var(--line);
+    color: var(--ink-2); font-family: var(--font-mono); font-size: 11.5px;
+    overflow-wrap: anywhere; word-break: break-word;
+  }
+  .guide-body .hint { font-size: 11.5px; color: var(--muted); }
+
+  /* Toast */
+  .toasts {
+    position: fixed; left: 50%; bottom: 22px; bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translateX(-50%); z-index: 200;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    width: min(92vw, 440px); pointer-events: none;
+  }
+  .toast {
+    display: flex; align-items: flex-start; gap: 8px;
+    max-width: 100%; padding: 10px 14px; border-radius: 12px;
+    background: #1b1c1f; color: #f4f4f2; font-size: 13px; line-height: 1.5;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .22);
+    animation: toastIn .2s ease;
+  }
+  .toast .ico { width: 16px; height: 16px; margin-top: 2px; vertical-align: 0; }
+  .toast.is-error { background: #8f2f24; color: #ffffff; }
+  .toast.is-out { animation: toastOut .22s ease forwards; }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes toastOut { to { opacity: 0; transform: translateY(6px); } }
+  html[data-theme="dark"] .toast { background: #f0f0ec; color: #17181a; }
+  html[data-theme="dark"] .toast.is-error { background: #e0715f; color: #25100b; }
+
+  /* 主题图标 */
+  .ico-sun { display: none; }
+  .ico-moon { display: inline-block; }
+  html[data-theme="dark"] .ico-sun { display: inline-block; }
+  html[data-theme="dark"] .ico-moon { display: none; }
+
+  /* 响应式 */
+  @media (max-width: 680px) {
+    .topbar-inner { height: 52px; padding: 0 14px; }
+    .page { padding: 18px 14px 32px; gap: 12px; }
+    .page-head h1 { font-size: 22px; }
+    .overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ov-item { padding: 11px 14px; }
+    .ov-item:nth-child(3), .ov-item:nth-child(4) { border-top: 1px solid var(--line); }
+    .ov-item:nth-child(3) { border-left: 0; }
+    .card-head { padding: 14px 16px 0; }
+    .card-body { padding: 12px 16px 16px; }
+
+    .dropzone { flex-direction: column; align-items: stretch; text-align: center; gap: 10px; padding: 16px 14px; }
+    .dz-icon { margin: 0 auto; }
+    .dz-actions { flex-direction: column; align-items: stretch; }
+    .dz-actions .btn { width: 100%; }
+
+    .fold-summary { padding: 14px 16px; }
+    .fold-body { padding: 2px 16px 16px; }
+    .setting-row { gap: 10px; }
+    .stepper { height: 40px; }
+    .stepper button { width: 38px; height: 38px; }
+    .stepper input[type="number"] { width: 44px; height: 38px; font-size: 14px; }
+    .stepper .unit { height: 38px; padding: 0 8px; }
+    .settings-actions .btn-primary { flex: 1; min-width: 0; }
+    .settings-actions .btn { height: 40px; }
+
+    .archive-head { padding-bottom: 12px; }
+    .sort-note { display: none; }
+    .backup-item { flex-wrap: wrap; padding: 13px 16px; gap: 10px; }
+    .item-actions { width: 100%; padding-top: 0; }
+    .item-actions .btn { flex: 1 1 0; height: 36px; }
+    .state-panel { padding: 32px 16px 34px; }
+
+    .footer-inner { padding: 14px; }
+
+    .modal { align-items: flex-end; padding: 0; }
+    .modal-panel, .modal-sm, .modal-lg {
+      max-width: none; width: 100%;
+      max-height: 92vh; max-height: 92dvh;
+      border-radius: var(--r-lg) var(--r-lg) 0 0; border-bottom: 0;
+      animation: sheetUp .22s ease;
+    }
+    .modal-head { padding: 13px 16px; }
+    .modal-body { padding: 14px 16px; gap: 12px; }
+    .modal-foot {
+      padding: 10px 16px; padding-bottom: calc(10px + env(safe-area-inset-bottom));
+      border-radius: 0;
+    }
+    .modal-foot .foot-note { flex-basis: 100%; order: 2; }
+    .modal-foot .btn { flex: 1; height: 40px; }
+    .modal-foot .foot-spacer { display: none; }
+    .modal-foot .btn-ghost[data-close-modal] { flex: 1; }
+
+    input[type="text"], input[type="url"], input[type="password"], input[type="number"] { font-size: 16px; height: 42px; }
+    .stepper input[type="number"] { font-size: 15px; height: 38px; }
+    .affix-btn { height: 34px; top: 4px; }
+    .key-row { flex-wrap: wrap; }
+    .key-row input { flex-basis: 100%; }
+    .key-row .btn { flex: 1; }
+    .code-view { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-all; max-height: 220px; }
+    .steps li { font-size: 13px; }
+  }
+
+  @media (max-width: 380px) {
+    .brand-name { display: none; }
+    .top-deploy span { display: none; }
+    .top-deploy { width: 34px; padding: 0; }
+    .conn-pill { padding: 0 10px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12m0 0 4.5-4.5M12 16l-4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4h5v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7 4 12l4.5 5M15.5 7 20 12l-4.5 5M13.5 5l-3 14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.3"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><path d="M4 8.5 6 4h12l2 4.5M4 8.5v10A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-10M4 8.5h16M9.5 12.5h5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-3a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<div class="top-progress" id="topProgress" aria-hidden="true"></div>
+
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" aria-label="HelloKG 数据归档">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span class="brand-name">Hello KG</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="btnTheme" aria-label="切换深浅色" title="切换深浅色">
+          <svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          <svg class="ico ico-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm top-deploy" id="btnDeploy">
+          <svg class="ico" aria-hidden="true"><use href="#i-code"></use></svg><span>部署</span>
+        </button>
+        <button type="button" class="conn-pill" id="btnConnect" aria-haspopup="dialog">
+          <span class="conn-dot" id="connDot" aria-hidden="true"></span>
+          <span id="connLabel">未连接</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="page-head" aria-labelledby="pageTitle">
+      <div>
+        <h1 id="pageTitle">数据归档</h1>
+        <p class="lede">把 x.html 的备份存进你自己的 Cloudflare。</p>
+      </div>
+    </section>
+
+    <section class="overview" aria-label="归档概览">
+      <div class="ov-item">
+        <span class="ov-label">连接状态</span>
+        <div class="ov-value" id="statStatus">未连接</div>
+        <div class="ov-sub" id="statStatusSub">连接后开始同步</div>
+      </div>
+      <div class="ov-item">
+        <span class="ov-label">已存备份</span>
+        <div class="ov-value"><span id="statCount">—</span><small id="statCountMax">/ 5 份</small></div>
+        <div class="ov-sub" id="statCountSub">连接后显示云端份数</div>
+      </div>
+      <div class="ov-item">
+        <span class="ov-label">已用容量</span>
+        <div class="ov-value"><span id="statUsed">—</span><small id="statUsedMax">/ 50 MB</small></div>
+        <div class="meter" aria-hidden="true"><span id="meterFill"></span></div>
+      </div>
+      <div class="ov-item">
+        <span class="ov-label">单份上限</span>
+        <div class="ov-value"><span id="statFileMax">10</span><small>MB</small></div>
+        <div class="ov-sub" id="statFileSub">超过即拒绝</div>
+      </div>
+    </section>
+
+    <div class="stack">
+      <section class="card upload-card" id="uploadCard" aria-labelledby="uploadTitle">
+        <header class="card-head">
+          <h2 id="uploadTitle">上传备份</h2>
+          <span class="card-note">JSON 或本机 x.html</span>
+        </header>
+        <div class="card-body">
+          <div class="dropzone" id="dropzone">
+            <span class="dz-icon" aria-hidden="true"><svg class="ico"><use href="#i-upload"></use></svg></span>
+            <div class="dz-copy">
+              <p class="dz-title">拖入 JSON 备份</p>
+              <p class="dz-sub">或从手机、电脑选择文件</p>
+            </div>
+            <div class="dz-actions">
+              <button type="button" class="btn btn-primary" id="btnPick"><svg class="ico" aria-hidden="true"><use href="#i-upload"></use></svg>选择 JSON 文件</button>
+              <button type="button" class="btn btn-ghost" id="btnLocal"><svg class="ico" aria-hidden="true"><use href="#i-file"></use></svg>读取本机 x.html</button>
+            </div>
+          </div>
+          <input type="file" id="fileInput" accept=".json,application/json,text/plain,application/octet-stream" hidden>
+
+          <div class="staged" id="staged" hidden>
+            <div class="staged-file">
+              <span class="file-badge" aria-hidden="true"><svg class="ico"><use href="#i-file"></use></svg></span>
+              <div class="staged-info"><strong id="stagedName">—</strong><span id="stagedMeta">—</span></div>
+              <button type="button" class="icon-btn small" id="btnDropStage" aria-label="移除已选文件" title="移除"><svg class="ico" aria-hidden="true"><use href="#i-x"></use></svg></button>
+            </div>
+            <div class="chips" id="stagedChips"></div>
+            <label class="field" for="stageName">
+              <span class="field-label">保存名称</span>
+              <input type="text" id="stageName" maxlength="120" autocomplete="off" spellcheck="false" placeholder="例如 all_data_backup_2026-12-19.json">
+            </label>
+            <p class="form-msg" id="stageMsg" hidden role="alert"></p>
+            <div class="staged-actions">
+              <button type="button" class="btn btn-primary btn-grow" id="btnUpload"><svg class="ico" aria-hidden="true"><use href="#i-upload"></use></svg>上传到云端</button>
+              <button type="button" class="btn btn-ghost" id="btnReplace">更换文件</button>
+            </div>
+            <p class="hint" id="stageHint">同名覆盖并置顶，超出上限自动清理最旧备份。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card settings-card" id="settingsCard" aria-labelledby="settingsTitle">
+        <details class="fold" id="settingsFold">
+          <summary class="fold-summary">
+            <div class="fold-heading">
+              <h2 id="settingsTitle">存储设置</h2>
+              <span class="fold-meta" id="settingsSummary">连接后可修改</span>
+            </div>
+            <span class="fold-chevron" aria-hidden="true"><svg class="ico"><use href="#i-chevron"></use></svg></span>
+          </summary>
+          <div class="fold-body">
+            <div class="setting-row">
+              <div class="setting-copy">
+                <label for="setItems">保留份数</label>
+                <p>超出后自动清理最旧备份</p>
+              </div>
+              <div class="stepper">
+                <button type="button" data-step-for="setItems" data-delta="-1" aria-label="减少保留份数">−</button>
+                <input type="number" id="setItems" inputmode="numeric" min="1" max="50" step="1" value="5" aria-label="保留份数">
+                <button type="button" data-step-for="setItems" data-delta="1" aria-label="增加保留份数">+</button>
+                <span class="unit">份</span>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-copy">
+                <label for="setFile">单份上限</label>
+                <p>超过此大小的文件会被拒绝</p>
+              </div>
+              <div class="stepper">
+                <button type="button" data-step-for="setFile" data-delta="-1" aria-label="减少单份上限">−</button>
+                <input type="number" id="setFile" inputmode="numeric" min="1" max="20" step="1" value="10" aria-label="单份上限，单位 MB">
+                <button type="button" data-step-for="setFile" data-delta="1" aria-label="增加单份上限">+</button>
+                <span class="unit">MB</span>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-copy">
+                <label for="setTotal">总容量上限</label>
+                <p>所有备份合计超过时清理最旧的</p>
+              </div>
+              <div class="stepper">
+                <button type="button" data-step-for="setTotal" data-delta="-1" aria-label="减少总容量上限">−</button>
+                <input type="number" id="setTotal" inputmode="numeric" min="1" max="200" step="5" value="50" aria-label="总容量上限，单位 MB">
+                <button type="button" data-step-for="setTotal" data-delta="1" aria-label="增加总容量上限">+</button>
+                <span class="unit">MB</span>
+              </div>
+            </div>
+            <p class="form-msg" id="settingsMsg" hidden role="alert"></p>
+            <div class="settings-actions">
+              <button type="button" class="btn btn-primary" id="btnSaveSettings" disabled>保存设置</button>
+              <button type="button" class="btn btn-ghost" id="btnResetSettings" hidden>还原</button>
+            </div>
+            <p class="hint" id="settingsHint">连接后可修改。</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="card archive-card" aria-labelledby="archiveTitle">
+        <header class="card-head archive-head">
+          <div class="head-left">
+            <h2 id="archiveTitle">云端备份</h2>
+            <span class="count-tag" id="archiveCount">未同步</span>
+          </div>
+          <div class="archive-tools">
+            <span class="sort-note">最新在前</span>
+            <button type="button" class="icon-btn small" id="btnRefresh" aria-label="刷新列表" title="刷新列表"><svg class="ico" aria-hidden="true"><use href="#i-refresh"></use></svg></button>
+          </div>
+        </header>
+        <div id="listRegion" class="list-region"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Hello KG</span>
+      <span>Data.html</span>
+    </div>
+  </footer>
+</div>
+
+<!-- 连接弹窗 -->
+<div class="modal" id="connectModal" hidden role="dialog" aria-modal="true" aria-labelledby="connectTitle">
+  <div class="modal-panel modal-sm">
+    <header class="modal-head">
+      <h2 id="connectTitle">连接 Cloudflare Worker</h2>
+      <button type="button" class="icon-btn" data-close-modal aria-label="关闭"><svg class="ico" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </header>
+    <form id="connectForm" novalidate autocomplete="off">
+      <div class="modal-body">
+        <div class="field">
+          <label class="field-label" for="connUrl">Worker 地址</label>
+          <input type="url" id="connUrl" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://kg-data-vault.你的子域.workers.dev">
+          <span class="field-help">填 Cloudflare 给的 workers.dev 地址，或已绑定的自定义域名。</span>
+        </div>
+        <div class="field">
+          <label class="field-label" for="connKey">访问口令</label>
+          <div class="input-affix">
+            <input type="password" id="connKey" autocomplete="off" spellcheck="false" placeholder="与 Worker 代码里的口令一致">
+            <button type="button" class="affix-btn" id="btnToggleKey" aria-label="显示访问口令">显示</button>
+          </div>
+          <span class="field-help">就是你在「部署代码」里自动生成的那串字符，不是 Cloudflare 给的。不用手填：<button type="button" class="link-btn" id="btnUseDeployKey">填入本页部署口令</button></span>
+        </div>
+        <p class="form-msg" id="connectMsg" hidden role="alert"></p>
+        <details class="guide-fold" id="connectHelp">
+          <summary><span>连接超时 / 打不开？</span><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+          <div class="guide-body">
+            <p class="guide-lead">地址是 <code>*.workers.dev</code> 时，这个域名在当前网络常被 DNS 污染、无法直连；这不是 Worker 部署失败，给 Worker 绑定自己的域名就能解决（免费）。</p>
+            <p class="guide-lead">前提：你自己的域名已经加入 Cloudflare，且状态是 <code>活动</code>（Active）。</p>
+            <ol class="steps">
+              <li>
+                <strong>给 Worker 绑定域名</strong>
+                <p>Cloudflare 控制台 → <code>Workers &amp; Pages</code> → <code>kg-data-vault</code> → 顶部 <code>域</code>（Domains）→ <code>+ 添加域</code>（Add Domain）→ 输入 <code>data.你的域名</code> → 点 <code>添加域</code>（Add domain），等 1–5 分钟生效。</p>
+              </li>
+              <li>
+                <strong>用新地址连接</strong>
+                <p>地址改填 <code>https://data.你的域名</code>（换成刚绑定的），访问口令不变，再点“测试并连接”。</p>
+              </li>
+            </ol>
+            <p class="guide-lead">域名还没接入 Cloudflare，或点“添加域”没反应？<button type="button" class="link-btn" id="btnOpenDomainGuide">查看完整步骤</button></p>
+          </div>
+        </details>
+      </div>
+      <footer class="modal-foot">
+        <button type="button" class="btn btn-quiet btn-sm" id="btnDisconnect" hidden>断开连接</button>
+        <span class="foot-spacer"></span>
+        <button type="button" class="btn btn-ghost" data-close-modal>取消</button>
+        <button type="submit" class="btn btn-primary" id="btnConnectSubmit">测试并连接</button>
+      </footer>
+    </form>
+  </div>
+</div>
+
+<!-- 部署弹窗 -->
+<div class="modal" id="deployModal" hidden role="dialog" aria-modal="true" aria-labelledby="deployTitle">
+  <div class="modal-panel modal-lg" tabindex="-1">
+    <header class="modal-head">
+      <h2 id="deployTitle">部署 Cloudflare 服务端</h2>
+      <button type="button" class="icon-btn" data-close-modal aria-label="关闭"><svg class="ico" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </header>
+    <div class="modal-body">
+      <div class="deploy-key-box">
+        <label class="field-label" for="deployKey">访问口令（自动写入 Worker 代码）</label>
+        <div class="key-row">
+          <input type="text" id="deployKey" autocomplete="off" spellcheck="false" maxlength="128" placeholder="至少 8 位，不含空格">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnCopyDeployKey">复制</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnRegenDeployKey">换一个</button>
+        </div>
+        <p class="field-help" id="deployKeyHelp">这是你自己定的连接密码（不是 Cloudflare 给的）。不改就用自动生成的；改了必须重新点「复制 Worker 代码」，去 Cloudflare 覆盖并 Deploy，再回来点「填入本页部署口令」。</p>
+      </div>
+
+      <div class="scheme-tabs" role="tablist" aria-label="部署方式">
+        <button type="button" role="tab" id="tabWeb" data-scheme="web" aria-selected="true" aria-controls="schemeWeb">网页版<span>免安装 · KV 存储</span></button>
+        <button type="button" role="tab" id="tabCli" data-scheme="cli" aria-selected="false" aria-controls="schemeCli" tabindex="-1">命令行<span>Durable Object</span></button>
+      </div>
+
+      <div class="scheme-actions">
+        <button type="button" class="btn btn-primary btn-grow" id="btnCopyWorker"><svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg><span id="copyWorkerLabel">复制 Worker 代码</span></button>
+        <button type="button" class="btn btn-ghost" id="btnCopyWrangler" hidden><svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg><span>复制 wrangler.jsonc</span></button>
+      </div>
+
+      <div class="scheme-panel" id="schemeWeb" role="tabpanel" aria-labelledby="tabWeb">
+        <p class="scheme-lead">不用装任何软件，全部在 Cloudflare 网页里完成；数据存在 Workers KV，免费版即可。</p>
+        <ol class="steps">
+          <li>
+            <strong>打开并登录 Cloudflare</strong>
+            <p>浏览器打开 <code>dash.cloudflare.com</code> 登录（没有账号就注册一个）。第一次用 Workers 时，按提示设置一个 workers.dev 子域，例如填 <code>my-name</code>。</p>
+          </li>
+          <li>
+            <strong>创建 KV 存储</strong>
+            <p>左侧菜单进 <code>Storage &amp; Databases</code>（存储与数据库）→ <code>KV</code>（找不到就在 <code>Workers &amp; Pages</code> 里找）→ 点 <code>Create a namespace</code>（创建命名空间）→ 名称填 <code>kg-data-vault</code> → 点 <code>Add</code> / <code>Create</code>。</p>
+          </li>
+          <li>
+            <strong>创建 Worker</strong>
+            <p>左侧进 <code>Workers &amp; Pages</code> → <code>Create application</code>（创建应用）→ 选 <code>Create Worker</code>（或 <code>Hello World</code> 模板）→ 名称填 <code>kg-data-vault</code> → 点 <code>Deploy</code>（部署）。</p>
+          </li>
+          <li>
+            <strong>粘贴并部署代码</strong>
+            <p>进入刚建好的 Worker，点右上角 <code>Edit code</code>（编辑代码）。在编辑区按 <code>Ctrl+A</code>（Mac：<code>Cmd+A</code>）全选并删除默认代码，再点上方“复制 Worker 代码”，回到编辑区按 <code>Ctrl+V</code>（Mac：<code>Cmd+V</code>）粘贴，点 <code>Deploy</code>（部署）。</p>
+          </li>
+          <li>
+            <strong>绑定 KV</strong>
+            <p>在 Worker 页面点 <code>Settings</code>（设置）→ <code>Bindings</code>（绑定）→ <code>Add</code> → 选 <code>KV namespace</code>；<code>Variable name</code>（变量名）必须填 <code>DATA_KV</code>，下方选择刚建的 <code>kg-data-vault</code>，点 <code>Add binding</code> / <code>Deploy</code> 保存。若按钮提示需要重新部署，再点一次 <code>Deploy</code> 即可。</p>
+          </li>
+          <li>
+            <strong>复制地址并连接</strong>
+            <p>在 Worker 的 <code>Overview</code> 或浏览器地址栏复制 <code>https://kg-data-vault.你的子域.workers.dev</code>；回到本页点右上角“未连接”，粘贴地址，访问口令点“填入本页部署口令”，最后点“测试并连接”。如果提示超时或打不开，看下方「连接超时 / 打不开？」。</p>
+          </li>
+        </ol>
+        <p class="hint">界面措辞可能略有不同，按括号里的中文或英文按钮名找即可。</p>
+      </div>
+
+      <div class="scheme-panel" id="schemeCli" role="tabpanel" aria-labelledby="tabCli" hidden>
+        <p class="scheme-lead">用 Wrangler 部署 Durable Object + SQLite（原方案），适合习惯命令行或需要更大容量的人；需要电脑安装 Node.js。</p>
+        <ol class="steps">
+          <li>
+            <strong>安装 Node.js</strong>
+            <p>打开 <code>nodejs.org</code>，下载 <code>LTS</code> 版本并安装，安装时一路点“下一步 / Next”即可。装完不用做其他设置。</p>
+          </li>
+          <li>
+            <strong>保存两个文件</strong>
+            <p>在电脑上新建一个空文件夹（例如 <code>D:\kg-data-vault</code>）。点上方“复制 Worker 代码”，在文件夹里新建 <code>worker.js</code>，把内容粘贴保存；再点“复制 wrangler.jsonc”，新建 <code>wrangler.jsonc</code>，粘贴保存。Windows 用记事本时，“保存类型”要选“所有文件 (*.*)”，确保文件名不是 <code>worker.js.txt</code>。</p>
+          </li>
+          <li>
+            <strong>打开命令行</strong>
+            <p>在文件夹窗口的地址栏输入 <code>cmd</code> 后回车，会弹出黑色命令窗口（Mac：在文件夹上右键 → 服务 → 新建位于文件夹位置的终端窗口）。下面的命令都在这个窗口里输入，输完按回车。</p>
+          </li>
+          <li>
+            <strong>登录 Cloudflare</strong>
+            <p>输入 <code>npx wrangler@latest login</code> 回车。首次会自动下载 Wrangler，等一会儿；浏览器弹出授权页面后点 <code>Allow</code>（允许），看到成功提示即可关掉浏览器。</p>
+          </li>
+          <li>
+            <strong>部署</strong>
+            <p>输入 <code>npx wrangler@latest deploy</code> 回车。若首次使用会问是否注册 workers.dev 子域，按提示输入一个名字（例如 <code>my-name</code>）并确认。看到 <code>Deployed</code> 即成功，窗口里会显示 <code>https://kg-data-vault.你的子域.workers.dev</code>，复制它。</p>
+          </li>
+          <li>
+            <strong>连接本页</strong>
+            <p>回到本页点右上角“未连接”，粘贴上面的地址，访问口令点“填入本页部署口令”，再点“测试并连接”。如果提示超时或打不开，看下方「连接超时 / 打不开？」。</p>
+          </li>
+        </ol>
+        <p class="hint">以后修改口令或更新 Worker 代码：重新复制 <code>worker.js</code> 覆盖原文件（改了口令就重新复制），再运行一次 <code>npx wrangler@latest deploy</code>。</p>
+      </div>
+
+      <details class="guide-fold" id="domainGuide">
+        <summary><span>连接超时 / 打不开？绑定自定义域名</span><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+        <div class="guide-body">
+          <p class="guide-lead">连接时提示超时，或浏览器打不开 <code>*.workers.dev</code> 地址：这个域名在当前网络通常无法直连（DNS 被污染），不是 Worker 部署失败。给 Worker 绑定自己的域名即可，免费，也不用改 Worker 代码或重新部署。</p>
+          <p class="guide-lead">如果在 Worker 的“域”标签点“添加域”没反应或报错：说明你的域名还没接入 Cloudflare（不在你的账户里，或状态不是“活动”），先看下面的情况 B / 情况 C。</p>
+          <p class="guide-sub">情况 A：已有域名，且已经托管在 Cloudflare</p>
+          <ol class="steps">
+            <li>
+              <strong>打开 Worker 的“域”页面</strong>
+              <p>Cloudflare 控制台 → <code>Workers &amp; Pages</code> → 点 <code>kg-data-vault</code> → 顶部标签点 <code>域</code>（英文界面是 <code>Domains</code>）。</p>
+            </li>
+            <li>
+              <strong>添加自定义域</strong>
+              <p>在 <code>自定义域和路由</code>（Custom Domains and Routes）区域点 <code>+ 添加域</code>（+ Add Domain）→ 输入想用的地址，例如 <code>data.你的域名</code>（把“你的域名”换成你真实的域名）→ 点 <code>添加域</code>（Add domain）。</p>
+            </li>
+            <li>
+              <strong>等待生效</strong>
+              <p>不用手动改 DNS：Cloudflare 会自动添加解析记录并配好 HTTPS 证书，一般 1–5 分钟。列表里这条域名显示已启用 / Active 就好了。</p>
+            </li>
+            <li>
+              <strong>换新地址连接</strong>
+              <p>回到本页点右上角“未连接”：Worker 地址填 <code>https://data.你的域名</code>，访问口令点“填入本页部署口令”，再点“测试并连接”。原来的 <code>*.workers.dev</code> 地址不用删。</p>
+            </li>
+          </ol>
+          <p class="guide-sub">情况 B：域名在 DNSHE 等免费二级域名平台（如 a-o.l.cd），还没接入 Cloudflare</p>
+          <p class="guide-lead">Cloudflare 只有把域名成功加进账户后，才会分配两条 <code>xxxx.ns.cloudflare.com</code>；没加成功之前没有 NS 可填，左侧 <code>域</code> 列表里也看不到这个域名。</p>
+          <ol class="steps">
+            <li>
+              <strong>先在 DNSHE 确认域名已激活</strong>
+              <p>打开 DNSHE「域名管理」→ 点开你的域名：如果 DNS 状态显示 <code>未解析</code>，先点 <code>添加解析</code> 随便加一条记录（类型 <code>A</code>、主机记录 <code>@</code>、记录值 <code>1.1.1.1</code>）并保存，让状态变成 <code>已解析</code>。这时域名在 DNS 里才算真正存在；仍查无此域就说明域名在 DNSHE 侧异常，先登录 DNSHE 续期或处理。</p>
+            </li>
+            <li>
+              <strong>把域名加到 Cloudflare，拿两条 NS</strong>
+              <p>Cloudflare 控制台左侧 <code>域</code>（Domains）→ <code>添加域</code>（Add a site）→ 输入完整写法 <code>a-o.l.cd</code>（不要带 <code>data.</code> 等前缀）→ 弹窗保持默认点 <code>继续</code> → 计划选 <code>Free</code> → 继续。成功后页面会给出两条 <code>xxxx.ns.cloudflare.com</code>，分别复制；此时左侧 <code>域</code> 列表也会出现这个域名。</p>
+            </li>
+            <li>
+              <strong>到 DNSHE 后台改 DNS 服务器</strong>
+              <p>打开 DNSHE「域名管理」→ 点开你的域名 → 点 <code>DNS服务器</code> 按钮 → 把默认的 <code>ns1.dnshe.com / ns2.dnshe.com</code> 删掉，换成 Cloudflare 那两条，一条一行 → 勾上 <code>强制替换冲突记录</code> → 点 <code>保存设置</code>。成功时域名服务器会显示为“外部 DNS 服务器”。</p>
+            </li>
+            <li>
+              <strong>在 Cloudflare 里等它变成“活动”</strong>
+              <p>Cloudflare 左侧 <code>域</code> → 点 <code>a-o.l.cd</code> 进入「概述」页：顶部状态条会显示“等待名称服务器更新”，旁边有 <code>检查名称服务器</code> 按钮，等它变成 <code>活动</code>（Active），通常几分钟到几小时。列表里没有这个域名，说明上一大步没添加成功，不是在这里等。</p>
+            </li>
+            <li>
+              <strong>再绑定到 Worker</strong>
+              <p>激活后打开 Worker → 顶部 <code>域</code> → <code>+ 添加域</code> → 填 <code>a-o.l.cd</code>（根域名本身）→ 添加域，等 1–5 分钟。浏览器打开 <code>https://a-o.l.cd/api/health</code>，看到 <code>{"ok":true</code> 开头的文字就通了，再用 <code>https://a-o.l.cd</code> 回 Data.html 连接。</p>
+            </li>
+          </ol>
+          <p class="hint">点 <code>继续</code> 没反应：通常是域名现在在 DNS 里查不到（查 <code>a-o.l.cd</code> 显示不存在 / 未解析），按第 1 步先让域名能查到再重试。仍卡就关掉弹窗刷新页面，看左侧 <code>域</code> 列表有没有出现该域名（有时其实已添加成功，只是页面没跳转）；没有就换无痕窗口，或把 Cloudflare 控制台切到英文再试。</p>
+          <p class="guide-sub">情况 C：还没有域名</p>
+          <ol class="steps">
+            <li>
+              <strong>准备一个域名</strong>
+              <p>可以在 Cloudflare 控制台左侧 <code>域</code>（Domains）里购买（需要支持外币的银行卡），也可以在腾讯云、阿里云等域名商买一个便宜域名（如 <code>.top</code>、<code>.xyz</code>；国内注册要实名，约 1–3 天）。</p>
+            </li>
+            <li>
+              <strong>把域名接入 Cloudflare</strong>
+              <p>Cloudflare 控制台左侧 <code>域</code>（Domains）→ <code>添加域</code>（Onboard a domain）→ 输入你的域名（如 <code>example.com</code>）→ 选 <code>Free</code> 免费计划 → 按提示到买域名的地方，把 <code>名称服务器 / Nameservers</code> 改成 Cloudflare 给你的两条地址 → 等域名状态变成 <code>活动 / Active</code>（几分钟到几小时）。</p>
+            </li>
+            <li>
+              <strong>再按情况 A 绑定</strong>
+              <p>域名激活后，从情况 A 的第 1 步开始，把 <code>data.你的域名</code> 绑定到 Worker，再用新地址连接。</p>
+            </li>
+          </ol>
+          <p class="hint">还是不行：用浏览器直接打开 <code>https://你的域名/api/health</code>。能看到 <code>{"ok":true...</code> 说明域名已通，回本页重新连接即可；若显示 404 或内容不对，说明 Worker 代码没替换成功或 KV 没绑定好，回到上面的步骤 4、5 检查。</p>
+        </div>
+      </details>
+
+      <details class="code-fold">
+        <summary>查看 Worker 代码</summary>
+        <pre class="code-view" id="codeView" tabindex="0"></pre>
+      </details>
+    </div>
+    <footer class="modal-foot">
+      <span class="foot-note" id="deployFootNote">代码已写入当前访问口令；换口令后需重新复制并部署。数据保存在你账号的 Workers KV 中。</span>
+      <button type="button" class="btn btn-ghost" data-close-modal>关闭</button>
+    </footer>
+  </div>
+</div>
+
+<!-- 确认弹窗 -->
+<div class="modal" id="confirmModal" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmBody">
+  <div class="modal-panel modal-sm">
+    <header class="modal-head">
+      <h2 id="confirmTitle">确认操作</h2>
+    </header>
+    <div class="modal-body">
+      <div class="confirm-body" id="confirmBody"></div>
+    </div>
+    <footer class="modal-foot">
+      <span class="foot-spacer"></span>
+      <button type="button" class="btn btn-ghost" id="btnConfirmCancel">取消</button>
+      <button type="button" class="btn btn-danger" id="btnConfirmOk">确认</button>
+    </footer>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<script type="text/plain" id="worker-template">
+/* ============================================================
+   KG Data Vault - Cloudflare Worker
+   ------------------------------------------------------------
+   同一份代码支持两种存储，按绑定自动选择：
+   1) Workers KV：绑定变量名 DATA_KV（Cloudflare 网页版部署，免安装）
+   2) Durable Object + SQLite：绑定 DATA_ROOM + 类名 DataRoom
+      （命令行 wrangler 部署，配合 wrangler.jsonc）
+   访问口令写在下方 ACCESS_KEY；也可用 Secret（变量名 ACCESS_KEY）覆盖。
+   更简单的方式：打开 Data.html -> 部署代码 -> 复制已填入口令的代码。
+   ============================================================ */
+
+const ACCESS_KEY = "__KG_ACCESS_KEY__";
+
+const MB = 1024 * 1024;
+const HARD_MAX_FILE_BYTES = 20 * MB;
+const INDEX_KEY = "kg:v1:index";
+const DATA_PREFIX = "kg:v1:data/";
+const ROOM_NAME = "kg-data-vault-v1";
+const CHUNK_BYTES = 512 * 1024;
+
+const LIMITS = {
+  items: { min: 1, max: 50, fallback: 5 },
+  fileMB: { min: 1, max: 20, fallback: 10 },
+  totalMB: { min: 1, max: 200, fallback: 50 }
+};
+
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, X-Access-Key",
+  "Access-Control-Expose-Headers": "Content-Disposition",
+  "Access-Control-Max-Age": "86400"
+};
+
+function withCors(response) {
+  const headers = new Headers(response.headers);
+  Object.keys(CORS_HEADERS).forEach(function (key) {
+    headers.set(key, CORS_HEADERS[key]);
+  });
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: headers
+  });
+}
+
+function jsonResponse(data, status) {
+  return new Response(JSON.stringify(data), {
+    status: status || 200,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store"
+    }
+  });
+}
+
+function errorResponse(status, code, message) {
+  return jsonResponse({ ok: false, error: { code: code, message: message } }, status);
+}
+
+function getAccessKey(env) {
+  return (env && env.ACCESS_KEY) || ACCESS_KEY;
+}
+
+function isConfigured(env) {
+  const key = getAccessKey(env);
+  return typeof key === "string" && key.length >= 8 && key.indexOf("__KG_") !== 0;
+}
+
+function safeEqual(a, b) {
+  const left = new TextEncoder().encode(String(a == null ? "" : a));
+  const right = new TextEncoder().encode(String(b == null ? "" : b));
+  if (left.length !== right.length) return false;
+  let diff = 0;
+  for (let i = 0; i < left.length; i++) diff |= left[i] ^ right[i];
+  return diff === 0;
+}
+
+function cleanName(raw) {
+  let name = String(raw == null ? "" : raw)
+    .replace(/[\u0000-\u001f\u007f]/g, " ")
+    .replace(/[\\/]+/g, "_")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (name.length > 120) name = name.slice(0, 120);
+  return name;
+}
+
+function defaultBackupName() {
+  return "backup-" + new Date().toISOString().slice(0, 10) + ".json";
+}
+
+function formatMB(bytes) {
+  return Math.round((bytes / MB) * 10) / 10;
+}
+
+function parseIntStrict(value, fallback) {
+  if (value === undefined || value === null || value === "") return fallback;
+  if (typeof value === "number") return Number.isInteger(value) ? value : NaN;
+  if (typeof value === "string" && /^\d+$/.test(value.trim())) return parseInt(value.trim(), 10);
+  return NaN;
+}
+
+function clampInt(value, cfg, fallback) {
+  const n = parseIntStrict(value, fallback);
+  if (!Number.isInteger(n)) return fallback;
+  return Math.max(cfg.min, Math.min(cfg.max, n));
+}
+
+function normalizeSettings(raw) {
+  const s = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  const maxItems = clampInt(s.maxItems, LIMITS.items, LIMITS.items.fallback);
+  const maxFileMB = clampInt(s.maxFileMB, LIMITS.fileMB, LIMITS.fileMB.fallback);
+  let maxTotalMB = clampInt(s.maxTotalMB, LIMITS.totalMB, LIMITS.totalMB.fallback);
+  if (maxTotalMB < maxFileMB) maxTotalMB = maxFileMB;
+  return { maxItems: maxItems, maxFileMB: maxFileMB, maxTotalMB: maxTotalMB };
+}
+
+function contentDisposition(name) {
+  const fallback = String(name || "backup.json").replace(/[^\x20-\x7e]/g, "_").replace(/["\\]/g, "_") || "backup.json";
+  return 'attachment; filename="' + fallback + '"; filename*=UTF-8\'\'' + encodeURIComponent(String(name || "backup.json"));
+}
+
+function summarizeData(data) {
+  if (Array.isArray(data)) {
+    return { kind: "json", type: "array", count: data.length };
+  }
+  const keys = Object.keys(data);
+  const summary = { kind: "json", type: "object", keys: keys.length };
+  if (typeof data.__format === "string") summary.format = data.__format.slice(0, 48);
+  if (summary.format && summary.format.indexOf("kg-") === 0) summary.kind = "kg";
+
+  const count = function (value) { return Array.isArray(value) ? value.length : null; };
+  const favorites = count(data.favorites);
+  if (favorites !== null) summary.favorites = favorites;
+  const folders = count(data.folders);
+  if (folders !== null) summary.folders = folders;
+  const dockItems = count(data.dockItems);
+  if (dockItems !== null) summary.dockItems = dockItems;
+  const history = count(data.searchHistory);
+  if (history !== null) summary.history = history;
+  if (data.settings && typeof data.settings === "object" && !Array.isArray(data.settings)) {
+    summary.settings = Object.keys(data.settings).length;
+  }
+  const wallpapers = count(data.wallpaperSources);
+  if (wallpapers !== null) summary.wallpapers = wallpapers;
+  const engines = count(data.customEngines);
+  if (engines !== null) summary.engines = engines;
+  if (typeof data.__time === "number" && isFinite(data.__time)) summary.backupTime = data.__time;
+  return summary;
+}
+
+function emptyIndex() {
+  return {
+    v: 1,
+    settings: normalizeSettings(null),
+    items: []
+  };
+}
+
+function cleanItems(raw) {
+  const list = Array.isArray(raw) ? raw : [];
+  const out = [];
+  for (let i = 0; i < list.length && out.length < 200; i++) {
+    const x = list[i];
+    if (!x || typeof x !== "object") continue;
+    const id = typeof x.id === "string" ? x.id : "";
+    if (!/^[A-Za-z0-9-]{8,64}$/.test(id)) continue;
+    const size = Number(x.size);
+    const createdAt = Number(x.createdAt);
+    if (!isFinite(size) || size < 0 || !isFinite(createdAt)) continue;
+    let summary = {};
+    if (x.summary && typeof x.summary === "object" && !Array.isArray(x.summary)) summary = x.summary;
+    out.push({
+      id: id,
+      name: cleanName(x.name) || "backup.json",
+      size: Math.floor(size),
+      createdAt: Math.floor(createdAt),
+      hash: typeof x.hash === "string" ? x.hash.slice(0, 64) : "",
+      summary: summary
+    });
+  }
+  return out;
+}
+
+function sortNewest(items) {
+  return items.slice().sort(function (a, b) {
+    return (b.createdAt - a.createdAt) || (a.id < b.id ? 1 : a.id > b.id ? -1 : 0);
+  });
+}
+
+/* ---------- 存储适配层（KV / Durable Object 通用接口） ---------- */
+function kvStore(kv) {
+  return {
+    mode: "kv",
+    get: function (key, type) { return kv.get(key, type); },
+    put: function (key, value) { return kv.put(key, value); },
+    delete: function (key) { return kv.delete(key); }
+  };
+}
+
+function toBytes(value) {
+  if (value instanceof Uint8Array) return value;
+  if (value instanceof ArrayBuffer) return new Uint8Array(value);
+  if (ArrayBuffer.isView(value)) return new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
+  if (typeof value === "string") return new TextEncoder().encode(value);
+  return new Uint8Array(0);
+}
+
+function makeDoStore(ctx) {
+  const sql = ctx.storage.sql;
+  sql.exec("CREATE TABLE IF NOT EXISTS kg_kv (k TEXT PRIMARY KEY, v TEXT NOT NULL)");
+  sql.exec("CREATE TABLE IF NOT EXISTS kg_chunks (id TEXT NOT NULL, seq INTEGER NOT NULL, data BLOB NOT NULL, PRIMARY KEY (id, seq))");
+
+  function readKv(key) {
+    const rows = sql.exec("SELECT v FROM kg_kv WHERE k = ?", key).toArray();
+    return rows.length ? rows[0].v : null;
+  }
+
+  function readBlob(key) {
+    const id = key.slice(DATA_PREFIX.length);
+    const rows = sql.exec("SELECT data FROM kg_chunks WHERE id = ? ORDER BY seq", id).toArray();
+    if (!rows.length) return null;
+    const parts = [];
+    let total = 0;
+    for (let i = 0; i < rows.length; i++) {
+      const part = toBytes(rows[i].data);
+      parts.push(part);
+      total += part.byteLength;
+    }
+    const out = new Uint8Array(total);
+    let offset = 0;
+    for (let i = 0; i < parts.length; i++) {
+      out.set(parts[i], offset);
+      offset += parts[i].byteLength;
+    }
+    return out;
+  }
+
+  return {
+    mode: "durable-object",
+    get: async function (key, type) {
+      const k = String(key);
+      if (k.indexOf(DATA_PREFIX) === 0) {
+        const bytes = readBlob(k);
+        if (!bytes) return null;
+        if (type === "arrayBuffer") return bytes.buffer;
+        const text = new TextDecoder("utf-8").decode(bytes);
+        if (type === "json") {
+          try { return JSON.parse(text); } catch (err) { return null; }
+        }
+        return text;
+      }
+      const value = readKv(k);
+      if (value === null) return null;
+      if (type === "arrayBuffer") return new TextEncoder().encode(value).buffer;
+      if (type === "json") {
+        try { return JSON.parse(value); } catch (err) { return null; }
+      }
+      return value;
+    },
+    put: async function (key, value) {
+      const k = String(key);
+      if (k.indexOf(DATA_PREFIX) === 0) {
+        const id = k.slice(DATA_PREFIX.length);
+        const bytes = toBytes(value);
+        sql.exec("DELETE FROM kg_chunks WHERE id = ?", id);
+        for (let seq = 0, offset = 0; offset < bytes.byteLength; seq++, offset += CHUNK_BYTES) {
+          const part = bytes.slice(offset, Math.min(bytes.byteLength, offset + CHUNK_BYTES));
+          sql.exec("INSERT INTO kg_chunks (id, seq, data) VALUES (?, ?, ?)", id, seq, part);
+        }
+        return;
+      }
+      const text = typeof value === "string" ? value : new TextDecoder("utf-8").decode(toBytes(value));
+      sql.exec("INSERT INTO kg_kv (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", k, text);
+    },
+    delete: async function (key) {
+      const k = String(key);
+      if (k.indexOf(DATA_PREFIX) === 0) {
+        sql.exec("DELETE FROM kg_chunks WHERE id = ?", k.slice(DATA_PREFIX.length));
+        return;
+      }
+      sql.exec("DELETE FROM kg_kv WHERE k = ?", k);
+    }
+  };
+}
+
+/* ---------- 数据读写 ---------- */
+async function readIndex(store) {
+  const raw = await store.get(INDEX_KEY);
+  if (!raw) return emptyIndex();
+  let parsed = null;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (err) {
+    parsed = null;
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return emptyIndex();
+  return {
+    v: 1,
+    settings: normalizeSettings(parsed.settings),
+    items: sortNewest(cleanItems(parsed.items))
+  };
+}
+
+async function writeIndex(store, index) {
+  const payload = {
+    v: 1,
+    settings: normalizeSettings(index.settings),
+    items: sortNewest(index.items)
+  };
+  await store.put(INDEX_KEY, JSON.stringify(payload));
+  return payload;
+}
+
+function stateFromIndex(index) {
+  const items = sortNewest(index.items).map(function (x) {
+    return {
+      id: x.id,
+      name: x.name,
+      size: x.size,
+      createdAt: x.createdAt,
+      hash: x.hash,
+      summary: x.summary
+    };
+  });
+  let totalBytes = 0;
+  for (let i = 0; i < items.length; i++) totalBytes += items[i].size;
+  const settings = normalizeSettings(index.settings);
+  return {
+    ok: true,
+    now: Date.now(),
+    items: items,
+    settings: {
+      maxItems: settings.maxItems,
+      maxFileMB: settings.maxFileMB,
+      maxTotalMB: settings.maxTotalMB
+    },
+    usage: { count: items.length, totalBytes: totalBytes }
+  };
+}
+
+function sumBytes(items) {
+  let total = 0;
+  for (let i = 0; i < items.length; i++) total += Number(items[i].size) || 0;
+  return total;
+}
+
+function storageErrorResponse(err) {
+  console.error("KG Data Vault storage error:", err && err.stack ? err.stack : err);
+  const msg = String((err && err.message) || err || "");
+  if (msg.indexOf("429") !== -1 || msg.toLowerCase().indexOf("rate limit") !== -1) {
+    return errorResponse(429, "RATE_LIMITED", "写入过于频繁（Workers KV 免费版同一键每秒约 1 次写入），请稍后再试。");
+  }
+  return errorResponse(503, "STORAGE_ERROR", "云端存储读写失败，请稍后重试；若刚部署，请确认绑定已生效（KV 变量名 DATA_KV，或 Durable Object 绑定 DATA_ROOM）。");
+}
+
+async function deleteDataKeys(store, items) {
+  const tasks = [];
+  for (let i = 0; i < items.length; i++) {
+    tasks.push(Promise.resolve(store.delete(DATA_PREFIX + items[i].id)).catch(function () { /* ignore */ }));
+  }
+  if (tasks.length) await Promise.all(tasks);
+}
+
+async function uploadBackup(request, url, store) {
+  const declared = Number(request.headers.get("Content-Length") || "0");
+  if (isFinite(declared) && declared > HARD_MAX_FILE_BYTES) {
+    return errorResponse(413, "TOO_LARGE", "单份备份最大支持 " + (HARD_MAX_FILE_BYTES / MB) + " MB。");
+  }
+
+  let buf;
+  try {
+    buf = await request.arrayBuffer();
+  } catch (err) {
+    return errorResponse(400, "BAD_BODY", "读取上传内容失败，请重试。");
+  }
+
+  const size = buf.byteLength;
+  if (size === 0) return errorResponse(400, "EMPTY_FILE", "文件内容为空，未上传。");
+  if (size > HARD_MAX_FILE_BYTES) {
+    return errorResponse(413, "TOO_LARGE", "单份备份最大支持 " + (HARD_MAX_FILE_BYTES / MB) + " MB。");
+  }
+
+  const index = await readIndex(store);
+  const settings = normalizeSettings(index.settings);
+  if (size > settings.maxFileMB * MB) {
+    return errorResponse(
+      413,
+      "TOO_LARGE",
+      "这份备份约 " + formatMB(size) + " MB，超过当前单份上限 " + settings.maxFileMB + " MB。请压缩文件，或先在存储设置里调高上限并保存。"
+    );
+  }
+
+  let text;
+  try {
+    text = new TextDecoder("utf-8", { fatal: true }).decode(buf);
+  } catch (err) {
+    return errorResponse(400, "INVALID_JSON", "文件不是有效的 UTF-8 文本，无法作为 JSON 备份。");
+  }
+  if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+
+  let parsed;
+  try {
+    parsed = JSON.parse(text);
+  } catch (err) {
+    return errorResponse(400, "INVALID_JSON", "文件不是有效的 JSON，未上传。");
+  }
+  if (parsed === null || typeof parsed !== "object") {
+    return errorResponse(400, "INVALID_JSON", "JSON 顶层必须是对象或数组。");
+  }
+
+  const summary = summarizeData(parsed);
+  const digest = await crypto.subtle.digest("SHA-256", buf);
+  const hashHex = Array.prototype.map
+    .call(new Uint8Array(digest), function (b) { return b.toString(16).padStart(2, "0"); })
+    .join("");
+
+  let name = cleanName(url.searchParams.get("name"));
+  if (!name) name = defaultBackupName();
+
+  let now = Date.now();
+  for (let n = 0; n < index.items.length; n++) {
+    if (index.items[n].createdAt >= now) now = index.items[n].createdAt + 1;
+  }
+  const item = {
+    id: crypto.randomUUID(),
+    name: name,
+    size: size,
+    createdAt: now,
+    hash: hashHex,
+    summary: summary
+  };
+
+  let items = index.items.slice();
+  const replacedItems = items.filter(function (x) { return x.name === name; });
+  if (replacedItems.length) items = items.filter(function (x) { return x.name !== name; });
+  items.push(item);
+
+  const evicted = [];
+  let total = sumBytes(items);
+  while (items.length > 1 && (items.length > settings.maxItems || total > settings.maxTotalMB * MB)) {
+    let victimIndex = -1;
+    for (let i = 0; i < items.length; i++) {
+      if (items[i].id === item.id) continue;
+      if (victimIndex === -1 || items[i].createdAt < items[victimIndex].createdAt) victimIndex = i;
+    }
+    if (victimIndex === -1) break;
+    const victim = items.splice(victimIndex, 1)[0];
+    total -= Number(victim.size) || 0;
+    evicted.push(victim);
+  }
+
+  const nextIndex = { v: 1, settings: settings, items: sortNewest(items) };
+  let saved;
+  try {
+    await store.put(DATA_PREFIX + item.id, buf);
+    saved = await writeIndex(store, nextIndex);
+  } catch (err) {
+    try { await store.delete(DATA_PREFIX + item.id); } catch (e) { /* ignore */ }
+    return storageErrorResponse(err);
+  }
+
+  await deleteDataKeys(store, replacedItems.concat(evicted));
+
+  const state = stateFromIndex(saved);
+  return jsonResponse(Object.assign({}, state, {
+    item: state.items.filter(function (x) { return x.id === item.id; })[0] || null,
+    replaced: replacedItems.length > 0,
+    evicted: evicted.map(function (x) { return x.name; })
+  }));
+}
+
+async function updateSettings(request, store) {
+  let body;
+  try {
+    body = await request.json();
+  } catch (err) {
+    return errorResponse(400, "BAD_JSON", "请求内容不是有效的 JSON。");
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return errorResponse(400, "BAD_JSON", "请求内容格式不正确。");
+  }
+
+  const index = await readIndex(store);
+  const current = normalizeSettings(index.settings);
+  const maxItems = parseIntStrict(body.maxItems, current.maxItems);
+  const maxFileMB = parseIntStrict(body.maxFileMB, current.maxFileMB);
+  const maxTotalMB = parseIntStrict(body.maxTotalMB, current.maxTotalMB);
+
+  if (!Number.isInteger(maxItems) || maxItems < 1 || maxItems > 50) {
+    return errorResponse(400, "BAD_SETTING", "保留份数必须是 1–50 之间的整数。");
+  }
+  if (!Number.isInteger(maxFileMB) || maxFileMB < 1 || maxFileMB > 20) {
+    return errorResponse(400, "BAD_SETTING", "单份容量上限必须是 1–20 MB 之间的整数。");
+  }
+  if (!Number.isInteger(maxTotalMB) || maxTotalMB < 1 || maxTotalMB > 200) {
+    return errorResponse(400, "BAD_SETTING", "总容量上限必须是 1–200 MB 之间的整数。");
+  }
+  if (maxTotalMB < maxFileMB) {
+    return errorResponse(400, "BAD_SETTING", "总容量上限不能小于单份容量上限。");
+  }
+
+  const nextSettings = { maxItems: maxItems, maxFileMB: maxFileMB, maxTotalMB: maxTotalMB };
+  const items = index.items.slice();
+  const evicted = [];
+  let total = sumBytes(items);
+  while (items.length && (items.length > maxItems || total > maxTotalMB * MB)) {
+    let victimIndex = 0;
+    for (let i = 0; i < items.length; i++) {
+      if (items[i].createdAt < items[victimIndex].createdAt) victimIndex = i;
+    }
+    const victim = items.splice(victimIndex, 1)[0];
+    total -= Number(victim.size) || 0;
+    evicted.push(victim);
+  }
+
+  let saved;
+  try {
+    saved = await writeIndex(store, { v: 1, settings: nextSettings, items: items });
+  } catch (err) {
+    return storageErrorResponse(err);
+  }
+
+  await deleteDataKeys(store, evicted);
+
+  return jsonResponse(Object.assign({}, stateFromIndex(saved), {
+    evicted: evicted.map(function (x) { return x.name; })
+  }));
+}
+
+async function downloadBackup(id, store) {
+  const index = await readIndex(store);
+  let item = null;
+  for (let i = 0; i < index.items.length; i++) {
+    if (index.items[i].id === id) { item = index.items[i]; break; }
+  }
+  if (!item) return errorResponse(404, "NOT_FOUND", "这份备份不存在或已被删除。");
+
+  let buf;
+  try {
+    buf = await store.get(DATA_PREFIX + id, "arrayBuffer");
+  } catch (err) {
+    return storageErrorResponse(err);
+  }
+  if (!buf) return errorResponse(404, "NOT_FOUND", "这份备份的数据已不存在，请刷新列表。");
+
+  return new Response(buf, {
+    status: 200,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Content-Length": String(buf.byteLength),
+      "Content-Disposition": contentDisposition(item.name),
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff"
+    }
+  });
+}
+
+async function deleteBackup(id, store) {
+  const index = await readIndex(store);
+  const idx = index.items.findIndex(function (x) { return x.id === id; });
+  if (idx === -1) return errorResponse(404, "NOT_FOUND", "这份备份不存在或已被删除。");
+
+  const removed = index.items[idx];
+  const items = index.items.slice();
+  items.splice(idx, 1);
+
+  let saved;
+  try {
+    saved = await writeIndex(store, { v: 1, settings: index.settings, items: items });
+  } catch (err) {
+    return storageErrorResponse(err);
+  }
+  try { await store.delete(DATA_PREFIX + removed.id); } catch (err) { /* ignore */ }
+
+  return jsonResponse(Object.assign({}, stateFromIndex(saved), {
+    removed: { id: removed.id, name: removed.name }
+  }));
+}
+
+async function routeApi(request, url, store) {
+  const method = request.method;
+  const path = url.pathname;
+
+  try {
+    if (path === "/api/state" && method === "GET") {
+      const index = await readIndex(store);
+      return jsonResponse(stateFromIndex(index));
+    }
+    if (path === "/api/backups" && method === "POST") {
+      return await uploadBackup(request, url, store);
+    }
+    if (path === "/api/settings" && (method === "PUT" || method === "POST")) {
+      return await updateSettings(request, store);
+    }
+
+    const downloadMatch = path.match(/^\/api\/backups\/([^/]+)\/download$/);
+    if (downloadMatch && method === "GET") {
+      return await downloadBackup(decodeURIComponent(downloadMatch[1]), store);
+    }
+
+    const itemMatch = path.match(/^\/api\/backups\/([^/]+)$/);
+    if (itemMatch && method === "DELETE") {
+      return await deleteBackup(decodeURIComponent(itemMatch[1]), store);
+    }
+
+    if (path === "/api/state" || path === "/api/backups" || path === "/api/settings" || downloadMatch || itemMatch) {
+      return errorResponse(405, "METHOD_NOT_ALLOWED", "不支持的请求方法。");
+    }
+    return errorResponse(404, "NOT_FOUND", "接口不存在。");
+  } catch (err) {
+    const msg = String((err && err.message) || err || "");
+    if (msg.indexOf("429") !== -1 || msg.toLowerCase().indexOf("rate limit") !== -1) {
+      return errorResponse(429, "RATE_LIMITED", "写入过于频繁（Workers KV 免费版同一键每秒约 1 次写入），请稍后再试。");
+    }
+    console.error("KG Data Vault error:", err && err.stack ? err.stack : err);
+    return errorResponse(500, "INTERNAL_ERROR", "服务端处理失败，请稍后重试。");
+  }
+}
+
+/* Durable Object 类：命令行部署（wrangler.jsonc 中绑定为 DATA_ROOM） */
+export class DataRoom {
+  constructor(ctx, env) {
+    this.ctx = ctx;
+    this.env = env;
+    this.store = makeDoStore(ctx);
+  }
+
+  async fetch(request) {
+    const url = new URL(request.url);
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: CORS_HEADERS });
+    }
+    if (url.pathname.indexOf("/api/") !== 0) {
+      return withCors(errorResponse(404, "NOT_FOUND", "接口不存在。"));
+    }
+    return withCors(await routeApi(request, url, this.store));
+  }
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: CORS_HEADERS });
+    }
+
+    if (url.pathname === "/" || url.pathname === "/api/health") {
+      const mode = env && env.DATA_KV ? "kv" : (env && env.DATA_ROOM ? "durable-object" : "none");
+      return withCors(jsonResponse({
+        ok: true,
+        service: "kg-data-vault",
+        version: 3,
+        configured: isConfigured(env),
+        storage: mode !== "none",
+        mode: mode,
+        time: Date.now()
+      }));
+    }
+
+    if (url.pathname.indexOf("/api/") !== 0) {
+      return withCors(errorResponse(404, "NOT_FOUND", "接口不存在。"));
+    }
+
+    if (!isConfigured(env)) {
+      return withCors(errorResponse(503, "NOT_CONFIGURED", "Worker 尚未配置访问口令。请用 Data.html 生成的部署代码重新部署。"));
+    }
+
+    const expected = getAccessKey(env);
+    const provided = request.headers.get("X-Access-Key") || "";
+    if (!safeEqual(provided, expected)) {
+      return withCors(errorResponse(401, "UNAUTHORIZED", "访问口令不正确。"));
+    }
+
+    /* 网页版部署：KV 绑定 DATA_KV */
+    if (env && env.DATA_KV && typeof env.DATA_KV.get === "function" && typeof env.DATA_KV.put === "function") {
+      return withCors(await routeApi(request, url, kvStore(env.DATA_KV)));
+    }
+
+    /* 命令行部署：Durable Object 绑定 DATA_ROOM */
+    if (env && env.DATA_ROOM && typeof env.DATA_ROOM.idFromName === "function") {
+      try {
+        const id = env.DATA_ROOM.idFromName(ROOM_NAME);
+        const stub = env.DATA_ROOM.get(id);
+        const upstream = await stub.fetch(request);
+        return withCors(upstream);
+      } catch (err) {
+        console.error("KG Data Vault Durable Object error:", err && err.stack ? err.stack : err);
+        return withCors(errorResponse(503, "STORAGE_ERROR", "Durable Object 暂时无法响应，请稍后重试，或确认 wrangler.jsonc 已正确部署。"));
+      }
+    }
+
+    return withCors(errorResponse(
+      503,
+      "NO_STORAGE",
+      "Worker 还没有绑定存储。网页版部署请在 Settings → Bindings 添加 KV，变量名填 DATA_KV；命令行部署请用随附的 wrangler.jsonc 部署 Durable Object（绑定名 DATA_ROOM）。"
+    ));
+  }
+};
+</script>
+<script type="text/plain" id="wrangler-template">
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kg-data-vault",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "durable_objects": {
+    "bindings": [
+      { "name": "DATA_ROOM", "class_name": "DataRoom" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["DataRoom"] }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var MB = 1024 * 1024;
+  var HARD_MAX_FILE = 20 * MB;
+  var DEFAULTS = { maxItems: 5, maxFileMB: 10, maxTotalMB: 50 };
+  var LS_CONN = "__kgdata_conn_v1";
+  var LS_DEPLOY = "__kgdata_deploy_key_v1";
+  var LS_THEME = "__kgdata_theme_v1";
+  var DEPLOY_HELP = "这是你自己定的连接密码（8–128 位字母、数字或符号，不含空格），不是 Cloudflare 给的。不改就用自动生成的；改了必须重新点「复制 Worker 代码」，去 Cloudflare 覆盖并 Deploy，再回来点「填入本页部署口令」。";
+
+  var workerTemplate = document.getElementById("worker-template").textContent;
+  var el = {};
+  var state = {
+    conn: null,
+    view: "offline",
+    lastError: "",
+    items: [],
+    settings: { maxItems: 5, maxFileMB: 10, maxTotalMB: 50 },
+    usage: { count: 0, totalBytes: 0 },
+    stage: null,
+    uploading: false,
+    deletingId: null,
+    downloadingId: null,
+    saving: false,
+    refreshing: false,
+    highlightId: null,
+    deployScheme: "web"
+  };
+  var connectBusy = false;
+  var confirmState = null;
+  var modalStack = [];
+  var lastFocus = {};
+  var busyCount = 0;
+  var dragDepth = 0;
+
+  /* ---------- 基础工具 ---------- */
+  function $(id) { return document.getElementById(id); }
+
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+      if (c === "&") return "&amp;";
+      if (c === "<") return "&lt;";
+      if (c === ">") return "&gt;";
+      if (c === '"') return "&quot;";
+      return "&#39;";
+    });
+  }
+
+  function ico(name) {
+    return '<svg class="ico" aria-hidden="true"><use href="#i-' + name + '"></use></svg>';
+  }
+
+  function spin() {
+    return '<span class="spinner" aria-hidden="true"></span>';
+  }
+
+  function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+
+  function formatBytes(bytes) {
+    bytes = Number(bytes) || 0;
+    if (bytes < 1024) return Math.round(bytes) + " B";
+    if (bytes < MB) {
+      var kb = bytes / 1024;
+      return (kb >= 100 ? Math.round(kb) : Math.round(kb * 10) / 10) + " KB";
+    }
+    var mb = bytes / MB;
+    return (Math.round(mb * 100) / 100) + " MB";
+  }
+
+  function formatDateTime(ts) {
+    var d = new Date(Number(ts));
+    if (isNaN(d.getTime())) return "—";
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  }
+
+  function relativeTime(ts) {
+    var diff = Date.now() - Number(ts);
+    if (!isFinite(diff)) return "";
+    if (diff < 0) diff = 0;
+    var minutes = Math.floor(diff / 60000);
+    if (minutes < 1) return "刚刚";
+    if (minutes < 60) return minutes + " 分钟前";
+    var hours = Math.floor(minutes / 60);
+    if (hours < 24) return hours + " 小时前";
+    var days = Math.floor(hours / 24);
+    if (days < 30) return days + " 天前";
+    var months = Math.floor(days / 30);
+    if (months < 12) return months + " 个月前";
+    return Math.floor(months / 12) + " 年前";
+  }
+
+  function todayStamp() {
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+
+  function lsGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function lsSet(key, value) { try { localStorage.setItem(key, value); return true; } catch (e) { return false; } }
+  function lsDel(key) { try { localStorage.removeItem(key); } catch (e) { /* ignore */ } }
+
+  function readConn() {
+    try {
+      var raw = lsGet(LS_CONN);
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      if (data && typeof data.url === "string" && typeof data.key === "string") return { url: data.url, key: data.key };
+    } catch (e) { /* ignore */ }
+    return null;
+  }
+
+  function generateKey() {
+    var bytes = new Uint8Array(18);
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+    else for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+    var binary = "";
+    for (var j = 0; j < bytes.length; j++) binary += String.fromCharCode(bytes[j]);
+    return "kg_" + btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+  }
+
+  function getDeployKey() {
+    var key = lsGet(LS_DEPLOY);
+    if (!key) {
+      key = generateKey();
+      lsSet(LS_DEPLOY, key);
+    }
+    return key;
+  }
+
+  function keyProblem(key) {
+    if (!key) return "请填写访问口令。";
+    if (key.indexOf("__KG_") === 0) return "访问口令不能以 __KG_ 开头，请换一个（建议点击“换一个”自动生成）。";
+    if (!/^[\x21-\x7E]{8,128}$/.test(key)) return "访问口令需为 8–128 位英文字母、数字或符号，不含空格。建议直接使用自动生成的口令。";
+    return "";
+  }
+
+  function pushBusy() {
+    busyCount++;
+    if (el.topProgress) el.topProgress.classList.add("is-active");
+  }
+  function popBusy() {
+    busyCount = Math.max(0, busyCount - 1);
+    if (!busyCount && el.topProgress) el.topProgress.classList.remove("is-active");
+  }
+
+  function showMsg(node, text) { if (!node) return; node.textContent = text; node.hidden = false; }
+  function hideMsg(node) { if (!node) return; node.hidden = true; node.textContent = ""; }
+
+  /* ---------- Toast ---------- */
+  function toast(message, type) {
+    if (!el.toasts) return;
+    var node = document.createElement("div");
+    node.className = "toast" + (type === "error" ? " is-error" : "");
+    node.setAttribute("role", type === "error" ? "alert" : "status");
+    node.innerHTML = ico(type === "error" ? "alert" : "check") + "<span>" + esc(message) + "</span>";
+    el.toasts.appendChild(node);
+    while (el.toasts.children.length > 3) el.toasts.removeChild(el.toasts.firstChild);
+    setTimeout(function () {
+      node.classList.add("is-out");
+      setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 260);
+    }, type === "error" ? 5200 : 3600);
+  }
+
+  /* ---------- 网络 ---------- */
+  function ApiError(message, status, code) {
+    this.name = "ApiError";
+    this.message = message || "请求失败";
+    this.status = status || 0;
+    this.code = code || "";
+  }
+  ApiError.prototype = Object.create(Error.prototype);
+  ApiError.prototype.constructor = ApiError;
+
+  function rawFetch(url, opts) {
+    opts = opts || {};
+    return new Promise(function (resolve, reject) {
+      var controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
+      var timedOut = false;
+      var timer = setTimeout(function () {
+        timedOut = true;
+        if (controller) { try { controller.abort(); } catch (e) { /* ignore */ } }
+        else reject(new ApiError("请求超时，请检查网络后重试。", 0, "TIMEOUT"));
+      }, opts.timeout || 20000);
+
+      var init = { method: opts.method || "GET", headers: opts.headers || {}, cache: "no-store" };
+      if (opts.body !== undefined && opts.body !== null) init.body = opts.body;
+      if (controller) init.signal = controller.signal;
+
+      fetch(url, init).then(function (res) {
+        clearTimeout(timer);
+        resolve(res);
+      }, function () {
+        clearTimeout(timer);
+        if (timedOut) reject(new ApiError("请求超时，请检查网络后重试。", 0, "TIMEOUT"));
+        else reject(new ApiError("无法连接 Worker。请检查网络、Worker 地址，或确认 Worker 已部署。", 0, "NETWORK"));
+      });
+    });
+  }
+
+  function ensureOk(res) {
+    if (res.ok) return res;
+    return res.text().then(function (txt) {
+      var message = "";
+      var code = "";
+      try {
+        var data = JSON.parse(txt);
+        if (data && data.error) { message = data.error.message || ""; code = data.error.code || ""; }
+      } catch (e) { /* ignore */ }
+      if (!message) {
+        if (res.status === 401) message = "访问口令不正确，请重新连接。";
+        else if (res.status === 404) message = "接口不存在，请确认 Worker 地址与代码版本。";
+        else if (res.status === 413) message = "文件超过服务端允许的容量。";
+        else if (res.status === 429) message = "操作太频繁，请稍后再试。";
+        else if (res.status >= 500) message = "Worker 服务暂时出错（HTTP " + res.status + "），请稍后重试。";
+        else message = "请求失败（HTTP " + res.status + "）。";
+      }
+      throw new ApiError(message, res.status, code);
+    });
+  }
+
+  function readJson(res) {
+    return res.json().catch(function () {
+      throw new ApiError("服务端返回了无法识别的内容。", 502, "BAD_RESPONSE");
+    });
+  }
+
+  function apiRequest(path, opts) {
+    opts = opts || {};
+    if (!state.conn) return Promise.reject(new ApiError("尚未连接 Worker。", 0, "NO_CONN"));
+    var headers = { "X-Access-Key": state.conn.key };
+    var init = { method: opts.method || "GET", headers: headers, timeout: opts.timeout || 20000 };
+    if (opts.json !== undefined) {
+      headers["Content-Type"] = "application/json";
+      init.body = JSON.stringify(opts.json);
+    } else if (opts.body !== undefined) {
+      headers["Content-Type"] = "application/json";
+      init.body = opts.body;
+    }
+    return rawFetch(state.conn.url + path, init);
+  }
+
+  function fetchStateFrom(base, key) {
+    return rawFetch(base + "/api/state", { method: "GET", headers: { "X-Access-Key": key }, timeout: 15000 })
+      .then(ensureOk)
+      .then(readJson)
+      .then(function (data) {
+        if (!data || data.ok !== true || !Array.isArray(data.items)) {
+          throw new ApiError("服务端返回的数据格式不正确，请确认 Worker 代码版本。", 502, "BAD_RESPONSE");
+        }
+        return data;
+      });
+  }
+
+  function probeWorker(base, key) {
+    return rawFetch(base + "/api/health", { method: "GET", timeout: 15000 }).then(function (res) {
+      if (!res.ok) {
+        if (res.status === 404) throw new ApiError("这个地址没有返回数据归档服务，请检查 Worker 地址是否正确。", 404, "BAD_ENDPOINT");
+        throw new ApiError("Worker 返回异常（HTTP " + res.status + "），请确认地址或稍后再试。", res.status, "BAD_HEALTH");
+      }
+      return res.json().catch(function () {
+        throw new ApiError("这个地址返回的不是数据归档服务，请检查 Worker 地址。", 502, "BAD_ENDPOINT");
+      });
+    }).then(function (health) {
+      if (!health || health.service !== "kg-data-vault") {
+        throw new ApiError("这个地址不是数据归档 Worker，请检查地址。", 502, "BAD_ENDPOINT");
+      }
+      if (health.configured === false) {
+        throw new ApiError("Worker 还没有写入访问口令。请用本页「部署代码」生成的代码重新部署。", 503, "NOT_CONFIGURED");
+      }
+      return fetchStateFrom(base, key);
+    });
+  }
+
+  function describeConnectError(err, base) {
+    var code = err && err.code;
+    var host = "";
+    try { host = new URL(base).hostname.toLowerCase(); } catch (e) { host = ""; }
+    if (code === "TIMEOUT" || code === "NETWORK") {
+      if (/(^|\.)workers\.dev$/.test(host)) {
+        return {
+          openHelp: true,
+          message: "连接失败：" + host + " 是 workers.dev 地址，在当前网络通常无法直连（DNS 被污染），不是 Worker 部署失败。请按下方「连接超时 / 打不开？」绑定自定义域名后再连接。"
+        };
+      }
+      return {
+        openHelp: true,
+        message: "连接失败：这个地址打不开。请确认自定义域名已绑定并生效（浏览器能打开 https://" + host + "/api/health），然后再试。"
+      };
+    }
+    return { openHelp: false, message: (err && err.message) ? err.message : "连接失败，请稍后重试。" };
+  }
+
+  function normalizeBase(raw) {
+    var s = String(raw == null ? "" : raw).trim();
+    if (!s) return "";
+    if (!/^https?:\/\//i.test(s)) s = "https://" + s;
+    s = s.replace(/\/+$/g, "");
+    s = s.replace(/\/api(\/.*)?$/i, "");
+    s = s.replace(/\/+$/g, "");
+    return s;
+  }
+
+  function isValidBase(base) {
+    try {
+      var u = new URL(base);
+      return (u.protocol === "https:" || u.protocol === "http:") && !!u.hostname && !u.search && !u.hash;
+    } catch (e) { return false; }
+  }
+
+  /* ---------- 数据整理 ---------- */
+  function clampInt(value, min, max, fallback) {
+    var n = parseInt(value, 10);
+    if (isNaN(n)) n = fallback;
+    return Math.max(min, Math.min(max, n));
+  }
+
+  function normalizeSettings(s) {
+    s = s || {};
+    var out = {
+      maxItems: clampInt(s.maxItems, 1, 50, DEFAULTS.maxItems),
+      maxFileMB: clampInt(s.maxFileMB, 1, 20, DEFAULTS.maxFileMB),
+      maxTotalMB: clampInt(s.maxTotalMB, 1, 200, DEFAULTS.maxTotalMB)
+    };
+    if (out.maxTotalMB < out.maxFileMB) out.maxTotalMB = out.maxFileMB;
+    return out;
+  }
+
+  function normalizeUsage(u, items) {
+    if (u && typeof u.count === "number" && typeof u.totalBytes === "number") {
+      return { count: u.count, totalBytes: u.totalBytes };
+    }
+    var total = 0;
+    for (var i = 0; i < items.length; i++) total += Number(items[i].size) || 0;
+    return { count: items.length, totalBytes: total };
+  }
+
+  function describeData(data) {
+    if (Array.isArray(data)) return { kind: "json", type: "array", count: data.length };
+    var keys = Object.keys(data);
+    var s = { kind: "json", type: "object", keys: keys.length };
+    if (typeof data.__format === "string") s.format = data.__format.slice(0, 48);
+    if (s.format && s.format.indexOf("kg-") === 0) s.kind = "kg";
+    var v;
+    v = Array.isArray(data.favorites) ? data.favorites.length : null; if (v !== null) s.favorites = v;
+    v = Array.isArray(data.folders) ? data.folders.length : null; if (v !== null) s.folders = v;
+    v = Array.isArray(data.dockItems) ? data.dockItems.length : null; if (v !== null) s.dockItems = v;
+    v = Array.isArray(data.searchHistory) ? data.searchHistory.length : null; if (v !== null) s.history = v;
+    if (data.settings && typeof data.settings === "object" && !Array.isArray(data.settings)) s.settings = Object.keys(data.settings).length;
+    v = Array.isArray(data.wallpaperSources) ? data.wallpaperSources.length : null; if (v !== null) s.wallpapers = v;
+    v = Array.isArray(data.customEngines) ? data.customEngines.length : null; if (v !== null) s.engines = v;
+    if (typeof data.__time === "number" && isFinite(data.__time)) s.backupTime = data.__time;
+    return s;
+  }
+
+  function chip(text, accent) {
+    return '<span class="chip' + (accent ? " chip-accent" : "") + '">' + esc(text) + "</span>";
+  }
+
+  function summaryChips(summary) {
+    summary = summary || {};
+    var out = [];
+    var isKg = summary.kind === "kg" || (summary.format && String(summary.format).indexOf("kg-") === 0);
+    if (isKg) {
+      out.push(chip("千克之梦备份", true));
+      if (typeof summary.favorites === "number") out.push(chip("收藏 " + summary.favorites));
+      if (typeof summary.dockItems === "number") out.push(chip("Dock " + summary.dockItems));
+      if (typeof summary.history === "number") out.push(chip("历史 " + summary.history));
+      if (typeof summary.settings === "number") out.push(chip("设置 " + summary.settings + " 项"));
+    } else {
+      out.push(chip("JSON", true));
+      if (summary.type === "array" && typeof summary.count === "number") out.push(chip("数组 " + summary.count + " 项"));
+      else if (typeof summary.keys === "number") out.push(chip(summary.keys + " 个字段"));
+      if (typeof summary.favorites === "number") out.push(chip("收藏 " + summary.favorites));
+      if (typeof summary.history === "number") out.push(chip("历史 " + summary.history));
+    }
+    return out.join("");
+  }
+
+  /* ---------- 渲染：顶栏 / 概览 ---------- */
+  function renderConnection() {
+    var pill = el.btnConnect;
+    pill.classList.remove("is-ready", "is-loading", "is-error");
+    var label = "未连接";
+    var statusText = "未连接";
+    var sub = "连接后开始同步";
+
+    if (state.view === "ready") {
+      pill.classList.add("is-ready");
+      label = "已连接";
+      statusText = "已连接";
+      var host = state.conn.url;
+      try { host = new URL(state.conn.url).host; } catch (e) { host = state.conn.url; }
+      sub = "已同步 · " + host;
+    } else if (state.view === "loading") {
+      pill.classList.add("is-loading");
+      label = "连接中";
+      statusText = "连接中";
+      sub = "读取中…";
+    } else if (state.view === "offline" && state.conn) {
+      pill.classList.add("is-error");
+      label = "连接失败";
+      statusText = "连接失败";
+      sub = "点右上角重新连接";
+    }
+
+    el.connLabel.textContent = label;
+    el.statStatus.textContent = statusText;
+    el.statStatusSub.textContent = sub;
+    el.statStatusSub.title = sub;
+    el.btnConnect.title = state.conn ? state.conn.url : "连接 Cloudflare Worker";
+    el.btnDisconnect.hidden = !state.conn;
+  }
+
+  function renderStats() {
+    var s = normalizeSettings(state.settings);
+    el.statCountMax.textContent = "/ " + s.maxItems + " 份";
+    el.statUsedMax.textContent = "/ " + s.maxTotalMB + " MB";
+    el.statFileMax.textContent = String(s.maxFileMB);
+    var meter = el.meterFill.parentNode;
+
+    if (state.view === "loading") {
+      el.statCount.textContent = "…";
+      el.statUsed.textContent = "…";
+      el.statCountSub.textContent = "读取中…";
+      el.meterFill.style.width = "0%";
+      meter.classList.remove("is-high");
+      return;
+    }
+
+    if (state.view !== "ready") {
+      el.statCount.textContent = "—";
+      el.statUsed.textContent = "—";
+      el.statCountSub.textContent = "连接后显示云端份数";
+      el.statFileSub.textContent = "超过即拒绝";
+      el.meterFill.style.width = "0%";
+      meter.classList.remove("is-high");
+      return;
+    }
+
+    var count = state.items.length;
+    var total = state.usage.totalBytes || 0;
+    var maxBytes = s.maxTotalMB * MB;
+    var pct = maxBytes > 0 ? Math.min(100, (total / maxBytes) * 100) : 0;
+
+    el.statCount.textContent = String(count);
+    el.statUsed.textContent = formatBytes(total);
+    if (count >= s.maxItems) el.statCountSub.textContent = "已满，再传会移除最旧的";
+    else if (count === 0) el.statCountSub.textContent = "还没有备份";
+    else el.statCountSub.textContent = "上限内保留最新";
+    el.statFileSub.textContent = "超过即拒绝";
+    el.meterFill.style.width = pct.toFixed(1) + "%";
+    if (pct >= 90) meter.classList.add("is-high"); else meter.classList.remove("is-high");
+  }
+
+  /* ---------- 渲染：列表 ---------- */
+  function skeletonHTML() {
+    var row = '<div class="sk-row"><span class="sk-block" style="width:22px;height:12px;flex:none"></span><span class="sk-line"><span class="sk-block" style="width:48%;height:15px"></span><span class="sk-block" style="width:30%;height:11px;margin-top:10px"></span></span><span class="sk-block" style="width:72px;height:34px;border-radius:10px;flex:none"></span></div>';
+    return '<div class="skeleton" aria-label="正在读取云端备份">' + row + row + row + "</div>";
+  }
+
+  function offlineHTML() {
+    if (!state.conn) {
+      return '<div class="state-panel"><div class="state-icon">' + ico("archive") + '</div><h3 class="state-title">还没有连接 Cloudflare Worker</h3><p class="state-text">连接后在云端管理备份。</p><div class="state-actions"><button type="button" class="btn btn-solid" data-action="open-connect">连接 Worker</button><button type="button" class="btn btn-ghost" data-action="open-deploy">查看部署代码</button></div></div>';
+    }
+    return '<div class="state-panel is-error"><div class="state-icon">' + ico("alert") + '</div><h3 class="state-title">暂时读不到云端备份</h3><p class="state-text">' + esc(state.lastError || "请检查网络或 Worker 地址后重试。") + '</p><div class="state-actions"><button type="button" class="btn btn-solid" data-action="retry">重新连接</button><button type="button" class="btn btn-ghost" data-action="open-connect">修改连接</button></div></div>';
+  }
+
+  function emptyHTML() {
+    return '<div class="state-panel"><div class="state-icon">' + ico("archive") + '</div><h3 class="state-title">云端还没有备份</h3><p class="state-text">上传第一份后，它会出现在这里。</p></div>';
+  }
+
+  function itemHTML(item, index) {
+    var latest = index === 0;
+    var deleting = state.deletingId === item.id;
+    var downloading = state.downloadingId === item.id;
+    var summary = item.summary || {};
+    var meta = "<span>" + esc(formatDateTime(item.createdAt)) + "</span><span>" + esc(relativeTime(item.createdAt)) + "</span><span>" + esc(formatBytes(item.size)) + "</span>";
+    if (summary.format) meta += '<span class="meta-format">' + esc(summary.format) + "</span>";
+
+    return '<article class="backup-item' + (latest ? " is-latest" : "") + (state.highlightId === item.id ? " is-new" : "") + '" data-id="' + esc(item.id) + '">' +
+      '<div class="item-index" aria-hidden="true">' + pad2(index + 1) + "</div>" +
+      '<div class="item-main">' +
+        '<div class="item-title"><h3 class="item-name" title="' + esc(item.name) + '">' + esc(item.name) + "</h3>" + (latest ? '<span class="badge">最新</span>' : "") + "</div>" +
+        '<div class="chips">' + summaryChips(summary) + "</div>" +
+        '<div class="item-meta">' + meta + "</div>" +
+      "</div>" +
+      '<div class="item-actions">' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-action="download" data-id="' + esc(item.id) + '"' + (deleting ? " disabled" : "") + ">" + (downloading ? spin() + "下载中" : ico("download") + "下载") + "</button>" +
+        '<button type="button" class="btn btn-quiet btn-sm btn-danger-quiet" data-action="delete" data-id="' + esc(item.id) + '"' + (deleting ? " disabled" : "") + ">" + (deleting ? spin() + "删除中" : ico("trash") + "删除") + "</button>" +
+      "</div>" +
+    "</article>";
+  }
+
+  function renderList() {
+    var region = el.listRegion;
+    if (state.view === "loading") {
+      el.archiveCount.textContent = "读取中";
+      region.innerHTML = skeletonHTML();
+      return;
+    }
+    if (state.view !== "ready") {
+      el.archiveCount.textContent = "未同步";
+      region.innerHTML = offlineHTML();
+      return;
+    }
+    el.archiveCount.textContent = state.items.length + " 份";
+    if (!state.items.length) {
+      region.innerHTML = emptyHTML();
+      return;
+    }
+    var html = '<div class="backup-list">';
+    for (var i = 0; i < state.items.length; i++) html += itemHTML(state.items[i], i);
+    html += "</div>";
+    region.innerHTML = html;
+  }
+
+  function findItem(id) {
+    for (var i = 0; i < state.items.length; i++) if (state.items[i].id === id) return state.items[i];
+    return null;
+  }
+
+  function clearHighlightSoon(id) {
+    if (!id) return;
+    setTimeout(function () {
+      if (state.highlightId === id) state.highlightId = null;
+      var nodes = document.querySelectorAll(".backup-item.is-new");
+      for (var i = 0; i < nodes.length; i++) nodes[i].classList.remove("is-new");
+    }, 2200);
+  }
+
+  /* ---------- 设置表单 ---------- */
+  function readIntInput(input) {
+    var raw = String(input.value == null ? "" : input.value).trim();
+    if (!/^\d+$/.test(raw)) return NaN;
+    var n = parseInt(raw, 10);
+    return isFinite(n) ? n : NaN;
+  }
+
+  function isSettingsDirty() {
+    if (!state.settings) return false;
+    return readIntInput(el.setItems) !== state.settings.maxItems ||
+      readIntInput(el.setFile) !== state.settings.maxFileMB ||
+      readIntInput(el.setTotal) !== state.settings.maxTotalMB;
+  }
+
+  function fillSettingsForm(settings) {
+    var s = normalizeSettings(settings);
+    el.setItems.value = String(s.maxItems);
+    el.setFile.value = String(s.maxFileMB);
+    el.setTotal.value = String(s.maxTotalMB);
+    el.setTotal.min = String(Math.max(1, s.maxFileMB));
+    updateSettingsUI();
+  }
+
+  function updateSettingsUI() {
+    var connected = !!state.conn && state.view === "ready";
+    var locked = !connected || state.saving;
+
+    el.setItems.disabled = locked;
+    el.setFile.disabled = locked;
+    el.setTotal.disabled = locked;
+
+    var stepBtns = el.settingsCard.querySelectorAll("[data-step-for]");
+    for (var i = 0; i < stepBtns.length; i++) {
+      var btn = stepBtns[i];
+      var target = $(btn.getAttribute("data-step-for"));
+      var value = target ? readIntInput(target) : NaN;
+      var min = target ? (parseInt(target.getAttribute("min"), 10) || 1) : 1;
+      var max = target ? (parseInt(target.getAttribute("max"), 10) || 9999) : 9999;
+      var delta = parseInt(btn.getAttribute("data-delta"), 10) || 0;
+      var blocked = locked || !target;
+      if (!blocked && !isNaN(value)) {
+        if (delta < 0 && value <= min) blocked = true;
+        if (delta > 0 && value >= max) blocked = true;
+      }
+      btn.disabled = !!blocked;
+    }
+
+    var dirty = connected && isSettingsDirty();
+    el.btnSaveSettings.disabled = !connected || !dirty || state.saving;
+    el.btnSaveSettings.innerHTML = state.saving ? spin() + "保存中…" : "保存设置";
+    el.btnResetSettings.hidden = !dirty || state.saving;
+    if (!dirty) hideMsg(el.settingsMsg);
+
+    if (connected) {
+      var saved = normalizeSettings(state.settings);
+      el.settingsSummary.textContent = saved.maxItems + " 份 · 单份 " + saved.maxFileMB + " MB · 总计 " + saved.maxTotalMB + " MB";
+      el.settingsHint.textContent = "调低份数或总容量会立即清理较旧备份。";
+    } else if (state.view === "loading") {
+      el.settingsSummary.textContent = "读取中…";
+      el.settingsHint.textContent = "读取中…";
+    } else {
+      el.settingsSummary.textContent = state.conn ? "等待连接" : "连接后可修改";
+      el.settingsHint.textContent = "连接后可修改。";
+    }
+  }
+
+  function collectSettings() {
+    var items = readIntInput(el.setItems);
+    var file = readIntInput(el.setFile);
+    var total = readIntInput(el.setTotal);
+    if (isNaN(items) || items < 1 || items > 50) return { ok: false, error: "保留份数需要是 1–50 之间的整数。" };
+    if (isNaN(file) || file < 1 || file > 20) return { ok: false, error: "单份容量上限需要是 1–20 MB 之间的整数。" };
+    if (isNaN(total) || total < 1 || total > 200) return { ok: false, error: "总容量上限需要是 1–200 MB 之间的整数。" };
+    if (total < file) return { ok: false, error: "总容量上限不能小于单份容量上限（当前单份 " + file + " MB）。" };
+    return { ok: true, value: { maxItems: items, maxFileMB: file, maxTotalMB: total } };
+  }
+
+  function onSettingsEdited(changedId) {
+    if (changedId === "setFile") {
+      var file = readIntInput(el.setFile);
+      if (!isNaN(file)) {
+        el.setTotal.min = String(Math.max(1, Math.min(200, file)));
+        var total = readIntInput(el.setTotal);
+        if (!isNaN(total) && total < file) el.setTotal.value = String(Math.min(200, file));
+      }
+    }
+    hideMsg(el.settingsMsg);
+    updateSettingsUI();
+    syncStageUI();
+  }
+
+  function handleStep(btn) {
+    var input = $(btn.getAttribute("data-step-for"));
+    if (!input || input.disabled) return;
+    var step = parseInt(input.getAttribute("step"), 10) || 1;
+    var min = parseInt(input.getAttribute("min"), 10) || 1;
+    var max = parseInt(input.getAttribute("max"), 10) || 9999;
+    var delta = parseInt(btn.getAttribute("data-delta"), 10) || 0;
+    var current = readIntInput(input);
+    if (isNaN(current)) current = min;
+    var next = Math.max(min, Math.min(max, current + step * delta));
+    input.value = String(next);
+    onSettingsEdited(input.id);
+  }
+
+  function previewEvictions(items, next) {
+    var arr = items.slice();
+    var total = 0;
+    for (var i = 0; i < arr.length; i++) total += Number(arr[i].size) || 0;
+    var maxTotal = next.maxTotalMB * MB;
+    var evicted = [];
+    while (arr.length && (arr.length > next.maxItems || total > maxTotal)) {
+      var victim = arr.pop();
+      total -= Number(victim.size) || 0;
+      evicted.push(victim);
+    }
+    return evicted;
+  }
+
+  function buildEvictHtml(evicted, intro) {
+    var html = "<p>" + esc(intro) + "</p>";
+    if (evicted.length) {
+      html += '<ul class="confirm-list">';
+      var limit = Math.min(evicted.length, 8);
+      for (var i = 0; i < limit; i++) html += "<li>" + esc(evicted[i].name) + "</li>";
+      if (evicted.length > limit) html += "<li>… 另有 " + (evicted.length - limit) + " 份</li>";
+      html += "</ul>";
+    }
+    return html;
+  }
+
+  /* ---------- 弹窗 ---------- */
+  function getFocusable(root) {
+    var list = root.querySelectorAll('button:not([disabled]), [href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+    var out = [];
+    for (var i = 0; i < list.length; i++) if (list[i].getClientRects().length > 0) out.push(list[i]);
+    return out;
+  }
+
+  function openModal(id, focusTarget) {
+    var modal = $(id);
+    if (!modal) return;
+    lastFocus[id] = document.activeElement;
+    modal.hidden = false;
+    modalStack = modalStack.filter(function (x) { return x !== id; });
+    modalStack.push(id);
+    document.documentElement.classList.add("modal-open");
+    setTimeout(function () {
+      if (modal.hidden) return;
+      var target = focusTarget;
+      if (!target || target.disabled) {
+        var list = getFocusable(modal);
+        target = list.length ? list[0] : null;
+      }
+      if (target && target.focus) { try { target.focus(); } catch (e) { /* ignore */ } }
+    }, 40);
+  }
+
+  function closeModal(id) {
+    var modal = $(id);
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    modalStack = modalStack.filter(function (x) { return x !== id; });
+    if (!modalStack.length) document.documentElement.classList.remove("modal-open");
+    var prev = lastFocus[id];
+    lastFocus[id] = null;
+    if (prev && prev.focus) { try { prev.focus(); } catch (e) { /* ignore */ } }
+  }
+
+  function settleConfirm(value) {
+    if (!confirmState) {
+      closeModal("confirmModal");
+      return;
+    }
+    var resolve = confirmState.resolve;
+    confirmState = null;
+    closeModal("confirmModal");
+    resolve(!!value);
+  }
+
+  function askConfirm(opts) {
+    return new Promise(function (resolve) {
+      if (confirmState) {
+        var old = confirmState.resolve;
+        confirmState = null;
+        closeModal("confirmModal");
+        old(false);
+      }
+      confirmState = { resolve: resolve };
+      el.confirmTitle.textContent = opts.title || "确认操作";
+      el.confirmBody.innerHTML = opts.html || "";
+      el.btnConfirmOk.textContent = opts.okText || "确认";
+      el.btnConfirmOk.className = "btn " + (opts.tone === "danger" ? "btn-danger" : "btn-solid");
+      el.btnConfirmCancel.textContent = opts.cancelText || "取消";
+      openModal("confirmModal", el.btnConfirmCancel);
+    });
+  }
+
+  function onKeyDown(e) {
+    var key = e.key;
+    if (key === "Escape" || key === "Esc") {
+      if (!modalStack.length) return;
+      var topId = modalStack[modalStack.length - 1];
+      if (topId === "confirmModal") { e.preventDefault(); settleConfirm(false); }
+      else if (topId === "connectModal") { if (!connectBusy) { e.preventDefault(); closeModal("connectModal"); } }
+      else { e.preventDefault(); closeModal(topId); }
+      return;
+    }
+    if (key === "Tab" && modalStack.length) {
+      var top = $(modalStack[modalStack.length - 1]);
+      if (!top) return;
+      var focusable = getFocusable(top);
+      if (!focusable.length) { e.preventDefault(); return; }
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+      var active = document.activeElement;
+      if (e.shiftKey) {
+        if (active === first || !top.contains(active)) { e.preventDefault(); last.focus(); }
+      } else if (active === last || !top.contains(active)) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  }
+
+  /* ---------- 提示 / 按钮状态 ---------- */
+  function setBtnBusy(btn, busy, text) {
+    if (!btn) return;
+    if (busy) {
+      if (!btn.hasAttribute("data-idle-html")) btn.setAttribute("data-idle-html", btn.innerHTML);
+      btn.disabled = true;
+      btn.innerHTML = spin() + esc(text || "处理中…");
+    } else {
+      var idle = btn.getAttribute("data-idle-html");
+      if (idle !== null) { btn.innerHTML = idle; btn.removeAttribute("data-idle-html"); }
+      btn.disabled = false;
+    }
+  }
+
+  function flashText(node, temp, ms, restore) {
+    if (!node) return;
+    if (node.__kgFlash) clearTimeout(node.__kgFlash);
+    node.textContent = temp;
+    node.__kgFlash = setTimeout(function () {
+      node.textContent = restore;
+      node.__kgFlash = null;
+    }, ms || 1400);
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.left = "0";
+    ta.style.opacity = "0";
+    ta.style.fontSize = "16px";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) { /* ignore */ }
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function reportApiError(err) {
+    var message = (err && err.message) ? err.message : "操作失败，请稍后重试。";
+    if (err && err.status === 401) {
+      state.view = "offline";
+      state.lastError = message;
+      state.items = [];
+      state.usage = { count: 0, totalBytes: 0 };
+      renderAll();
+      openConnect(message);
+      return;
+    }
+    toast(message, "error");
+  }
+
+  /* ---------- 连接 / 状态加载 ---------- */
+  function applyServerState(data, resetForm) {
+    var wasDirty = isSettingsDirty();
+    state.items = Array.isArray(data.items) ? data.items : [];
+    state.settings = normalizeSettings(data.settings);
+    state.usage = normalizeUsage(data.usage, state.items);
+    if (resetForm || !wasDirty) fillSettingsForm(state.settings);
+  }
+
+  function syncRefreshBtn() {
+    el.btnRefresh.disabled = state.refreshing;
+    if (state.refreshing) el.btnRefresh.classList.add("is-spinning");
+    else el.btnRefresh.classList.remove("is-spinning");
+  }
+
+  function loadState(opts) {
+    opts = opts || {};
+    if (!state.conn) {
+      state.view = "offline";
+      state.lastError = "";
+      state.items = [];
+      state.usage = { count: 0, totalBytes: 0 };
+      renderAll();
+      return Promise.resolve();
+    }
+    if (opts.initial) {
+      state.view = "loading";
+      state.lastError = "";
+      state.highlightId = null;
+      renderAll();
+    }
+    state.refreshing = true;
+    syncRefreshBtn();
+    pushBusy();
+
+    return fetchStateFrom(state.conn.url, state.conn.key).then(function (data) {
+      applyServerState(data, !!opts.forceForm);
+      state.view = "ready";
+      state.lastError = "";
+    }).catch(function (err) {
+      var message = (err && err.message) ? err.message : "读取云端备份失败。";
+      if (opts.initial || state.view !== "ready" || (err && err.status === 401)) {
+        state.view = "offline";
+        state.lastError = message;
+        state.items = [];
+        state.usage = { count: 0, totalBytes: 0 };
+      } else {
+        toast("刷新失败：" + message, "error");
+      }
+    }).then(function () {
+      state.refreshing = false;
+      syncRefreshBtn();
+      popBusy();
+      renderAll();
+    });
+  }
+
+  function toggleKeyVisibility() {
+    if (el.connKey.type === "password") {
+      el.connKey.type = "text";
+      el.btnToggleKey.textContent = "隐藏";
+      el.btnToggleKey.setAttribute("aria-label", "隐藏访问口令");
+    } else {
+      el.connKey.type = "password";
+      el.btnToggleKey.textContent = "显示";
+      el.btnToggleKey.setAttribute("aria-label", "显示访问口令");
+    }
+  }
+
+  function openConnect(errorText) {
+    var c = state.conn || readConn();
+    el.connUrl.value = c ? c.url : "";
+    el.connKey.value = c ? c.key : getDeployKey();
+    el.connKey.type = "password";
+    el.btnToggleKey.textContent = "显示";
+    el.btnToggleKey.setAttribute("aria-label", "显示访问口令");
+    el.btnDisconnect.hidden = !state.conn;
+    if (errorText) showMsg(el.connectMsg, errorText); else hideMsg(el.connectMsg);
+    openModal("connectModal", el.connUrl.value ? el.connKey : el.connUrl);
+  }
+
+  function disconnect() {
+    if (connectBusy) return;
+    lsDel(LS_CONN);
+    state.conn = null;
+    state.view = "offline";
+    state.lastError = "";
+    state.items = [];
+    state.usage = { count: 0, totalBytes: 0 };
+    state.highlightId = null;
+    state.settings = { maxItems: DEFAULTS.maxItems, maxFileMB: DEFAULTS.maxFileMB, maxTotalMB: DEFAULTS.maxTotalMB };
+    fillSettingsForm(state.settings);
+    closeModal("connectModal");
+    toast("已断开连接，云端备份不会被删除。", "success");
+    renderAll();
+  }
+
+  function onConnectSubmit(e) {
+    e.preventDefault();
+    if (connectBusy) return;
+    var base = normalizeBase(el.connUrl.value);
+    var key = String(el.connKey.value || "").trim();
+    var problem = "";
+    if (!base) problem = "请填写 Worker 地址，例如 https://kg-data-vault.xxx.workers.dev";
+    else if (!isValidBase(base)) problem = "Worker 地址格式不正确，需要以 http:// 或 https:// 开头的完整地址。";
+    else problem = keyProblem(key);
+
+    if (problem) { showMsg(el.connectMsg, problem); return; }
+    hideMsg(el.connectMsg);
+    connectBusy = true;
+    setBtnBusy(el.btnConnectSubmit, true, "正在连接…");
+    pushBusy();
+
+    probeWorker(base, key).then(function (data) {
+      state.conn = { url: base, key: key };
+      lsSet(LS_CONN, JSON.stringify(state.conn));
+      state.view = "ready";
+      state.lastError = "";
+      state.highlightId = null;
+      applyServerState(data, true);
+      state.view = "ready";
+      closeModal("connectModal");
+      toast("已连接，云端备份已同步。", "success");
+    }).catch(function (err) {
+      var info = describeConnectError(err, base);
+      showMsg(el.connectMsg, info.message);
+      if (info.openHelp && el.connectHelp && !el.connectHelp.open) {
+        el.connectHelp.open = true;
+        try { el.connectHelp.scrollIntoView({ block: "nearest" }); } catch (e) { /* ignore */ }
+      }
+    }).then(function () {
+      connectBusy = false;
+      setBtnBusy(el.btnConnectSubmit, false, "测试并连接");
+      popBusy();
+      renderAll();
+    });
+  }
+
+  /* ---------- 部署代码 ---------- */
+  function buildWorkerCode(key) {
+    return workerTemplate.replace('"__KG_ACCESS_KEY__"', function () { return JSON.stringify(String(key || "")); });
+  }
+
+  function buildWranglerConfig() {
+    var node = document.getElementById("wrangler-template");
+    return node ? node.textContent.trim() + "\n" : "";
+  }
+
+  var DEPLOY_NOTES = {
+    web: "代码已写入当前访问口令；换口令后需重新复制并部署。数据保存在你账号的 Workers KV 中。",
+    cli: "代码已写入当前访问口令；换口令后需重新复制 worker.js 并重新部署。数据保存在你账号的 Durable Object（SQLite）中。"
+  };
+
+  function setDeployScheme(scheme) {
+    if (scheme !== "cli") scheme = "web";
+    state.deployScheme = scheme;
+    for (var i = 0; i < el.schemeTabs.length; i++) {
+      var btn = el.schemeTabs[i];
+      var active = btn.getAttribute("data-scheme") === scheme;
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+      btn.tabIndex = active ? 0 : -1;
+    }
+    el.schemeWeb.hidden = scheme !== "web";
+    el.schemeCli.hidden = scheme !== "cli";
+    el.btnCopyWrangler.hidden = scheme !== "cli";
+    el.deployFootNote.textContent = DEPLOY_NOTES[scheme];
+  }
+
+  function renderDeployCode() {
+    var key = String(el.deployKey.value || "");
+    el.codeView.textContent = buildWorkerCode(key);
+    el.btnCopyWorker.disabled = !!keyProblem(key);
+  }
+
+  function openDeploy() {
+    el.deployKey.value = getDeployKey();
+    el.deployKey.classList.remove("is-invalid");
+    el.deployKeyHelp.textContent = DEPLOY_HELP;
+    el.deployKeyHelp.classList.remove("is-error");
+    setDeployScheme(state.deployScheme || "web");
+    renderDeployCode();
+    openModal("deployModal", el.deployModal.querySelector(".modal-panel"));
+  }
+
+  function onDeployKeyInput() {
+    var key = String(el.deployKey.value || "");
+    var problem = keyProblem(key);
+    if (problem) {
+      el.deployKey.classList.add("is-invalid");
+      el.deployKeyHelp.textContent = problem;
+      el.deployKeyHelp.classList.add("is-error");
+    } else {
+      el.deployKey.classList.remove("is-invalid");
+      el.deployKeyHelp.textContent = DEPLOY_HELP;
+      el.deployKeyHelp.classList.remove("is-error");
+      lsSet(LS_DEPLOY, key);
+    }
+    renderDeployCode();
+  }
+
+  function onCopyDeployWorker() {
+    var key = String(el.deployKey.value || "");
+    if (keyProblem(key)) { toast("请先填写有效的访问口令。", "error"); return; }
+    copyText(buildWorkerCode(key)).then(function (ok) {
+      if (ok) {
+        toast(state.deployScheme === "cli" ? "已复制 Worker 代码，保存为 worker.js。" : "已复制 Worker 代码，去 Cloudflare 编辑器粘贴。", "success");
+        flashText(el.copyWorkerLabel, "已复制", 1500, "复制 Worker 代码");
+      } else {
+        toast("复制失败，请展开下方代码手动选择复制。", "error");
+      }
+    });
+  }
+
+  /* ---------- 选择与上传 ---------- */
+  function defaultLocalName() { return "all_data_backup_" + todayStamp() + ".json"; }
+
+  function stageIssue() {
+    if (!state.stage) return "";
+    if (!state.conn || state.view !== "ready") return "请先连接 Worker，再上传备份。";
+    var size = state.stage.size;
+    var s = state.settings;
+    if (size > HARD_MAX_FILE) return "文件超过 20 MB 的硬性上限，服务端无法保存。";
+    if (size > s.maxFileMB * MB) return "这份备份 " + formatBytes(size) + "，超过当前单份上限 " + s.maxFileMB + " MB。请先在存储设置里调高上限并保存。";
+    if (size > s.maxTotalMB * MB) return "这份备份 " + formatBytes(size) + "，超过当前总容量上限 " + s.maxTotalMB + " MB。请先调高总容量上限并保存。";
+    return "";
+  }
+
+  function setStage(info) {
+    state.stage = { defaultName: info.defaultName, bytes: info.bytes, size: info.size, summary: info.summary || {} };
+    el.stageName.value = info.defaultName;
+    el.stagedName.textContent = info.defaultName;
+    el.stagedMeta.textContent = formatBytes(info.size) + (info.meta ? " · " + info.meta : "");
+    el.stagedChips.innerHTML = summaryChips(state.stage.summary);
+    hideMsg(el.stageMsg);
+    syncStageUI();
+  }
+
+  function clearStage() {
+    if (state.uploading) return;
+    state.stage = null;
+    el.stageName.value = "";
+    el.fileInput.value = "";
+    syncStageUI();
+  }
+
+  function syncStageUI() {
+    var has = !!state.stage;
+    el.dropzone.hidden = has;
+    el.staged.hidden = !has;
+    if (!has) { hideMsg(el.stageMsg); return; }
+
+    var issue = stageIssue();
+    if (issue) showMsg(el.stageMsg, issue); else hideMsg(el.stageMsg);
+
+    var busy = state.uploading;
+    el.btnUpload.disabled = !!issue || busy;
+    el.btnUpload.innerHTML = busy ? spin() + "上传中…" : ico("upload") + "上传到云端";
+    el.btnReplace.disabled = busy;
+    el.btnDropStage.disabled = busy;
+    el.stageName.disabled = busy;
+    el.stageHint.textContent = issue ? "处理上方问题后再上传。" : "同名覆盖并置顶，超出上限自动清理最旧备份。";
+  }
+
+  function readBackupFile(file) {
+    if (!file || state.uploading) return;
+    if (file.size > HARD_MAX_FILE + 1024) {
+      toast("文件超过 20 MB 的硬性上限，服务端无法保存。", "error");
+      return;
+    }
+    var reader = new FileReader();
+    reader.onerror = function () { toast("读取文件失败，请重新选择。", "error"); };
+    reader.onload = function (ev) {
+      var text = String(ev.target.result || "");
+      if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+      var parsed;
+      try { parsed = JSON.parse(text); }
+      catch (e) { toast("这不是有效的 JSON 文件，请选择 x.html 导出的 .json 备份。", "error"); return; }
+      if (parsed === null || typeof parsed !== "object") { toast("JSON 顶层必须是对象或数组。", "error"); return; }
+      var bytes = new TextEncoder().encode(text);
+      var defaultName = String(file.name || "").replace(/[\\/]+/g, "_").slice(0, 120) || defaultLocalName();
+      setStage({ defaultName: defaultName, bytes: bytes, size: bytes.length, summary: describeData(parsed), meta: "已读取，可修改名称" });
+    };
+    reader.readAsText(file, "utf-8");
+  }
+
+  function buildLocalBackup() {
+    var raw = {};
+    var store = window.localStorage;
+    for (var i = 0; i < store.length; i++) {
+      var k = store.key(i);
+      if (!k || k === "iconCacheV1" || k.indexOf("__kgdata_") === 0) continue;
+      var v = store.getItem(k);
+      if (v !== null) raw[k] = v;
+    }
+    var count = Object.keys(raw).length;
+    if (!count) throw new Error("EMPTY");
+
+    function arr(key) {
+      try {
+        var parsed = JSON.parse(raw[key] || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) { return []; }
+    }
+
+    var wallpaperSources = arr("wallpaperSources");
+    var apiUrls = {};
+    var settings = {};
+    var skipSettings = { favorites: 1, folders: 1, dockItems: 1, searchHistory: 1, cachedSuggestions: 1, cachedHotNews: 1, weatherCache: 1, wallpaperSources: 1, currentWallpaperSourceId: 1, searchEngine: 1, customEngines: 1 };
+    Object.keys(raw).forEach(function (key) {
+      if (key.indexOf("apiUrl_") === 0) { apiUrls[key.slice(7)] = raw[key]; return; }
+      if (skipSettings[key]) return;
+      settings[key] = raw[key];
+    });
+
+    var backup = {
+      favorites: arr("favorites"),
+      folders: arr("folders"),
+      dockItems: arr("dockItems"),
+      searchHistory: arr("searchHistory"),
+      settings: settings,
+      wallpaperSources: wallpaperSources,
+      currentWallpaperSourceId: raw.currentWallpaperSourceId || (wallpaperSources[0] && wallpaperSources[0].id) || "",
+      apiUrls: apiUrls,
+      searchEngine: raw.searchEngine || "https://cn.bing.com/search?q=",
+      customEngines: arr("customEngines"),
+      __format: "kg-full-backup",
+      __version: 2,
+      __time: Date.now(),
+      store: raw,
+      localStorage: raw
+    };
+    return { backup: backup, count: count };
+  }
+
+  function stageFromLocal() {
+    if (state.uploading) return;
+    var result;
+    try {
+      result = buildLocalBackup();
+    } catch (err) {
+      if (err && err.message === "EMPTY") {
+        toast("当前页面没有读到 x.html 的本地数据。请确认 Data.html 与 x.html 在同一域名下打开；否则请直接上传 x.html 导出的 JSON 文件。", "error");
+      } else {
+        toast("无法读取当前页面的 localStorage。请直接上传 x.html 导出的 JSON 文件。", "error");
+      }
+      return;
+    }
+    var text = JSON.stringify(result.backup, null, 2);
+    var bytes = new TextEncoder().encode(text);
+    setStage({
+      defaultName: defaultLocalName(),
+      bytes: bytes,
+      size: bytes.length,
+      summary: describeData(result.backup),
+      meta: "来自本机 x.html · " + result.count + " 项本地数据"
+    });
+  }
+
+  function uploadStage() {
+    if (!state.stage || state.uploading) return;
+    var issue = stageIssue();
+    if (issue) { showMsg(el.stageMsg, issue); return; }
+
+    var name = String(el.stageName.value || "").trim();
+    if (name.length > 120) name = name.slice(0, 120);
+    if (!name) name = state.stage.defaultName;
+
+    var payload = state.stage.bytes;
+    state.uploading = true;
+    hideMsg(el.stageMsg);
+    syncStageUI();
+    pushBusy();
+
+    apiRequest("/api/backups?name=" + encodeURIComponent(name), { method: "POST", body: payload, timeout: 120000 })
+      .then(ensureOk)
+      .then(readJson)
+      .then(function (data) {
+        applyServerState(data, false);
+        state.stage = null;
+        el.stageName.value = "";
+        var evicted = Array.isArray(data.evicted) ? data.evicted : [];
+        var item = data.item || { id: "", name: name };
+        var message = data.replaced ? "已更新「" + item.name + "」" : "已上传「" + item.name + "」";
+        if (evicted.length) {
+          var shown = [];
+          for (var e = 0; e < Math.min(evicted.length, 2); e++) shown.push("「" + evicted[e] + "」");
+          message += "，并按上限移除 " + evicted.length + " 份最旧备份（" + shown.join("、") + (evicted.length > 2 ? " 等" : "") + "）";
+        } else if (data.replaced) {
+          message += "，并置顶为最新";
+        }
+        toast(message + "。", "success");
+        state.highlightId = item.id || null;
+        state.uploading = false;
+        popBusy();
+        renderAll();
+        clearHighlightSoon(state.highlightId);
+      })
+      .catch(function (err) {
+        state.uploading = false;
+        popBusy();
+        reportApiError(err);
+        renderAll();
+      });
+  }
+
+  /* ---------- 下载 / 删除 ---------- */
+  function triggerDownload(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name || "backup.json";
+    a.rel = "noopener";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      if (a.parentNode) a.parentNode.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 4000);
+  }
+
+  function downloadBackup(id) {
+    var item = findItem(id);
+    if (!item || state.downloadingId) return;
+    state.downloadingId = id;
+    renderList();
+    pushBusy();
+
+    apiRequest("/api/backups/" + encodeURIComponent(id) + "/download", { timeout: 90000 })
+      .then(ensureOk)
+      .then(function (res) { return res.blob(); })
+      .then(function (blob) {
+        triggerDownload(blob, item.name);
+        toast("已开始下载「" + item.name + "」。", "success");
+      })
+      .catch(function (err) {
+        if (err && err.status === 404) {
+          toast("这份备份已经不存在，正在刷新列表。", "error");
+          loadState({ silent: true });
+        } else {
+          reportApiError(err);
+        }
+      })
+      .then(function () {
+        state.downloadingId = null;
+        popBusy();
+        renderList();
+      });
+  }
+
+  function deleteBackup(id) {
+    var item = findItem(id);
+    if (!item || state.deletingId) return;
+    askConfirm({
+      kicker: "DELETE BACKUP",
+      title: "删除这份备份？",
+      html: "<p>将永久删除 <strong>" + esc(item.name) + "</strong>（" + esc(formatBytes(item.size)) + "）。</p><p>删除后无法恢复，其他备份不会受影响。</p>",
+      okText: "删除",
+      tone: "danger"
+    }).then(function (ok) {
+      if (!ok) return null;
+      state.deletingId = id;
+      renderList();
+      pushBusy();
+      return apiRequest("/api/backups/" + encodeURIComponent(id), { method: "DELETE", timeout: 20000 })
+        .then(ensureOk)
+        .then(readJson)
+        .then(function (data) {
+          applyServerState(data, false);
+          toast("已删除「" + item.name + "」。", "success");
+        })
+        .catch(function (err) {
+          if (err && err.status === 404) {
+            toast("这份备份已经不存在，正在刷新列表。", "error");
+            loadState({ silent: true });
+          } else {
+            reportApiError(err);
+          }
+        })
+        .then(function () {
+          state.deletingId = null;
+          popBusy();
+          renderAll();
+        });
+    });
+  }
+
+  /* ---------- 保存设置 ---------- */
+  function saveSettings() {
+    if (!state.conn || state.saving) return;
+    var collected = collectSettings();
+    if (!collected.ok) { showMsg(el.settingsMsg, collected.error); return; }
+    hideMsg(el.settingsMsg);
+    var next = collected.value;
+    var evictedPreview = previewEvictions(state.items, next);
+
+    var ask = Promise.resolve(true);
+    if (evictedPreview.length) {
+      ask = askConfirm({
+        kicker: "SHRINK ARCHIVE",
+        title: "保存后会清理 " + evictedPreview.length + " 份较旧的备份",
+        html: buildEvictHtml(evictedPreview, "新的上限会立即生效，以下较旧的备份将被永久删除：") + "<p>如果这不是你想要的，可以取消后调高上限。</p>",
+        okText: "保存并清理",
+        tone: "danger"
+      });
+    }
+
+    ask.then(function (ok) {
+      if (!ok) return null;
+      state.saving = true;
+      updateSettingsUI();
+      pushBusy();
+      return apiRequest("/api/settings", { method: "PUT", json: next, timeout: 20000 })
+        .then(ensureOk)
+        .then(readJson)
+        .then(function (data) {
+          var evicted = Array.isArray(data.evicted) ? data.evicted : [];
+          state.items = Array.isArray(data.items) ? data.items : [];
+          state.settings = normalizeSettings(data.settings);
+          state.usage = normalizeUsage(data.usage, state.items);
+          state.highlightId = null;
+          fillSettingsForm(state.settings);
+          toast(evicted.length ? "设置已保存，并清理了 " + evicted.length + " 份较旧的备份。" : "存储设置已保存。", "success");
+        })
+        .catch(function (err) {
+          if (err && err.status === 400) showMsg(el.settingsMsg, err.message);
+          else reportApiError(err);
+        })
+        .then(function () {
+          state.saving = false;
+          popBusy();
+          renderAll();
+        });
+    });
+  }
+
+  /* ---------- 事件 ---------- */
+  function hasFiles(e) {
+    var dt = e.dataTransfer;
+    if (!dt) return false;
+    var types = dt.types || [];
+    for (var i = 0; i < types.length; i++) if (types[i] === "Files") return true;
+    return false;
+  }
+
+  function onDragEnter(e) {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    dragDepth++;
+    el.uploadCard.classList.add("is-dragging");
+  }
+  function onDragOver(e) {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    try { e.dataTransfer.dropEffect = "copy"; } catch (err) { /* ignore */ }
+  }
+  function onDragLeave(e) {
+    if (!hasFiles(e) && dragDepth === 0) return;
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (dragDepth === 0) el.uploadCard.classList.remove("is-dragging");
+  }
+  function onDrop(e) {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    dragDepth = 0;
+    el.uploadCard.classList.remove("is-dragging");
+    var files = e.dataTransfer.files;
+    if (files && files.length) readBackupFile(files[0]);
+  }
+
+  function onListClick(e) {
+    var btn = e.target.closest("[data-action]");
+    if (!btn) return;
+    var action = btn.getAttribute("data-action");
+    if (action === "download") downloadBackup(btn.getAttribute("data-id"));
+    else if (action === "delete") deleteBackup(btn.getAttribute("data-id"));
+    else if (action === "open-connect") openConnect("");
+    else if (action === "open-deploy") openDeploy();
+    else if (action === "retry") {
+      if (state.conn) loadState({ initial: true, forceForm: true });
+      else openConnect("");
+    }
+  }
+
+  function onRefresh() {
+    if (!state.conn) { openConnect(""); return; }
+    if (state.refreshing) return;
+    if (state.view === "ready") loadState({ silent: true });
+    else loadState({ initial: true, forceForm: true });
+  }
+
+  function bindEvents() {
+    el.btnTheme.addEventListener("click", toggleTheme);
+    el.btnDeploy.addEventListener("click", openDeploy);
+    el.btnConnect.addEventListener("click", function () { openConnect(""); });
+
+    el.btnPick.addEventListener("click", function (e) { e.stopPropagation(); el.fileInput.click(); });
+    el.btnReplace.addEventListener("click", function () { el.fileInput.click(); });
+    el.btnLocal.addEventListener("click", function (e) { e.stopPropagation(); stageFromLocal(); });
+    el.dropzone.addEventListener("click", function (e) {
+      if (e.target.closest("button")) return;
+      el.fileInput.click();
+    });
+    el.fileInput.addEventListener("change", function () {
+      var f = el.fileInput.files && el.fileInput.files[0];
+      if (f) readBackupFile(f);
+      el.fileInput.value = "";
+    });
+    el.btnDropStage.addEventListener("click", clearStage);
+    el.btnUpload.addEventListener("click", uploadStage);
+
+    el.uploadCard.addEventListener("dragenter", onDragEnter);
+    el.uploadCard.addEventListener("dragover", onDragOver);
+    el.uploadCard.addEventListener("dragleave", onDragLeave);
+    el.uploadCard.addEventListener("drop", onDrop);
+    window.addEventListener("dragover", function (e) { if (hasFiles(e)) e.preventDefault(); });
+    window.addEventListener("drop", function (e) { if (hasFiles(e)) e.preventDefault(); });
+
+    el.settingsCard.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-step-for]");
+      if (!btn || btn.disabled) return;
+      handleStep(btn);
+    });
+    [el.setItems, el.setFile, el.setTotal].forEach(function (input) {
+      input.addEventListener("input", function () { onSettingsEdited(input.id); });
+    });
+    el.btnSaveSettings.addEventListener("click", saveSettings);
+    el.btnResetSettings.addEventListener("click", function () {
+      hideMsg(el.settingsMsg);
+      fillSettingsForm(state.settings);
+      syncStageUI();
+    });
+
+    el.listRegion.addEventListener("click", onListClick);
+    el.btnRefresh.addEventListener("click", onRefresh);
+
+    el.connectForm.addEventListener("submit", onConnectSubmit);
+    el.btnToggleKey.addEventListener("click", toggleKeyVisibility);
+    el.btnUseDeployKey.addEventListener("click", function () {
+      el.connKey.value = getDeployKey();
+      el.connKey.type = "password";
+      el.btnToggleKey.textContent = "显示";
+      el.btnToggleKey.setAttribute("aria-label", "显示访问口令");
+      hideMsg(el.connectMsg);
+    });
+    el.btnDisconnect.addEventListener("click", disconnect);
+    el.btnOpenDomainGuide.addEventListener("click", function () {
+      if (connectBusy) return;
+      closeModal("connectModal");
+      openDeploy();
+      if (el.domainGuide) {
+        el.domainGuide.open = true;
+        setTimeout(function () {
+          try { el.domainGuide.scrollIntoView({ block: "start" }); } catch (e) { /* ignore */ }
+        }, 40);
+      }
+    });
+
+    el.deployKey.addEventListener("input", onDeployKeyInput);
+    el.btnRegenDeployKey.addEventListener("click", function () {
+      el.deployKey.value = generateKey();
+      onDeployKeyInput();
+      el.deployKey.focus();
+    });
+    el.btnCopyDeployKey.addEventListener("click", function () {
+      copyText(String(el.deployKey.value || "")).then(function (ok) {
+        if (ok) { toast("访问口令已复制。", "success"); flashText(el.btnCopyDeployKey, "已复制", 1400, "复制"); }
+        else toast("复制失败，请手动选择口令复制。", "error");
+      });
+    });
+    el.btnCopyWorker.addEventListener("click", onCopyDeployWorker);
+    for (var i = 0; i < el.schemeTabs.length; i++) {
+      el.schemeTabs[i].addEventListener("click", function () {
+        setDeployScheme(this.getAttribute("data-scheme"));
+      });
+      el.schemeTabs[i].addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        e.preventDefault();
+        setDeployScheme(state.deployScheme === "web" ? "cli" : "web");
+        for (var j = 0; j < el.schemeTabs.length; j++) {
+          if (el.schemeTabs[j].getAttribute("data-scheme") === state.deployScheme) el.schemeTabs[j].focus();
+        }
+      });
+    }
+    el.btnCopyWrangler.addEventListener("click", function () {
+      copyText(buildWranglerConfig()).then(function (ok) {
+        if (ok) toast("已复制 wrangler.jsonc。", "success");
+        else toast("复制失败，请展开代码手动复制。", "error");
+      });
+    });
+
+    document.addEventListener("click", function (e) {
+      var closer = e.target.closest("[data-close-modal]");
+      if (!closer) return;
+      var modal = closer.closest(".modal");
+      if (!modal) return;
+      if (modal.id === "connectModal" && connectBusy) return;
+      closeModal(modal.id);
+    });
+
+    el.connectModal.addEventListener("click", function (e) {
+      if (e.target === el.connectModal && !connectBusy) closeModal("connectModal");
+    });
+    el.deployModal.addEventListener("click", function (e) {
+      if (e.target === el.deployModal) closeModal("deployModal");
+    });
+    el.confirmModal.addEventListener("click", function (e) {
+      if (e.target === el.confirmModal) settleConfirm(false);
+    });
+
+    el.btnConfirmCancel.addEventListener("click", function () { settleConfirm(false); });
+    el.btnConfirmOk.addEventListener("click", function () { settleConfirm(true); });
+    document.addEventListener("keydown", onKeyDown);
+  }
+
+  function cacheElements() {
+    el.topProgress = $("topProgress");
+    el.btnTheme = $("btnTheme");
+    el.btnDeploy = $("btnDeploy");
+    el.btnConnect = $("btnConnect");
+    el.connLabel = $("connLabel");
+    el.statStatus = $("statStatus");
+    el.statStatusSub = $("statStatusSub");
+    el.statCount = $("statCount");
+    el.statCountMax = $("statCountMax");
+    el.statCountSub = $("statCountSub");
+    el.statUsed = $("statUsed");
+    el.statUsedMax = $("statUsedMax");
+    el.meterFill = $("meterFill");
+    el.statFileMax = $("statFileMax");
+    el.statFileSub = $("statFileSub");
+
+    el.uploadCard = $("uploadCard");
+    el.dropzone = $("dropzone");
+    el.btnPick = $("btnPick");
+    el.btnLocal = $("btnLocal");
+    el.fileInput = $("fileInput");
+    el.staged = $("staged");
+    el.stagedName = $("stagedName");
+    el.stagedMeta = $("stagedMeta");
+    el.stagedChips = $("stagedChips");
+    el.btnDropStage = $("btnDropStage");
+    el.stageName = $("stageName");
+    el.stageMsg = $("stageMsg");
+    el.btnUpload = $("btnUpload");
+    el.btnReplace = $("btnReplace");
+    el.stageHint = $("stageHint");
+
+    el.settingsCard = $("settingsCard");
+    el.settingsSummary = $("settingsSummary");
+    el.setItems = $("setItems");
+    el.setFile = $("setFile");
+    el.setTotal = $("setTotal");
+    el.settingsMsg = $("settingsMsg");
+    el.btnSaveSettings = $("btnSaveSettings");
+    el.btnResetSettings = $("btnResetSettings");
+    el.settingsHint = $("settingsHint");
+
+    el.archiveCount = $("archiveCount");
+    el.btnRefresh = $("btnRefresh");
+    el.listRegion = $("listRegion");
+
+    el.connectModal = $("connectModal");
+    el.connectForm = $("connectForm");
+    el.connUrl = $("connUrl");
+    el.connKey = $("connKey");
+    el.btnToggleKey = $("btnToggleKey");
+    el.btnUseDeployKey = $("btnUseDeployKey");
+    el.connectMsg = $("connectMsg");
+    el.connectHelp = $("connectHelp");
+    el.btnOpenDomainGuide = $("btnOpenDomainGuide");
+    el.btnDisconnect = $("btnDisconnect");
+    el.btnConnectSubmit = $("btnConnectSubmit");
+
+    el.deployModal = $("deployModal");
+    el.deployKey = $("deployKey");
+    el.btnCopyDeployKey = $("btnCopyDeployKey");
+    el.btnRegenDeployKey = $("btnRegenDeployKey");
+    el.deployKeyHelp = $("deployKeyHelp");
+    el.btnCopyWorker = $("btnCopyWorker");
+    el.copyWorkerLabel = $("copyWorkerLabel");
+    el.btnCopyWrangler = $("btnCopyWrangler");
+    el.schemeTabs = Array.prototype.slice.call(document.querySelectorAll(".scheme-tabs [data-scheme]"));
+    el.schemeWeb = $("schemeWeb");
+    el.schemeCli = $("schemeCli");
+    el.domainGuide = $("domainGuide");
+    el.deployFootNote = $("deployFootNote");
+    el.codeView = $("codeView");
+
+    el.confirmModal = $("confirmModal");
+    el.confirmTitle = $("confirmTitle");
+    el.confirmBody = $("confirmBody");
+    el.btnConfirmCancel = $("btnConfirmCancel");
+    el.btnConfirmOk = $("btnConfirmOk");
+    el.toasts = $("toasts");
+  }
+
+  /* ---------- 主题 ---------- */
+  function updateThemeButton(theme) {
+    if (!el.btnTheme) return;
+    var text = theme === "dark" ? "切换到浅色" : "切换到深色";
+    el.btnTheme.setAttribute("aria-label", text);
+    el.btnTheme.setAttribute("title", text);
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    lsSet(LS_THEME, theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#0e0f10" : "#f4f4f1");
+    updateThemeButton(theme);
+  }
+
+  function initTheme() {
+    var theme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#0e0f10" : "#f4f4f1");
+    updateThemeButton(theme);
+  }
+
+  function toggleTheme() {
+    var current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    applyTheme(current === "dark" ? "light" : "dark");
+  }
+
+  /* ---------- 总渲染与启动 ---------- */
+  function renderAll() {
+    renderConnection();
+    renderStats();
+    renderList();
+    updateSettingsUI();
+    syncStageUI();
+    syncRefreshBtn();
+  }
+
+  function init() {
+    cacheElements();
+    initTheme();
+    state.conn = readConn();
+    getDeployKey();
+    fillSettingsForm(DEFAULTS);
+    bindEvents();
+
+    if (state.conn) {
+      loadState({ initial: true, forceForm: true });
+    } else {
+      state.view = "offline";
+      state.lastError = "";
+      renderAll();
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>
