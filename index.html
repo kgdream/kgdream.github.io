@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>千克之梦 - HelloKG</title>
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
 <link rel="icon" href="favicon.png" type="image/png">
 <meta property="og:site_name" content="千克之梦">
 <meta name="application-name" content="千克之梦">
@@ -20,6 +20,30 @@
 </script>
 <meta name="description" content="千克之梦 KGDream：极简无广告的开源起始页与多款免费开源小工具。">
 <meta name="theme-color" content="#000000">
+<!-- ============ F12 彩蛋：QKZM 控制台横幅 ============ -->
+<script>
+/* QKZM 起始页 · 控制台彩蛋（2025-07-14 为项目开始日） */
+(function () {
+  var START = new Date(2025, 6, 14); // 2025-07-14，月份从 0 起
+  var now = new Date();
+  var days = Math.max(0, Math.floor((now - START) / 86400000));
+  var year = now.getFullYear();
+  var art = [
+    ' / _ \\| |/ /|__  /  \\/  |',
+    '| | | | \' /   / /| |\\/| |',
+    '| |_| | . \\  / /_| |  | |',
+    ' \\__\\_\\_|\\_\\/____|_|  |_|'
+  ].join('\n');
+  var cs = 'color:#7ec850;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;';
+  var sub = 'color:#a7a49c;font-size:12px;';
+  try {
+    console.log('%cQKZM Start Page Version 3.0  欢迎来到千克之梦！', 'color:#7ec850;font-weight:700;font-size:13px;');
+    console.log('%c' + art, cs);
+    console.log('%cQKZM 已上线 ' + days + ' 天  © ' + year + ' kgdream. All Rights Reserved.', sub);
+    console.log('%c开源 · 无广告 · 无推送 · 为人民服务', sub);
+  } catch (e) {}
+})();
+</script>
 <style>
 /* ============================================================
    KGDREAM 重构版 
@@ -190,7 +214,6 @@ ul{list-style:none}
   opacity:0;transition:opacity .2s ease;
 }
 .spec-btn:hover::after{opacity:1}
-.pwd-tip-msg{font-size:.78rem;color:var(--ink-soft);letter-spacing:.02em}
 /* 页面底部：漂移照片墙（漂移墙.html） */
 .showcase{
   max-width:var(--maxw);width:100%;margin:0 auto;
@@ -287,7 +310,7 @@ html{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.28) transparent}
 .filter-tabs .spec-btn.is-active{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff}
 
 /* 卡片栅格：桌面 3-4 列，平板 2 列，手机 1 列 */
-.pwd-tip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 20px;padding:12px 22px;width:calc(50% - 8px);box-sizing:border-box;background:var(--accent-soft);border:1px solid rgba(255,255,255,.2);border-radius:999px;cursor:pointer;transition:background-color .2s}
+.pwd-tip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 20px;padding:12px 22px;width:100%;box-sizing:border-box;background:var(--accent-soft);border:1px solid rgba(255,255,255,.2);border-radius:999px;cursor:pointer;transition:background-color .2s}
 .pwd-tip:hover{background:rgba(255,255,255,.18)}
 .pwd-tip-key{font-size:.78rem;letter-spacing:.12em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 10px}
 .pwd-tip strong{font-size:1.25rem;letter-spacing:.16em;color:var(--accent);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
@@ -372,6 +395,8 @@ html.dark-mode .chip.chip-windows{background:#22303f;color:#8fb8e0;border-color:
 .md-actions .spec-btn,.detail-links .spec-btn{display:inline-flex;align-items:center;gap:8px;flex:none;white-space:nowrap}
 .spec-btn.is-github{background:#fff!important;border-color:#fff!important;color:#111!important}
 .spec-btn.is-github:hover{background:#e9e9e9!important;border-color:#e9e9e9!important}
+/* 直链下载（GitHub Releases 最新资产，异步解析）：与普通按钮同款，不再绿色高亮 */
+.spec-btn.is-direct.is-pending{opacity:.55;cursor:default}
 .md-empty{padding:60px 20px;text-align:center;color:var(--ink-soft);font-size:.95rem}
 
 /* ---------- 7. 功能入口 ---------- */
@@ -481,7 +506,7 @@ html.dark-mode .chip.chip-windows{background:#22303f;color:#8fb8e0;border-color:
 .detail-shot{flex:1 1 auto;min-height:80px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0a0a0c;display:flex;align-items:center;justify-content:center}
 .detail-shot img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
 .detail-links{display:flex;flex-wrap:wrap;gap:10px;margin:0;justify-content:center;flex:none}
-.detail-links .spec-btn{flex:1 1 150px;min-width:0;text-align:center}
+.detail-links .spec-btn{flex:1 1 120px;min-width:0;text-align:center}
 .detail-box .modal-close{position:absolute;top:12px;right:12px;z-index:3}
 
 /* ---------- 8. 页脚 ---------- */
@@ -652,6 +677,34 @@ body.sf-fireworks .sf-countdown__seal{background:#e74c3c;box-shadow:0 0 12px rgb
   .sf-countdown{padding:6px 12px;gap:7px;font-size:.74rem}
   .sf-countdown__seal{width:19px;height:19px;font-size:.7rem}
 }
+
+/* ---------- 13. 详情弹窗 / 选择弹层：手机式纯色静态外观（去毛玻璃/阴影），保留按钮与弹窗原有交互 ---------- */
+#detailModal.modal,.modal.picker{background:rgba(0,0,0,.66);backdrop-filter:none;-webkit-backdrop-filter:none}
+#detailModal .modal-box,.modal.picker .modal-box{background:#0c0c0e;border:1px solid var(--line);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.modal.picker .modal-box{width:min(430px,100%);max-height:82vh;border-radius:18px}
+/* 详情页第二排：直连下载源，独立成行 */
+.dl-break{flex-basis:100%;height:0;width:0;overflow:hidden}
+.dl-arrow{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* 版本号 */
+.md-ver{margin-left:6px;font-size:.74rem;letter-spacing:.02em;color:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-variant-numeric:tabular-nums}
+.md-item-ver{margin-left:auto;flex:none;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.68rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.md-item.is-active .md-item-ver{color:var(--accent)}
+/* 下载源 / 网盘选择弹层 */
+.picker-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 10px;flex:none}
+.picker-head h3{font-size:1rem;font-weight:700;letter-spacing:.02em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.picker-head .modal-close{width:30px;height:30px;font-size:1.05rem}
+.picker-list{padding:4px 14px 14px;overflow:auto;display:flex;flex-direction:column;gap:6px;min-height:0}
+.picker-item{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#111114;color:var(--ink);text-align:left;font-size:.9rem;text-decoration:none;box-sizing:border-box}
+.picker-item:hover{background:#18181d}
+.picker-item img{width:20px;height:20px;flex:none;object-fit:contain}
+.picker-item .pi-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.picker-item .pi-name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.picker-item .pi-sub{font-size:.73rem;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.picker-item .pi-tag{flex:none;font-size:.7rem;color:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.picker-item.is-default .pi-tag{color:var(--ink);background:#1c1c21;border-color:var(--line);font-weight:700}
+.picker-opt{display:inline-grid;place-items:center;width:20px;height:20px;flex:none;border-radius:5px;background:#1c1c21;color:var(--ink-soft);font-size:.68rem;font-weight:700}
+.picker-item.is-muted{opacity:.6}
+.picker-note{margin:4px 2px 0;font-size:.74rem;color:var(--ink-soft);line-height:1.6;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -1627,7 +1680,7 @@ void main() {
       </div>
     </div>
 
-    <div class="pwd-tip" id="pwdTip" data-pwd="qkzm" role="button" tabindex="0"><span class="pwd-tip-key">提取码</span><strong>qkzm</strong><span class="pwd-tip-msg">12月1日起不再上传123云盘</span><span class="pwd-tip-note" id="pwdNote">点击复制</span></div>
+    <div class="pwd-tip" id="pwdTip" data-pwd="qkzm" role="button" tabindex="0"><span class="pwd-tip-key">提取码</span><strong>qkzm</strong><span class="pwd-tip-note" id="pwdNote">点击复制</span></div>
 
     <div class="master-detail" id="masterDetail">
       <aside class="md-sidebar">
@@ -1701,6 +1754,17 @@ void main() {
   </div>
 </div>
 
+<!-- ============ 下载源 / 网盘选择弹层 ============ -->
+<div class="modal picker" id="linkPicker" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+  <div class="modal-box picker-box">
+    <div class="picker-head">
+      <h3 id="pickerTitle"></h3>
+      <button class="modal-close" type="button" data-close="linkPicker" aria-label="关闭">✕</button>
+    </div>
+    <div class="picker-list" id="pickerList"></div>
+  </div>
+</div>
+
 <!-- ============ 图片灯箱 ============ -->
 <div class="modal lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
   <div class="modal-box">
@@ -1770,20 +1834,226 @@ void main() {
 
   function hostOf(u) { try { return new URL(u).hostname; } catch (e) { return ''; } }
 
-  // 所有下载链接统一渲染：图标 + 文字；GitHub 高亮，123 不高亮
-  function linkButtonsHtml(item) {
-    var order = ['github', '123', 'lanzou', 'guangya', 'xunlei'];
+  /* ---------- 2.5 GitHub Releases 直链下载（不改 data.js，运行时解析，每次打开都取最新） ---------- */
+  // 数据源：优先 ungh.cc（免登录、CORS 开放、限流宽松），失败再回退 api.github.com
+  // 不做任何本地持久化缓存：每次打开页面都会重新请求最新 Release；同一页面内仅内存复用，避免重复请求
+  var directCache = {};   // name -> { url, tag }
+  var directPending = {}; // name -> true 解析中
+  var directFailed = {};  // name -> true 无 Release 或请求失败
+  try { localStorage.removeItem('kg.direct.releases.v1'); } catch (err) {}
+
+  function repoOfGithub(u) {
+    var m = String(u || '').match(/github\.com\/([^\/]+)\/([^\/#?]+)/i);
+    return m ? m[1] + '/' + m[2].replace(/\.git$/i, '') : null;
+  }
+  function parseUngh(j) {
+    if (!j || !j.release || !j.release.tag) return null;
+    return {
+      tag: j.release.tag,
+      assets: (j.release.assets || []).map(function (a) {
+        return { name: a.name || '', url: a.downloadUrl || a.browser_download_url || '' };
+      })
+    };
+  }
+  function parseApi(j) {
+    if (!j || !j.tag_name) return null;
+    return {
+      tag: j.tag_name,
+      assets: (j.assets || []).map(function (a) {
+        return { name: a.name || '', url: a.browser_download_url || '' };
+      })
+    };
+  }
+  function latestFrom(url, parse) {
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
+    return fetch(url, ctrl ? { signal: ctrl.signal, cache: 'no-store' } : { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) {
+          var err = new Error('HTTP ' + r.status);
+          err.status = r.status;
+          throw err;
+        }
+        return r.json();
+      })
+      .then(function (j) { clearTimeout(timer); return parse(j); })
+      .catch(function (e) { clearTimeout(timer); throw e; });
+  }
+  // 供 linkButtonsHtml 取用：返回 { url, tag } 或 { pending: true } 或 null
+  function directInfo(item) {
+    var name = item && item.name;
+    if (!name) return null;
+    if (directCache[name]) return directCache[name];
+    if (item.links && item.links.github && !directFailed[name]) {
+      if (!directPending[name]) resolveDirect(item);
+      return { pending: true };
+    }
+    return null;
+  }
+  function resolveDirect(item) {
+    var name = item.name;
+    var repo = repoOfGithub(item.links && item.links.github);
+    if (!repo) return;
+    directPending[name] = true;
+    // 带时间戳参数绕过 ungh.cc 的 CDN 缓存（它会把 404/旧版本缓存几十分钟），保证刚发布的 Release 立刻可见
+    latestFrom('https://ungh.cc/repos/' + repo + '/releases/latest?t=' + Date.now(), parseUngh)
+      .catch(function (e) {
+        // ungh 明确返回 404：仓库确实没有 Release，不再回退（api.github.com 未登录限流 60 次/小时）
+        if (e && e.status === 404) return null;
+        return latestFrom('https://api.github.com/repos/' + repo + '/releases/latest', parseApi);
+      })
+      .then(function (rel) {
+        delete directPending[name];
+        var tag = rel && rel.tag;
+        var assets = (rel && rel.assets) || [];
+        if (!tag || !assets.length) { directFailed[name] = true; refreshDirectButtons(); return; }
+        // 优先 .zip，其次任意资产；用官方下载地址，文件名随版本自动变化
+        var pick = null;
+        for (var i = 0; i < assets.length; i++) { if (/\.zip$/i.test(assets[i].name)) { pick = assets[i]; break; } }
+        if (!pick) pick = assets[0];
+        var dl = pick.url || (
+          'https://github.com/' + repo + '/releases/download/' + encodeURIComponent(tag) + '/' + encodeURIComponent(pick.name)
+        );
+        directCache[name] = { url: dl, tag: tag };
+        refreshDirectButtons();
+      })
+      .catch(function () {
+        delete directPending[name];
+        directFailed[name] = true;
+        refreshDirectButtons();
+      });
+  }
+  // 页面加载时预取所有带 GitHub 链接的软件，保证切到任意软件按钮都已就绪
+  function prefetchDirect() {
+    (window.softData || []).forEach(function (item) {
+      if (item && item.links && item.links.github) directInfo(item);
+    });
+  }
+  function refreshDirectButtons() {
+    // 面板与弹窗重渲染，让新解析出的直链按钮与版本号出现
+    updateVersionLabels();
+    if (typeof renderDetail === 'function') renderDetail(currentIdx);
+    if (detailModal && detailModal.classList.contains('is-open') && typeof openDetail === 'function') openDetail(currentIdx);
+  }
+
+  /* ---------- 2.6 版本号 / 下载源 / 网盘选择（弹层） ---------- */
+  // 直连下载的 6 个源：GitHub 直连（默认）+ 5 个镜像；镜像用法为「前缀 + 原始 GitHub 资源链接」
+  var MIRRORS = [
+    { name: 'GitHub 直连', prefix: '', tag: '默认', note: '官方源 · 直连下载', def: true },
+    { name: '线路1', prefix: 'https://gh-proxy.org/' },
+    { name: '线路2', prefix: 'https://tvv.tw/' },
+    { name: '线路3', prefix: 'https://github.ednovas.xyz/' },
+    { name: '线路4', prefix: 'https://github-proxy.memory-echoes.cn/' },
+    { name: '线路5', prefix: 'https://fastgit.cc/' }
+  ];
+  var NETDISK_ORDER = ['lanzou', 'guangya', 'xunlei', '123'];
+
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  // 版本号仅保留数字与 "."：如 KG-Bing3.0 → 3.0、KGMSQD4.2-CLI → 4.2、Cast3 → 3
+  function cleanVersion(raw) {
+    var m = String(raw == null ? '' : raw).match(/\d+(?:\.\d+)*/g);
+    if (!m || !m.length) return '';
+    return m[m.length - 1].replace(/\.+$/, '');
+  }
+  function versionOf(item) {
+    var hit = item && directCache[item.name];
+    if (hit && hit.tag) return cleanVersion(hit.tag);
+    if (item && item.version) return cleanVersion(item.version);
+    return '';
+  }
+  function updateVersionLabels() {
+    var nodes = document.querySelectorAll('[data-ver-name]');
+    for (var i = 0; i < nodes.length; i++) {
+      var v = versionOf({ name: nodes[i].getAttribute('data-ver-name') });
+      nodes[i].textContent = v ? 'v' + v : 'v—';
+    }
+  }
+  function pickerParts() {
+    return {
+      modal: document.getElementById('linkPicker'),
+      title: document.getElementById('pickerTitle'),
+      list: document.getElementById('pickerList')
+    };
+  }
+  function openDirectPicker(item) {
+    var direct = item && directCache[item.name];
+    var p = pickerParts();
+    if (!direct || !direct.url || !p.modal) return;
+    p.title.textContent = item.name + ' · 选择下载源';
+    p.list.innerHTML = MIRRORS.map(function (m) {
+      var url = (m.prefix ? m.prefix : '') + direct.url;
+      var icon = m.def
+        ? '<img src="https://icon.horse/icon/github.com" alt="" loading="lazy">'
+        : '<span class="picker-opt" aria-hidden="true">线</span>';
+      return '<a class="picker-item' + (m.def ? ' is-default' : '') + '" href="' + escHtml(url) + '" target="_blank" rel="noopener" aria-label="' + escHtml(m.name) + ' 下载">' +
+        icon +
+        '<span class="pi-main"><span class="pi-name">' + escHtml(m.name) + '</span>' + (m.note ? '<span class="pi-sub">' + escHtml(m.note) + '</span>' : '') + '</span>' +
+        (m.tag ? '<span class="pi-tag">' + escHtml(m.tag) + '</span>' : '') +
+        '</a>';
+    }).join('');
+    p.list.scrollTop = 0;
+    if (typeof openModal === 'function') openModal(p.modal);
+  }
+  function openNetdiskPicker(item) {
+    var p = pickerParts();
+    if (!item || !p.modal) return;
     var links = item.links || {};
-    return order.filter(function (k) { return !!links[k]; }).map(function (k) {
+    var keys = NETDISK_ORDER.filter(function (k) { return !!links[k]; });
+    p.title.textContent = item.name + ' · 选择网盘';
+    p.list.innerHTML = keys.map(function (k) {
+      var info = (window.dlLinks || {})[k] || {};
+      var label = info.label || k;
+      var host = info.logo ? hostOf(info.logo) : '';
+      var icon = host
+        ? '<img src="https://icon.horse/icon/' + escHtml(host) + '" alt="" loading="lazy">'
+        : '<span class="picker-opt" aria-hidden="true">盘</span>';
+      return '<a class="picker-item" href="' + escHtml(links[k]) + '" target="_blank" rel="noopener" aria-label="' + escHtml(label) + '">' +
+        icon +
+        '<span class="pi-main"><span class="pi-name">' + escHtml(label) + '</span></span>' +
+        '</a>';
+    }).join('');
+    p.list.scrollTop = 0;
+    if (typeof openModal === 'function') openModal(p.modal);
+  }
+
+  var DL_ARROW_SVG = '<svg class="dl-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>';
+  // 详情页下载区：第一排 GitHub / 蓝奏云 / 光鸭云盘 / 迅雷云盘 / 123云盘；换行后第二排 下载 + 线路1~5
+  function linkButtonsHtml(item) {
+    var links = item.links || {};
+    var direct = directInfo(item); // 触发一次异步解析；命中内存结果时立即返回
+    var order = ['github', 'lanzou', 'guangya', 'xunlei', '123'];
+    var row1 = order.filter(function (k) { return !!links[k]; }).map(function (k) {
       var info = (window.dlLinks || {})[k] || {};
       var label = info.label || k;
       var extra = k === 'github' ? ' is-github' : '';
-      var icon = info.logo
-        ? '<img class="dl-logo" loading="lazy" src="' + info.logo + '" alt="" data-host="' + hostOf(info.logo) + '">'
+      // 直接用 icon.horse 作首选源（各站 favicon.ico 多为 404，会在 F12 里产生一堆红色报错）
+      var logoHost = info.logo ? hostOf(info.logo) : '';
+      var icon = logoHost
+        ? '<img class="dl-logo" loading="lazy" src="https://icon.horse/icon/' + logoHost + '" alt="" data-host="' + logoHost + '">'
         : '';
       return '<a class="spec-btn' + extra + '" href="' + links[k] + '" target="_blank" rel="noopener" aria-label="' + label + '">' +
         icon + '<span>' + label + '</span></a>';
     }).join('');
+    var row2 = '';
+    if (links.github) {
+      if (direct && direct.url) {
+        row2 += '<a class="spec-btn is-direct" href="' + escHtml(direct.url) + '" target="_blank" rel="noopener" aria-label="下载官方直连最新版本">' +
+          DL_ARROW_SVG + '<span>下载</span></a>';
+        for (var i = 0; i < MIRRORS.length; i++) {
+          var m = MIRRORS[i];
+          if (!m.prefix) continue;
+          row2 += '<a class="spec-btn is-direct" href="' + escHtml(m.prefix + direct.url) + '" target="_blank" rel="noopener" aria-label="' + escHtml(m.name) + ' 下载">' +
+            DL_ARROW_SVG + '<span>' + escHtml(m.name) + '</span></a>';
+        }
+      } else if (direct && direct.pending) {
+        row2 = '<span class="spec-btn is-direct is-pending" aria-disabled="true">直链下载 · 解析中…</span>';
+      } else if (directFailed[item.name]) {
+        row2 = '<span class="spec-btn is-direct is-pending" aria-disabled="true" title="该仓库还没有发布 Release">直链下载 · 暂无 Release</span>';
+      }
+    }
+    return row1 + (row2 ? '<span class="dl-break" aria-hidden="true"></span>' + row2 : '');
   }
 
   function filteredItems() {
@@ -1805,13 +2075,38 @@ void main() {
     return parts.join(' · ');
   }
 
+  // 软件介绍面板的 4 个按钮：GitHub / 直连下载（选源）/ 网盘下载（选网盘）/ 详情
+  function panelActionsHtml(item) {
+    var links = item.links || {};
+    var direct = directInfo(item); // 触发一次异步解析；已有结果时立即返回
+    var html = '';
+    if (links.github) {
+      html += '<a class="spec-btn is-github" href="' + escHtml(links.github) + '" target="_blank" rel="noopener" aria-label="GitHub 仓库">' +
+        '<img class="dl-logo" loading="lazy" src="https://icon.horse/icon/github.com" alt="" data-host="github.com"><span>GitHub</span></a>';
+      if (direct && direct.url) {
+        html += '<button type="button" class="spec-btn is-direct" data-open-direct aria-label="直链下载，选择下载源">直连下载</button>';
+      } else if (direct && direct.pending) {
+        html += '<span class="spec-btn is-direct is-pending" aria-disabled="true">直连下载 · 解析中…</span>';
+      } else if (directFailed[item.name]) {
+        html += '<span class="spec-btn is-direct is-pending" aria-disabled="true" title="该仓库还没有发布 Release">直连下载 · 暂无 Release</span>';
+      }
+    }
+    var hasNetdisk = NETDISK_ORDER.some(function (k) { return !!links[k]; });
+    if (hasNetdisk) {
+      html += '<button type="button" class="spec-btn is-netdisk" data-open-netdisk aria-label="网盘下载，选择网盘">网盘下载</button>';
+    }
+    html += '<button type="button" class="spec-btn" data-action="detail">详情</button>';
+    return html;
+  }
+
   function renderDetail(idx) {
     var item = (window.softData || [])[idx];
     if (!item) {
       panelEl.innerHTML = '<p class="md-empty">从左侧选择一个软件查看详情</p>';
       return;
     }
-    var actions = linkButtonsHtml(item) + '<button type="button" class="spec-btn" data-action="detail">详情</button>';
+    var actions = panelActionsHtml(item);
+    var ver = versionOf(item);
 
     var logoHtml = item.logo
       ? '<img class="md-logo" src="' + decodeURI(item.logo) + '" alt="' + item.name + ' logo">'
@@ -1819,7 +2114,7 @@ void main() {
     panelEl.innerHTML = '' +
       '<div class="md-eyebrow">Software</div>' +
       '<div class="md-head">' + logoHtml + '<h3 class="md-title">' + item.name + '</h3></div>' +
-      '<div class="md-meta">' + metaText(item) + '</div>' +
+      '<div class="md-meta">' + metaText(item) + '<span class="md-ver">' + (ver ? 'v' + escHtml(ver) : 'v—') + '</span></div>' +
       '<div class="md-shot"><img src="' + decodeURI(item.img) + '" alt="' + item.name + '"></div>' +
       '<p class="md-desc">' + (item.desc || '') + '</p>' +
       '<div class="md-actions">' + actions + '</div>';
@@ -1839,8 +2134,10 @@ void main() {
     listEl.innerHTML = filtered.map(function (entry) {
       var active = entry.idx === currentIdx;
       var num = entry.idx + 1 < 10 ? '0' + (entry.idx + 1) : String(entry.idx + 1);
+      var ver = versionOf(entry.item);
       return '<button type="button" class="md-item' + (active ? ' is-active' : '') + '" data-idx="' + entry.idx + '" role="tab" aria-selected="' + active + '">' +
-        '<span class="md-item-num">' + num + '</span><span class="md-item-name">' + entry.item.name + '</span></button>';
+        '<span class="md-item-num">' + num + '</span><span class="md-item-name">' + entry.item.name + '</span>' +
+        '<span class="md-item-ver" data-ver-name="' + escHtml(entry.item.name) + '">' + (ver ? 'v' + escHtml(ver) : 'v—') + '</span></button>';
     }).join('');
     renderDetail(currentIdx);
   }
@@ -1899,6 +2196,7 @@ void main() {
   });
 
   renderList();
+  prefetchDirect();
 
   /* ---------- 4. 底部截图：漂移墙（漂移墙.html） ---------- */
   // 兜底清单：离线 / GitHub API 不可用时显示。在线时会自动扫描 IndexData 全部图片，新增图片无需改代码。
@@ -1913,7 +2211,7 @@ void main() {
     { src: 'IndexData/收银.png', label: 'KG收银' },
     { src: 'IndexData/门铃.png', label: '门铃' },
     { src: 'IndexData/windows11仿mac.png', label: 'Windows10&11仿MacOS' },
-    { src: 'IndexData/KGTV.png', label: 'KTV' },
+    { src: 'IndexData/KTV.png', label: 'KTV' },
     { src: 'IndexData/壁纸pro版本.png', label: 'kgBing壁纸 Pro' },
     { src: 'IndexData/起始页.png', label: '起始页' }
   ];
@@ -1923,7 +2221,7 @@ void main() {
     'Kg跃点网络优先切换.png': 'Kg跃点网络优先切换', 'KGCode.png': '千克KG Code',
     'MC服务器启动器-CLI.png': '我的世界服务器启动器-CLI', '壁纸.png': 'kgBing壁纸',
     'MC服务器启动器.png': '我的世界服务器启动器', '收银.png': 'KG收银', '门铃.png': '门铃',
-    'windows11仿mac.png': 'Windows10&11仿MacOS', 'KGTV.png': 'KTV',
+    'windows11仿mac.png': 'Windows10&11仿MacOS', 'KTV.png': 'KTV',
     '壁纸pro版本.png': 'kgBing壁纸 Pro', '起始页.png': '起始页'
   };
   var rebuildGallery = null;
@@ -2254,6 +2552,7 @@ void main() {
   var lightbox = document.getElementById('lightbox');
   var lightboxImg = document.getElementById('lightboxImg');
   var detailModal = document.getElementById('detailModal');
+  var linkPicker = document.getElementById('linkPicker');
 
   function openModal(el) { el.classList.add('is-open'); document.body.style.overflow = 'hidden'; }
   function closeModal(el) { el.classList.remove('is-open'); document.body.style.overflow = ''; }
@@ -2306,6 +2605,16 @@ void main() {
   // 详情按钮走文档级委托，避免局部重渲染导致失效
   document.addEventListener('click', function (e) {
     if (e.target.closest('[data-action="detail"]')) openDetail(currentIdx);
+    if (e.target.closest('[data-open-direct]')) {
+      var dItem = (window.softData || [])[currentIdx];
+      if (dItem) openDirectPicker(dItem);
+      return;
+    }
+    if (e.target.closest('[data-open-netdisk]')) {
+      var nItem = (window.softData || [])[currentIdx];
+      if (nItem) openNetdiskPicker(nItem);
+      return;
+    }
     var tile = e.target.closest('.dw-fallback');
     if (tile) openLightbox(tile.getAttribute('data-image'), tile.getAttribute('data-title') || '');
   });
@@ -2316,7 +2625,7 @@ void main() {
       closeModal(document.getElementById(btn.dataset.close));
     });
   });
-  [lightbox, detailModal].forEach(function (m) {
+  [lightbox, detailModal, linkPicker].forEach(function (m) {
     m.addEventListener('click', function (e) {
       if (e.target === m) closeModal(m);
     });
@@ -2326,6 +2635,7 @@ void main() {
     if (e.key === 'Escape') {
       if (lightbox.classList.contains('is-open')) closeModal(lightbox);
       if (detailModal.classList.contains('is-open')) closeModal(detailModal);
+      if (linkPicker.classList.contains('is-open')) closeModal(linkPicker);
     }
   });
 
@@ -2461,7 +2771,7 @@ void main() {
     'Kg跃点网络优先切换.png': 'Kg跃点网络优先切换', 'KGCode.png': '千克KG Code',
     'MC服务器启动器-CLI.png': '我的世界服务器启动器-CLI', '壁纸.png': 'kgBing壁纸',
     'MC服务器启动器.png': '我的世界服务器启动器', '收银.png': 'KG收银', '门铃.png': '门铃',
-    'windows11仿mac.png': 'Windows10&11仿MacOS', 'KGTV.png': 'KTV',
+    'windows11仿mac.png': 'Windows10&11仿MacOS', 'KTV.png': 'KTV',
     '壁纸pro版本.png': 'kgBing壁纸 Pro', '起始页.png': '起始页'
   };
   var ctrl = window.AbortController ? new AbortController() : null;

@@ -28,7 +28,7 @@ KGDream chrome扩展,IndexData/KGDream chrome扩展.png,logo/谷歌插件.png,Ch
 lanzou:https://qkzm.lanzoum.com/b0188q1mwf
 guangya:https://www.guangyapan.com/s/1961288675288080452_atyV2QTxV9CHeCmm
 xunlei:https://pan.xunlei.com/s/VP4l0DIOofSiQuElnqXJekQoA1?pwd=cnmq#
-github:https://github.com/kgdream/kgdream.github.io
+github:https://github.com/kgdream/KGStart.crx
 note:解压加载文件夹
 
 Kg跃点网络优先切换,IndexData/Kg跃点网络优先切换.png,logo/KG网络管理工具.png,Windows,网络管理小工具，一键调整网络跃点、优化线路优先级。当设备同时接入多个网络时，可指定数据优先走哪条线路，减少绕路，让网速更稳。
@@ -83,7 +83,7 @@ github:https://github.com/kgdream/kg-doorbell
 Windows10&11仿MacOS,IndexData/windows11仿mac.png,logo/Windows仿MacOS.png,System,Windows 10/11 主题美化工具。一键套用 macOS 风格界面，圆角、Dock、图标等视觉元素一次到位，无需手动折腾。
 123:https://1823501963.share.123pan.cn/123pan/jE4Fjv-6dFVh?pwd=qkzm#
 
-KTV,IndexData/KTV.png,logo/K·Cast投屏.png,Windows Android,K·Cast 是一套局域网投屏工具：Windows 端通过 DXGI 抓屏，用 Media Foundation 实时编码 H.264/MJPEG，并同步系统声音或麦克风；安卓端自动发现设备、密码连接，低延迟硬/软解播放，最高支持 4K 分辨率与多档画质调节。
+K·Cast,IndexData/KTV.png,logo/K·Cast投屏.png,Windows Android,K·Cast 是一套局域网投屏工具：Windows 端通过 DXGI 抓屏，用 Media Foundation 实时编码 H.264/MJPEG，并同步系统声音或麦克风；安卓端自动发现设备、密码连接，低延迟硬/软解播放，最高支持 4K 分辨率与多档画质调节。
 123:https://1823501963.share.123pan.cn/123pan/jE4Fjv-ozsVh?pwd=qkzm#
 lanzou:https://qkzm.lanzoum.com/b0188tte5g
 guangya:https://www.guangyapan.com/s/1974000319623819317_atyV2QTxV9CHeCmm?code=qkzm
