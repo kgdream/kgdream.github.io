@@ -133,7 +133,7 @@ ul{list-style:none}
   opacity:0;
   transition:opacity .3s ease;
 }
-.header-inner>.logo,.header-inner>.nav-links{position:relative;z-index:1}
+.header-inner>.logo,.header-inner>.nav-links,.header-inner>.header-user{position:relative;z-index:1}
 .site-header.is-scrolled .header-inner{
   width:calc(100% - 160px);
   max-width:calc(var(--maxw) - 160px);
@@ -153,6 +153,16 @@ ul{list-style:none}
 }
 .nav-links a:hover,.nav-links button:hover{background:var(--accent-soft);color:var(--accent)}
 .nav-links .spec-btn{border-radius:999px}
+/* 右上角用户入口：点击进入用户中心（Data.html） */
+.header-user{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:36px;height:36px;flex:none;margin-left:6px;
+  border-radius:999px;color:var(--ink-soft);
+  background:transparent;border:1px solid transparent;
+  transition:background-color .18s,color .18s,border-color .18s;
+}
+.header-user svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.header-user:hover,.header-user:focus-visible{background:var(--accent-soft);color:var(--accent);border-color:var(--line);outline:none}
 /* ---------- 4. 通用区块 ---------- */
 .section{max-width:var(--maxw);margin:0 auto;padding:36px 20px}
 .section-title{
@@ -555,6 +565,7 @@ html.dark-mode .chip.chip-windows{background:#22303f;color:#8fb8e0;border-color:
   .site-header{position:static}
   .header-inner{padding:10px 14px;gap:10px}
   .nav-links{display:none}                 /* 顶部链接隐藏，改用底部导航 */
+  .header-user{margin-left:auto}
   .section{padding:26px 14px}
   .section-title{font-size:1.15rem;margin-bottom:16px}
   .glass-icons{--gi-size:84px;--gi-gap:26px;--gi-row-gap:54px;max-width:calc(2 * var(--gi-size) + var(--gi-gap))}
@@ -1624,6 +1635,9 @@ void main() {
       <a href="#software">软件</a>
       <a href="#about">关于</a>
     </nav>
+    <a class="header-user" href="Data.html" aria-label="用户中心" title="用户中心">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c0-3.6 3.6-6 8-6s8 2.4 8 6"/></svg>
+    </a>
   </div>
 </header>
 
