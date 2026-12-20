@@ -16,6 +16,13 @@
 // ============================================================
 
 var KG_DATA_TEXT = `
+很多鼠标,IndexData/2鼠标.png,logo/2鼠标.png,Windows,让多个鼠标在同一台 Windows 上各用各的指针、各点各的窗口，互不干扰。 一个约 100 KB 的单文件 WPF 程序，不需要安装驱动、不需要额外运行库，双击即用。适合“主鼠标打游戏、副鼠标刷网页”、“多鼠标分工操作不同窗口”这类场景。
+123:https://1823501963.share.123pan.cn/123pan/jE4Fjv-pKfjh?pwd=qkzm#
+lanzou:https://qkzm.lanzoum.com/b0188vuskd
+guangya:https://www.guangyapan.com/s/1981659245079289925_atyV2QTxV9CHeCmm
+xunlei:https://pan.xunlei.com/s/VP9HV8DWXcDi1fxK2Sg7a5rmA1?pwd=dzkv#
+github:https://github.com/kgdream/TwoMice
+
 KgPan,IndexData/kgNAS.png,logo/KgPan.png,Windows,简易网盘示例，同时支持局域网文件传输。同一网络下的电脑、手机之间可直接互传文件，无需数据线，也不必先上传云端再下载，速度取决于局域网带宽。
 123:https://1823501963.share.123pan.cn/123pan/jE4Fjv-ttsVh?pwd=qkzm#
 lanzou:https://qkzm.lanzoum.com/b0188q1n7g
