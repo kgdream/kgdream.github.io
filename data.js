@@ -23,14 +23,14 @@ guangya:https://www.guangyapan.com/s/1981659245079289925_atyV2QTxV9CHeCmm
 xunlei:https://pan.xunlei.com/s/VP9HV8DWXcDi1fxK2Sg7a5rmA1?pwd=dzkv#
 github:https://github.com/kgdream/TwoMice
 
-KgPan,IndexData/kgNAS.png,logo/KgPan.png,Windows,简易网盘示例，同时支持局域网文件传输。同一网络下的电脑、手机之间可直接互传文件，无需数据线，也不必先上传云端再下载，速度取决于局域网带宽。
+网络存储,IndexData/kgNAS.png,logo/KgPan.png,Windows,简易网盘示例，同时支持局域网文件传输。同一网络下的电脑、手机之间可直接互传文件，无需数据线，也不必先上传云端再下载，速度取决于局域网带宽。
 123:https://1823501963.share.123pan.cn/123pan/jE4Fjv-ttsVh?pwd=qkzm#
 lanzou:https://qkzm.lanzoum.com/b0188q1n7g
 guangya:https://www.guangyapan.com/s/1961288550755000328_atyV2QTxV9CHeCmm
 xunlei:https://pan.xunlei.com/s/VP4l068po-gM6HVy4pjxWwC1A1?pwd=wrqq#
 github:https://github.com/kgdream/kgpan-
 
-KGDream chrome扩展,IndexData/KGDream chrome扩展.png,logo/谷歌插件.png,Chrome,个人独立开发的极简浏览器主页/软件项目，Chrome 扩展版起始页。替换浏览器默认新标签页，没有广告、没有推送，打开新标签就是自己收藏的站点与常用工具。
+起始页Chrome扩展,IndexData/KGDream chrome扩展.png,logo/谷歌插件.png,Chrome,个人独立开发的极简浏览器主页/软件项目，Chrome 扩展版起始页。替换浏览器默认新标签页，没有广告、没有推送，打开新标签就是自己收藏的站点与常用工具。
 123:https://1823501963.share.123pan.cn/123pan/jE4Fjv-63djh?pwd=qkzm#
 lanzou:https://qkzm.lanzoum.com/b0188q1mwf
 guangya:https://www.guangyapan.com/s/1961288675288080452_atyV2QTxV9CHeCmm
@@ -38,14 +38,14 @@ xunlei:https://pan.xunlei.com/s/VP4l0DIOofSiQuElnqXJekQoA1?pwd=cnmq#
 github:https://github.com/kgdream/KGStart.crx
 note:解压加载文件夹
 
-Kg跃点网络优先切换,IndexData/Kg跃点网络优先切换.png,logo/KG网络管理工具.png,Windows,网络管理小工具，一键调整网络跃点、优化线路优先级。当设备同时接入多个网络时，可指定数据优先走哪条线路，减少绕路，让网速更稳。
+不同跃点网络优先切换,IndexData/Kg跃点网络优先切换.png,logo/KG网络管理工具.png,Windows,网络管理小工具，一键调整网络跃点、优化线路优先级。当设备同时接入多个网络时，可指定数据优先走哪条线路，减少绕路，让网速更稳。
 123:https://1823501963.share.123pan.cn/123pan/jE4Fjv-fGEVh?pwd=qkzm#
 lanzou:https://qkzm.lanzoum.com/b0188q1nva
 guangya:https://www.guangyapan.com/s/1961288727968510049_atyV2QTxV9CHeCmm
 xunlei:https://pan.xunlei.com/s/VP4l0JEJbN1sI0Lot_44Y0VjA1?pwd=8bac#
 github:https://github.com/kgdream/-KG-NetworkManager
 
-千克KG Code,IndexData/KGCode.png,logo/KGCode.png,Windows,让大厂 AI 网页直接在 Windows 上干活：自动抓取 AI 回复里的命令块并在本机执行，结果自动回传；内置持久 PowerShell 终端、多标签编辑器、聊天记录与防风控模拟。
+KG Code,IndexData/KGCode.png,logo/KGCode.png,Windows,让大厂 AI 网页直接在 Windows 上干活：自动抓取 AI 回复里的命令块并在本机执行，结果自动回传；内置持久 PowerShell 终端、多标签编辑器、聊天记录与防风控模拟。
 123:https://1823501963.share.123pan.cn/123pan/jE4Fjv-aGEVh?pwd=qkzm#
 lanzou:https://qkzm.lanzoum.com/b0188q1gzc
 guangya:https://www.guangyapan.com/s/1961288797250007057_atyV2QTxV9CHeCmm
@@ -59,7 +59,7 @@ guangya:https://www.guangyapan.com/s/1961288899544883269_atyV2QTxV9CHeCmm
 xunlei:https://pan.xunlei.com/s/VP4l0WlQk6YWkgDRh_Tp1unEA1?pwd=44hk#
 github:https://github.com/kgdream/QKZM-Minecraft-Server-Start-CLI
 
-kgBing壁纸,IndexData/壁纸.png,logo/KGWallpaper.png,Windows,KGWallpaper 是一款专为 Windows 设计的轻量级换壁纸工具，集成画报、自启换壁纸、定时换壁纸等功能。每天自动更新桌面，无需手动操作。
+Bing壁纸,IndexData/壁纸.png,logo/KGWallpaper.png,Windows,KGWallpaper 是一款专为 Windows 设计的轻量级换壁纸工具，集成画报、自启换壁纸、定时换壁纸等功能。每天自动更新桌面，无需手动操作。
 123:https://1823501963.share.123pan.cn/123pan/jE4Fjv-3p5Vh?pwd=qkzm#
 lanzou:https://qkzm.lanzoum.com/b0188q1j3i
 guangya:https://www.guangyapan.com/s/1961288951139016721_atyV2QTxV9CHeCmm
@@ -73,7 +73,7 @@ guangya:https://www.guangyapan.com/s/1961289014510813201_atyV2QTxV9CHeCmm
 xunlei:https://pan.xunlei.com/s/VP4l0ry3UfTr0-BPA691-E5xA1?pwd=bvi8#
 github:https://github.com/kgdream/QKZM-Minecraft-Server-Start
 
-KG收银,IndexData/收银.png,logo/Kg收银.png,Windows,一台电脑、一把扫码枪、一块副屏就能搭起完整收银台。面向不想上云、不装数据库、不按月付费的小门店：所有数据就是程序目录下的几个文本文件，拷走目录即完成迁移，断网照常营业。支持扫码即录、折扣抹零、挂单退货、会员积分、小票打印，手机同 Wi-Fi 下还能查录商品或当副屏。
+收银软件,IndexData/收银.png,logo/Kg收银.png,Windows,一台电脑、一把扫码枪、一块副屏就能搭起完整收银台。面向不想上云、不装数据库、不按月付费的小门店：所有数据就是程序目录下的几个文本文件，拷走目录即完成迁移，断网照常营业。支持扫码即录、折扣抹零、挂单退货、会员积分、小票打印，手机同 Wi-Fi 下还能查录商品或当副屏。
 123:https://1823501963.share.123pan.cn/123pan/jE4Fjv-Hp5Vh?pwd=qkzm#
 lanzou:https://qkzm.lanzoum.com/b0188q1nba
 guangya:https://www.guangyapan.com/s/1961289334401941546_atyV2QTxV9CHeCmm
