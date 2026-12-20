@@ -381,7 +381,8 @@ html.dark-mode .chip.chip-windows{background:#22303f;color:#8fb8e0;border-color:
 .md-item.is-active::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:2px;background:var(--accent)}
 .md-item-num{flex:none;min-width:20px;font-size:.72rem;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
 .md-item.is-active .md-item-num{color:var(--accent)}
-.md-item-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.md-item-logo{width:24px;height:24px;flex:none;object-fit:contain;border-radius:6px;border:1px solid var(--line);background:#f7f2e7;padding:2px;box-sizing:border-box}
+.md-item-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .md-panel{min-width:0}
 .md-eyebrow{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
 .md-title{margin:6px 0 6px;font-size:1.7rem;line-height:1.25;font-weight:700;letter-spacing:.02em}
@@ -586,6 +587,7 @@ html.dark-mode .chip.chip-windows{background:#22303f;color:#8fb8e0;border-color:
   .md-sidebar-head{padding:0 0 10px}
   .md-list{display:block;max-height:290px;overflow-y:auto;border-bottom:1px solid var(--line);padding:0}
   .md-item{min-height:40px;padding:7px 12px;font-size:.86rem}
+  .md-item-logo{width:22px;height:22px;border-radius:5px}
   .md-panel{padding:0}
   .md-title{font-size:1.4rem}
   .md-shot{margin-top:14px}
@@ -1860,12 +1862,26 @@ void main() {
     var m = String(u || '').match(/github\.com\/([^\/]+)\/([^\/#?]+)/i);
     return m ? m[1] + '/' + m[2].replace(/\.git$/i, '') : null;
   }
+  // ungh.cc 的 /releases/latest 会滞后（刚发布的新版本仍返回上一个），改用 /releases 列表自己按发布时间取最新
   function parseUngh(j) {
-    if (!j || !j.release || !j.release.tag) return null;
+    var list = j && (Array.isArray(j.releases) ? j.releases : (j.release ? [j.release] : null));
+    if (!list || !list.length) return null;
+    var pickList = list.filter(function (r) { return r && r.tag && !r.draft && !r.prerelease; });
+    if (!pickList.length) pickList = list.filter(function (r) { return r && r.tag; });
+    if (!pickList.length) return null;
+    pickList.sort(function (a, b) {
+      var ta = Date.parse(a.publishedAt || a.createdAt || '') || 0;
+      var tb = Date.parse(b.publishedAt || b.createdAt || '') || 0;
+      return tb - ta;
+    });
+    var rel = pickList[0];
     return {
-      tag: j.release.tag,
-      assets: (j.release.assets || []).map(function (a) {
-        return { name: a.name || '', url: a.downloadUrl || a.browser_download_url || '' };
+      tag: rel.tag,
+      assets: (rel.assets || []).map(function (a) {
+        var url = a.downloadUrl || a.browser_download_url || '';
+        var fname = a.name || '';
+        if (!fname && url) { try { fname = decodeURIComponent(url.split('/').pop().split('?')[0]); } catch (err) { fname = ''; } }
+        return { name: fname, url: url };
       })
     };
   }
@@ -1909,8 +1925,8 @@ void main() {
     var repo = repoOfGithub(item.links && item.links.github);
     if (!repo) return;
     directPending[name] = true;
-    // 带时间戳参数绕过 ungh.cc 的 CDN 缓存（它会把 404/旧版本缓存几十分钟），保证刚发布的 Release 立刻可见
-    latestFrom('https://ungh.cc/repos/' + repo + '/releases/latest?t=' + Date.now(), parseUngh)
+    // 带时间戳参数绕过 CDN 缓存；列表接口比 /releases/latest 更新及时，保证刚发布的 Release 立刻可见
+    latestFrom('https://ungh.cc/repos/' + repo + '/releases?t=' + Date.now(), parseUngh)
       .catch(function (e) {
         // ungh 明确返回 404：仓库确实没有 Release，不再回退（api.github.com 未登录限流 60 次/小时）
         if (e && e.status === 404) return null;
@@ -2149,8 +2165,11 @@ void main() {
       var active = entry.idx === currentIdx;
       var num = entry.idx + 1 < 10 ? '0' + (entry.idx + 1) : String(entry.idx + 1);
       var ver = versionOf(entry.item);
+      var logo = entry.item.logo
+        ? '<img class="md-item-logo" src="' + decodeURI(entry.item.logo) + '" alt="" loading="lazy">'
+        : '<span class="md-item-logo" aria-hidden="true"></span>';
       return '<button type="button" class="md-item' + (active ? ' is-active' : '') + '" data-idx="' + entry.idx + '" role="tab" aria-selected="' + active + '">' +
-        '<span class="md-item-num">' + num + '</span><span class="md-item-name">' + entry.item.name + '</span>' +
+        '<span class="md-item-num">' + num + '</span>' + logo + '<span class="md-item-name">' + entry.item.name + '</span>' +
         '<span class="md-item-ver" data-ver-name="' + escHtml(entry.item.name) + '">' + (ver ? 'v' + escHtml(ver) : 'v—') + '</span></button>';
     }).join('');
     renderDetail(currentIdx);
