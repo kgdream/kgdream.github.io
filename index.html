@@ -24,27 +24,39 @@
 <meta name="theme-color" content="#000000">
 <!-- ============ F12 彩蛋：QKZM 控制台横幅 ============ -->
 <script>
-/* QKZM 起始页 · 控制台彩蛋（2025-07-14 为项目开始日） */
+/* 千克之梦官网 · 控制台彩蛋 */
 (function () {
-  var START = new Date(2025, 6, 14); // 2025-07-14，月份从 0 起
-  var now = new Date();
-  var days = Math.max(0, Math.floor((now - START) / 86400000));
-  var year = now.getFullYear();
-  var art = [
-    ' / _ \\| |/ /|__  /  \\/  |',
-    '| | | | \' /   / /| |\\/| |',
-    '| |_| | . \\  / /_| |  | |',
-    ' \\__\\_\\_|\\_\\/____|_|  |_|'
-  ].join('\n');
-  var cs = 'color:#7ec850;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;';
-  var sub = 'color:#a7a49c;font-size:12px;';
+  var START = new Date(2025, 6, 14);
+  var days = Math.max(0, Math.floor((new Date() - START) / 86400000));
+  var year = new Date().getFullYear();
+  var FONT = {
+    K: ['█   █', '█  █ ', '███  ', '█  █ ', '█   █'],
+    I: ['█████', '  █  ', '  █  ', '  █  ', '█████'],
+    L: ['█    ', '█    ', '█    ', '█    ', '█████'],
+    O: [' ███ ', '█   █', '█   █', '█   █', ' ███ '],
+    G: [' ████', '█    ', '█  ██', '█   █', ' ███ '],
+    R: ['████ ', '█   █', '████ ', '█  █ ', '█   █'],
+    A: [' ███ ', '█   █', '█████', '█   █', '█   █'],
+    M: ['█   █', '██ ██', '█ █ █', '█   █', '█   █']
+  };
+  var WORD = 'KILOGRAM';
+  var HUES = [190, 219, 248, 272, 296];
+  var BASE = 'font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.08;font-weight:400;letter-spacing:0;';
   try {
-    console.log('%cQKZM Start Page Version 3.0  欢迎来到千克之梦！', 'color:#7ec850;font-weight:700;font-size:13px;');
-    console.log('%c' + art, cs);
-    console.log('%cQKZM 已上线 ' + days + ' 天  © ' + year + ' kgdream. All Rights Reserved.', sub);
-    console.log('%c开源 · 无广告 · 无推送 · 为人民服务', sub);
+    for (var r = 0; r < 5; r++) {
+      var row = '';
+      for (var i = 0; i < WORD.length; i++) {
+        row += FONT[WORD.charAt(i)][r] + (i < WORD.length - 1 ? ' ' : '');
+      }
+      var c = 'hsl(' + HUES[r] + ',88%,62%)';
+      console.log('%c' + row, BASE + 'color:' + c + ';text-shadow:0 0 6px ' + c + ';');
+    }
+    console.log('%c千克之梦 HelloKG · 官网', 'font-size:13px;font-weight:700;color:#2b2620;');
+    console.log('%c开源 · 无广告 · 无追踪　已上线 ' + days + ' 天　© ' + year + ' kgdream', 'font-size:11px;color:#57514a;');
   } catch (e) {}
 })();
+
+
 </script>
 <style>
 /* ============================================================
@@ -383,7 +395,8 @@ html.dark-mode .chip.chip-windows{background:#22303f;color:#8fb8e0;border-color:
 .md-item.is-active::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:2px;background:var(--accent)}
 .md-item-num{flex:none;min-width:20px;font-size:.72rem;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
 .md-item.is-active .md-item-num{color:var(--accent)}
-.md-item-logo{width:24px;height:24px;flex:none;object-fit:contain;border-radius:6px;border:1px solid var(--line);background:#f7f2e7;padding:2px;box-sizing:border-box}
+html.dark-mode .md-item-logo{filter:drop-shadow(0 0 1px rgba(255,255,255,.42))}
+.md-item-logo{width:24px;height:24px;flex:none;object-fit:contain;border-radius:4px;border:0;background:transparent;padding:0;box-sizing:border-box}
 .md-item-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .md-panel{min-width:0}
 .md-eyebrow{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
@@ -521,6 +534,23 @@ html.dark-mode .chip.chip-windows{background:#22303f;color:#8fb8e0;border-color:
 .detail-links{display:flex;flex-wrap:wrap;gap:10px;margin:0;justify-content:center;flex:none}
 .detail-links .spec-btn{flex:1 1 120px;min-width:0;text-align:center}
 .detail-box .modal-close{position:absolute;top:12px;right:12px;z-index:3}
+
+/* 关于页：合作 / 使用的 AI 工具 logo */
+.about-logos{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}
+.about-logo{
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;
+  min-width:118px;padding:18px 16px 14px;
+  border:1px solid var(--line);border-radius:14px;background:var(--surface);
+}
+.about-logo img{width:56px;height:56px;object-fit:contain;border-radius:12px;display:block}
+/* KGCODE logo 本身是透明底黑色图形，加米白底避免在深色卡片上看不见 */
+.about-logo img.is-kgcode{background:#f7f2e7;padding:6px;box-sizing:border-box}
+.about-logo span{font-size:.78rem;letter-spacing:.1em;font-weight:700;color:var(--ink-soft)}
+
+/* 软件区底部：运行环境下载外链（与站内按钮同款 spec-btn） */
+.runtime-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px;font-size:.86rem;color:var(--ink-soft)}
+.runtime-links>span{letter-spacing:.06em}
+.runtime-links .spec-btn{padding:8px 18px;border-radius:999px;font-size:.88rem;letter-spacing:.04em}
 
 /* ---------- 8. 页脚 ---------- */
 .site-footer{
@@ -1707,17 +1737,42 @@ void main() {
       </aside>
       <div class="md-panel" id="mdPanel" role="tabpanel" aria-live="polite"></div>
     </div>
+
+    <!-- 运行环境下载（仅外链，不作为软件条目） -->
+    <div class="runtime-links" aria-label="运行环境下载">
+      <span>运行环境</span>
+      <a class="spec-btn" href="https://dotnet.microsoft.com/zh-cn/download/dotnet/8.0" target="_blank" rel="noopener">.NET 8.0 下载</a>
+      <a class="spec-btn" href="https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0" target="_blank" rel="noopener">.NET 10.0 下载</a>
+      <a class="spec-btn" href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python 下载</a>
+    </div>
   </section>
 
   <!-- ============ 关于 ============ -->
   <section class="section" id="about">
     <h2 class="section-title">关于</h2>
     <p style="max-width:760px;color:var(--ink-soft);line-height:2;font-size:.94rem">
-      千克起始页不是什么大平台，只是一个开发者对自己日常需求的诚实回应。
-      极简、无广告、开源，这是从一开始就没打算妥协的三件事。
-      嫌弃浏览器主页不够好看，就动手写了一个起始页；后来发现这种「嫌弃」能延伸到很多地方：
-      壁纸、收银、传文件、服务器启动器……于是就有了这一堆系列。
+      千克起始页不是什么大平台。 极简、无广告、开源，这是从一开始就没打算妥协的三件事。
+      嫌弃浏览器主页不够好看，就有了一个好用无广的起始页；后来发现这种「嫌弃」能延伸到很多地方：
+      壁纸、投屏、服务器启动器……于是就有了这一堆系列。
     </p>
+    <div class="about-logos" aria-label="开发使用的工具">
+      <div class="about-logo">
+        <img src="https://ts3.tc.mm.bing.net/th/id/OIP-C.0j-gFivrxqso42BIqDHnOQAAAA?r=0&amp;rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" alt="CODEBUDDY" loading="lazy" referrerpolicy="no-referrer">
+        <span>CODEBUDDY</span>
+      </div>
+      <div class="about-logo">
+        <img src="https://laoyingai.com/upload/TRAE-logo.png" alt="TRAE" loading="lazy" referrerpolicy="no-referrer">
+        <span>TRAE</span>
+      </div>
+      <div class="about-logo">
+        <img src="https://static.pc.yyb.qq.com/icon/ab049c220f9126b6fd3a015651bb0e03.png?imageMogr2/format/webp" alt="WORKBUDDY" loading="lazy" referrerpolicy="no-referrer">
+        <span>WORKBUDDY</span>
+      </div>
+      <div class="about-logo">
+        <img class="is-kgcode" src="https://qkzm.cc.cd/logo/KGCode.png" alt="KGCODE" loading="lazy" referrerpolicy="no-referrer">
+        <span>KGCODE</span>
+      </div>
+    </div>
     <p style='margin-top:18px'><a class='dl-link' href='license.html'>查看软件许可协议与附加条款</a></p>
   </section>
 
@@ -1864,37 +1919,61 @@ void main() {
     var m = String(u || '').match(/github\.com\/([^\/]+)\/([^\/#?]+)/i);
     return m ? m[1] + '/' + m[2].replace(/\.git$/i, '') : null;
   }
-  // ungh.cc 的 /releases/latest 会滞后（刚发布的新版本仍返回上一个），改用 /releases 列表自己按发布时间取最新
-  function parseUngh(j) {
-    var list = j && (Array.isArray(j.releases) ? j.releases : (j.release ? [j.release] : null));
-    if (!list || !list.length) return null;
-    var pickList = list.filter(function (r) { return r && r.tag && !r.draft && !r.prerelease; });
-    if (!pickList.length) pickList = list.filter(function (r) { return r && r.tag; });
-    if (!pickList.length) return null;
-    pickList.sort(function (a, b) {
-      var ta = Date.parse(a.publishedAt || a.createdAt || '') || 0;
-      var tb = Date.parse(b.publishedAt || b.createdAt || '') || 0;
+  function normAssets(assets) {
+    return (assets || []).map(function (a) {
+      var url = a.downloadUrl || a.browser_download_url || '';
+      var fname = a.name || '';
+      if (!fname && url) { try { fname = decodeURIComponent(url.split('/').pop().split('?')[0]); } catch (err) { fname = ''; } }
+      return { name: fname, url: url };
+    });
+  }
+  function pickNewest(rels) {
+    var list = (rels || []).filter(function (r) { return r && r.tag; });
+    if (!list.length) return null;
+    list.sort(function (a, b) {
+      var ta = Date.parse(a.time || '') || 0, tb = Date.parse(b.time || '') || 0;
       return tb - ta;
     });
-    var rel = pickList[0];
-    return {
-      tag: rel.tag,
-      assets: (rel.assets || []).map(function (a) {
-        var url = a.downloadUrl || a.browser_download_url || '';
-        var fname = a.name || '';
-        if (!fname && url) { try { fname = decodeURIComponent(url.split('/').pop().split('?')[0]); } catch (err) { fname = ''; } }
-        return { name: fname, url: url };
-      })
-    };
+    return list[0];
   }
+  // api.github.com：兼容 /releases 数组与 /releases/latest 单对象
   function parseApi(j) {
-    if (!j || !j.tag_name) return null;
-    return {
-      tag: j.tag_name,
-      assets: (j.assets || []).map(function (a) {
-        return { name: a.name || '', url: a.browser_download_url || '' };
-      })
-    };
+    var arr = Array.isArray(j) ? j : (j && j.tag_name ? [j] : []);
+    var rels = arr.filter(function (r) { return r && r.tag_name && !r.draft && !r.prerelease; }).map(function (r) {
+      return { tag: r.tag_name, time: r.published_at || r.created_at || '', assets: normAssets(r.assets) };
+    });
+    return pickNewest(rels);
+  }
+  // ungh.cc：/releases 数组与 /releases/latest 单对象；这两个接口的缓存各自独立、都出现过滞后，必须都请求再取最新
+  function parseUngh(j) {
+    var arr = j && (Array.isArray(j.releases) ? j.releases : (j.release ? [j.release] : []));
+    var stable = arr.filter(function (r) { return r && r.tag && !r.draft && !r.prerelease; });
+    if (!stable.length) stable = arr.filter(function (r) { return r && r.tag; });
+    var rels = stable.map(function (r) {
+      return { tag: r.tag, time: r.publishedAt || r.createdAt || '', assets: normAssets(r.assets) };
+    });
+    return pickNewest(rels);
+  }
+  function fetchUnghLatest(repo) {
+    var t = Date.now();
+    var p1 = latestFrom('https://ungh.cc/repos/' + repo + '/releases/latest?t=' + t, parseUngh).catch(function () { return null; });
+    var p2 = latestFrom('https://ungh.cc/repos/' + repo + '/releases?t=' + t, parseUngh).catch(function () { return null; });
+    return Promise.all([p1, p2]).then(function (arr) { return pickNewest(arr); });
+  }
+  // 主数据源：经 gh-proxy.org 转发的 GitHub 官方 Releases API —— 直连 GitHub 实时数据、不走 ungh 的滞后缓存，
+  // 且响应带 CORS 头（实测新发布的 Release 秒级可见）；只有它失败时才回退到直连 GitHub API + ungh 双接口合并
+  function fetchLatestRelease(repo) {
+    var t = Date.now();
+    return latestFrom('https://gh-proxy.org/https://api.github.com/repos/' + repo + '/releases?per_page=10&t=' + t, parseApi)
+      .catch(function () { return null; })
+      .then(function (rel) {
+        if (rel) return rel;
+        var api = latestFrom('https://api.github.com/repos/' + repo + '/releases?per_page=10&t=' + t, parseApi)
+          .catch(function () { return null; });
+        return Promise.all([api, fetchUnghLatest(repo)]).then(function (arr) {
+          return pickNewest(arr);
+        });
+      });
   }
   function latestFrom(url, parse) {
     var ctrl = window.AbortController ? new AbortController() : null;
@@ -1927,13 +2006,8 @@ void main() {
     var repo = repoOfGithub(item.links && item.links.github);
     if (!repo) return;
     directPending[name] = true;
-    // 带时间戳参数绕过 CDN 缓存；列表接口比 /releases/latest 更新及时，保证刚发布的 Release 立刻可见
-    latestFrom('https://ungh.cc/repos/' + repo + '/releases?t=' + Date.now(), parseUngh)
-      .catch(function (e) {
-        // ungh 明确返回 404：仓库确实没有 Release，不再回退（api.github.com 未登录限流 60 次/小时）
-        if (e && e.status === 404) return null;
-        return latestFrom('https://api.github.com/repos/' + repo + '/releases/latest', parseApi);
-      })
+    // 每次打开都重新请求，不做本地缓存
+    fetchLatestRelease(repo)
       .then(function (rel) {
         delete directPending[name];
         var tag = rel && rel.tag;
@@ -2514,7 +2588,8 @@ void main() {
     var host = document.getElementById('strokeTitle');
     if (!host) return;
     var NS = 'http://www.w3.org/2000/svg';
-    var TEXT = 'KILOGRAM·DREAM';
+    var DEFAULT_TEXT = 'KILOGRAM·DREAM';
+    var TEXT = DEFAULT_TEXT;
     var FS = 110, SPACING = -2, SW = 1.4;
 
     var svg = document.createElementNS(NS, 'svg');
@@ -2545,16 +2620,6 @@ void main() {
 
     var stroke = makeText('stroke-title__stroke', false);
     var fill = makeText('stroke-title__fill', true);
-    Array.from(TEXT).forEach(function (ch, i) {
-      var s = document.createElementNS(NS, 'tspan');
-      s.setAttribute('class', 'stroke-title__char');
-      s.style.setProperty('--i', i);
-      s.textContent = ch;
-      stroke.appendChild(s);
-      var f = document.createElementNS(NS, 'tspan');
-      f.textContent = ch;
-      fill.appendChild(f);
-    });
     svg.appendChild(stroke);
     svg.appendChild(fill);
     host.appendChild(svg);
@@ -2566,16 +2631,38 @@ void main() {
       var pad = Math.max(SW, FS * 0.1);
       svg.setAttribute('viewBox', (b.x - pad) + ' ' + (b.y - pad) + ' ' + (b.width + pad * 2) + ' ' + (b.height + pad * 2));
     }
-    fit();
+
+    function renderText(text) {
+      TEXT = text || DEFAULT_TEXT;
+      while (stroke.firstChild) stroke.removeChild(stroke.firstChild);
+      while (fill.firstChild) fill.removeChild(fill.firstChild);
+      Array.from(TEXT).forEach(function (ch, i) {
+        var s = document.createElementNS(NS, 'tspan');
+        s.setAttribute('class', 'stroke-title__char');
+        s.style.setProperty('--i', i);
+        s.textContent = ch;
+        stroke.appendChild(s);
+        var f = document.createElementNS(NS, 'tspan');
+        f.textContent = ch;
+        fill.appendChild(f);
+      });
+      host.setAttribute('aria-label', TEXT);
+      fit();
+      if (window.requestAnimationFrame) requestAnimationFrame(fit);
+    }
+    renderText(DEFAULT_TEXT);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit).catch(function () {});
+
+    // 供春节脚本调用：烟花出现时把首屏标题换成「新年快乐」，不传参恢复默认 KILOGRAM·DREAM
+    window.KG_SET_TITLE_TEXT = function (text) { renderText(text ? String(text) : DEFAULT_TEXT); };
 
     // 悬停时重绘描边（移动端不做悬停重绘）
     if (!isMobile) {
-      var chars = stroke.querySelectorAll('.stroke-title__char');
       var canRedraw = false;
-      setTimeout(function () { canRedraw = true; }, 3200 + 100 * Math.max(0, chars.length - 1) + 200);
+      setTimeout(function () { canRedraw = true; }, 3200 + 100 * Math.max(0, DEFAULT_TEXT.length - 1) + 200);
       host.addEventListener('pointerenter', function () {
         if (!canRedraw) return;
+        var chars = stroke.querySelectorAll('.stroke-title__char');
         for (var i = 0; i < chars.length; i++) chars[i].style.animation = 'none';
         void host.offsetWidth;
         for (var j = 0; j < chars.length; j++) chars[j].style.animation = '';
@@ -2830,7 +2917,7 @@ void main() {
 /* ============================================================
    KGDREAM 春节特效
    1. 通过 chinese-days CDN JSON 判定当日是否处于春节连续假期
-   2. 春节当天自动开启 / 连点背景 5 下开启：烟花 + 星空叠加动画
+   2. 烟花季（12-20 ~ 次年 03-01）自动开启 / 连点背景 5 下开启：烟花 + 星空叠加动画
    3. 页面底部实时春节倒计时（节日期间显示假期剩余）
    ============================================================ */
 (function () {
@@ -2843,6 +2930,15 @@ void main() {
   var fromDay = function (s) { var p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var isMobile = window.matchMedia && window.matchMedia('(max-width:768px)').matches;
+
+  // 烟花季：每年 12-20 ~ 次年 03-01（跨年）
+  function inFireworksSeason(d) {
+    var m = d.getMonth() + 1, day = d.getDate();
+    if (m === 12) return day >= 20;
+    if (m === 1 || m === 2) return true;
+    if (m === 3) return day <= 1;
+    return false;
+  }
 
   /* ---------- 1. 数据：chinese-days CDN + 内置兜底 ---------- */
   // 静态 JSON，无需服务端。按年份版本：https://cdn.jsdelivr.net/npm/chinese-days/dist/years/2026.json
@@ -2957,6 +3053,26 @@ void main() {
 
   /* ---------- 2. 状态：是否春节 / 倒计时目标 ---------- */
   var state = { inFestival: false, target: null, label: '距春节还有' };
+  var autoFwDone = false; // 烟花季自动开启只执行一次，避免覆盖用户手动关闭
+  // 首屏先展示 KILOGRAM·DREAM；烟花出现（自动或手动开启）后 10 秒切为「新年快乐」；烟花关闭恢复默认
+  var fwTitleTimer = 0, fwTitleShown = false;
+  function syncFwTitle() {
+    if (on) {
+      if (fwTitleShown || fwTitleTimer) return;
+      fwTitleTimer = setTimeout(function () {
+        fwTitleTimer = 0;
+        if (!on) return;
+        fwTitleShown = true;
+        if (typeof window.KG_SET_TITLE_TEXT === 'function') window.KG_SET_TITLE_TEXT('新年快乐');
+      }, 10000);
+    } else {
+      if (fwTitleTimer) { clearTimeout(fwTitleTimer); fwTitleTimer = 0; }
+      if (fwTitleShown) {
+        fwTitleShown = false;
+        if (typeof window.KG_SET_TITLE_TEXT === 'function') window.KG_SET_TITLE_TEXT('');
+      }
+    }
+  }
   function refresh() {
     var today = localDay(new Date());
     var all = effectiveBlocks(); // 数据源 + 农历推算（覆盖 2028 及以后）
@@ -2970,11 +3086,12 @@ void main() {
     if (inF) {
       state.target = new Date(fromDay(endDay).getTime() + 86400000 - 1); // 假期最后一天 23:59:59.999
       state.label = '春节假期剩余';
-      if (!reduced) setFireworks(true); // 春节连续假期自动开启烟花星空
     } else {
       state.target = nextStart ? fromDay(nextStart) : null;
       state.label = nextStart ? '距春节还有' : '春节数据待更新';
     }
+    if (!autoFwDone) { autoFwDone = true; if (!reduced && inFireworksSeason(new Date())) setFireworks(true); } // 烟花季自动开启（仅一次）
+    syncFwTitle();
     updateCountdown();
   }
 
@@ -3096,6 +3213,8 @@ void main() {
     if (on === next) return;
     on = next;
     document.body.classList.toggle('sf-fireworks', on);
+    // 只有春节期间且烟花出现时首屏标题才切为「新年快乐」；平时（含烟花季/手动开烟花）保持 KILOGRAM·DREAM
+    syncFwTitle();
     if (on) {
       resize();
       if (!reduced) { spawnRocket(); spawnRocket(); }
